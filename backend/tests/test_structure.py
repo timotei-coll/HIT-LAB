@@ -112,3 +112,32 @@ def test_bad_files_get_a_clear_error(data, code):
 def test_mono_at_another_rate_is_accepted():
     y = load_song(wav(np.sin(np.arange(16000 * 12) / 20) * 0.5, 16000))
     assert y.shape == (2, FULL_SR * 12)
+
+
+def test_first_chorus_is_not_in_the_second_half():
+    assert structure.choose_chorus((35, 51), [(150, 170, "chorus")], 5, 190) == ((35, 51), False)
+    assert structure.choose_chorus((9, 25), [(0, 40, "chorus"), (55, 70, "chorus")], 8, 190) == ((9, 25), False)
+
+
+def sung(texts):
+    return [(i * 1.0, 0.9, t) for i, t in enumerate(texts)]
+
+
+def test_no_chorus_is_said_only_when_nothing_comes_back():
+    n = 60
+    different = structure.Grid(np.arange(n + 1) * 2.0, np.ones(n), np.ones(n), np.eye(n))
+    alike = structure.Grid(different.times, different.energy, different.voice, np.ones((n, n)))
+    story, refrain = sung(f"w{i}" for i in range(100)), sung(f"w{i % 30}" for i in range(100))
+    assert structure.repeated_lyrics(story) == 0 and structure.repeated_lyrics(refrain) > 0.9
+    assert structure.surely_no_chorus(different, story)
+    assert not structure.surely_no_chorus(alike, story)         # the music comes back
+    assert not structure.surely_no_chorus(different, refrain)   # the lyrics come back
+    assert not structure.surely_no_chorus(different, story[:30]) and not structure.surely_no_chorus(different, None)
+
+
+def test_two_answers_only_when_they_are_close():
+    from audio.models import combine, leading
+    assert leading({"pop": 0.5, "rock": 0.4, "trap": 0.1}, 0.6) == ["pop", "rock"]
+    assert leading({"pop": 0.7, "rock": 0.2, "trap": 0.1}, 0.6) == ["pop"]
+    both = combine({"pop": 0.5, "rock": 0.3, "other": 0.2}, [{"pop": 0.2, "rock": 0.8}], 1.0)
+    assert both["rock"] > both["pop"] and sum(both.values()) == pytest.approx(1)

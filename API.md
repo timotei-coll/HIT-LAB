@@ -38,12 +38,16 @@ Trimiți fișierul ca `multipart/form-data`, în câmpul `file` (MP3 sau WAV, ma
   "intro_end": 14.0,
   "chorus": { "start": 48.0, "end": 64.0 },
   "chorus_sure": true,
+  "has_chorus": true,
   "drops": [48.0, 112.0],
   "genre": "pop",
+  "genres": ["pop"],
   "genre_scores": { "pop": 0.62, "trap": 0.08, "manele": 0.03, "dance": 0.20, "rock": 0.04, "populara": 0.01, "other": 0.02 },
   "mood": "party",
+  "moods": ["party"],
   "mood_scores": { "happy": 0.25, "sad": 0.03, "party": 0.55, "romantic": 0.07, "aggressive": 0.06, "calm": 0.04 },
   "repetition": 0.45,
+  "gemini_used": false,
   "warnings": []
 }
 ```
@@ -52,11 +56,14 @@ Trimiți fișierul ca `multipart/form-data`, în câmpul `file` (MP3 sau WAV, ma
 - `energy`: un număr pe secundă, `0` = liniște, `1` = maximul piesei. `energy[s]` e secunda `s`. Lungimea este `floor(duration)`.
 - `chorus`: primul refren, sau `null` dacă nu a fost găsit.
 - `chorus_sure`: `true` dacă două metode diferite au găsit același refren. La `false`, site-ul roagă producătorul să-l verifice.
+- `has_chorus`: `false` doar când suntem siguri că piesa nu are refren (nici versurile, nici muzica nu revin). Atunci `chorus` e `null`. `null` înseamnă că nu știm.
 - `intro_end`: secunda la care încep versurile. La piesele fără voce, momentul în care pornește muzica propriu-zisă.
 - `drops`: poate fi listă goală.
 - `genre_scores`: cât seamănă piesa cu fiecare gen, cu suma 1. `genre` e genul cu scorul cel mai mare.
+- `genres`: un gen, sau două când sunt foarte apropiate, iar piesa e „între pop și rock”. Primul e mereu `genre`. `moods` e la fel, pentru stare.
 - `mood_scores`: la fel, pentru starea piesei. `mood` e starea cu scorul cel mai mare.
 - `repetition`: cât de repetitivă e piesa, `0` = mereu altceva, `1` = același lucru tot timpul.
+- `gemini_used`: `true` dacă Gemini (online) a ajutat la gen, stare și refren. Fără cheie sau internet e `false` și merge doar analiza noastră.
 - `warnings`: mesaje pentru utilizator dacă un model nu a mers. De obicei e listă goală.
 - `bpm` e `null` dacă piesa nu are un ritm clar.
 - `genre`, `genre_scores`, `mood` și `mood_scores` sunt `null` până leagă Timotei modelul CLAP/MERT. Până atunci, simularea ignoră starea piesei și folosește `target.genres`, iar dacă și acela e gol, tratează genul ca neutru.
