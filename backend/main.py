@@ -1,4 +1,5 @@
 from uuid import uuid4
+from collections import Counter
 import json
 from pathlib import Path
 import numpy as np
@@ -15,6 +16,7 @@ from sim.population import (
 )
 
 from sim.engine import run_simulation
+from audio.router import router as audio_router
 
 
 app = FastAPI(
@@ -33,6 +35,9 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"]
 )
+
+
+app.include_router(audio_router)
 
 
 # Simulation storage.
@@ -201,6 +206,13 @@ def simulate(request: SimulationRequest):
         min(scores),
         max(scores)
     ]
+
+    # How many agents skipped, for each API reason code.
+    result["summary"]["reasons"] = dict(Counter(
+        str(reason)
+        for reason in result["_internal"]["reason"]
+        if reason is not None
+    ).most_common())
 
     sim_id = "sim_" + uuid4().hex[:12]
 

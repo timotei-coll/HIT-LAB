@@ -23,13 +23,17 @@ import './map.css'
 export default function RomaniaMap({
   songId = '4909b897cd72',
   seed = 42,
+  // Set by the producer panel: show this result instead of running a new one.
+  initialSimulation = null,
 }) {
   const [geography, setGeography] = useState(null)
   const [population, setPopulation] = useState(null)
-  const [simulation, setSimulation] = useState(null)
+  const [simulation, setSimulation] = useState(initialSimulation)
 
   const [day, setDay] = useState(0)
-  const [playing, setPlaying] = useState(false)
+  const [playing, setPlaying] = useState(
+    initialSimulation !== null
+  )
 
   const [selectedAgent, setSelectedAgent] = useState(null)
   const [agentDetails, setAgentDetails] = useState(null)
@@ -169,14 +173,16 @@ export default function RomaniaMap({
           <p>Romania Audience Simulation</p>
         </div>
 
-        <button
-          onClick={runSimulation}
-          disabled={loading}
-        >
-          {loading
-            ? 'Simulating...'
-            : 'Run Simulation'}
-        </button>
+        {!initialSimulation && (
+          <button
+            onClick={runSimulation}
+            disabled={loading}
+          >
+            {loading
+              ? 'Simulating...'
+              : 'Run Simulation'}
+          </button>
+        )}
       </div>
 
       {error && (

@@ -125,6 +125,7 @@ Răspunsul vine când simularea e gata (ținta: sub 10 secunde):
 - `mock`: `true` dacă rezultatele sunt inventate. Site-ul afișează atunci „date de probă”.
 - `heard`, `skipped`, `listened`, `loved`: numărul de agenți la finalul zilei 30. `heard = skipped + listened + loved`, deci fiecare agent se numără o singură dată.
 - `hit_score_range`: `[minim, maxim]` din mai multe rulări cu `seed`-uri diferite, sau `null` dacă s-a rulat o singură dată. Arată cât variază simularea, nu garantează că prognoza e corectă.
+- `reasons`: câți agenți au dat skip din fiecare motiv, de exemplu `{"intro_too_long": 90, "not_my_genre": 41}`. Suma lor e `skipped`.
 - `tired`: câți agenți s-au plictisit de piesă până în ziua 30. Sunt deja numărați la `listened` sau `loved`, deci nu se adună la `heard`.
 - `skip_curve`: ce parte dintre cei care au pornit piesa încă ascultă la începutul secundei `s`, la **prima ascultare**. Începe cu `1.0`, nu crește niciodată și are aceeași lungime ca `energy`.
 - `segments`: cele mai bune grupuri, sortate descrescător după `love_rate`.
