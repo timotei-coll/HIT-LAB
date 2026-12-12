@@ -1,0 +1,4 @@
+data/
+node_modules/
+# Fragmentele audio nu intră în git (piese cu drepturi de autor, repo public). Le pui local în public/audio/.
+public/audio/*.mp3

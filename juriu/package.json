@@ -1,0 +1,13 @@
+{
+  "name": "hitlab-juriu",
+  "version": "1.0.0",
+  "description": "Juriul HIT-LAB: inscriere prin QR, 3 fragmente, apoi HitTok; harta arata unde ajunge TikTok-ul pe populatia virtuala.",
+  "private": true,
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

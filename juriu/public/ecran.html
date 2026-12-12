@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HIT-LAB · Ecran</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="screen">
+  <aside class="side">
+    <h1 id="event-name">HIT-LAB</h1>
+    <div>Scanează și intră în simulare 👇</div>
+    <div class="qr" id="qr"><div class="qr-fallback">Codul QR apare doar dacă ecranul e deschis prin server: pornește „node server.js” și intră pe http://localhost:3000/</div></div>
+    <div class="join-url" id="join-url"></div>
+
+    <div class="count"><span id="count">0</span><small>jurați pe hartă</small></div>
+
+    <!-- Scorul piesei prezentate + săgeata: cum o mută juriul prin HitTok -->
+    <div class="score-card" id="score-card" hidden>
+      <h2>Piesa prezentată</h2>
+      <div class="song" id="score-song"></div>
+      <div class="score-row">
+        <div class="score-num"><span id="score-num">–</span><small>Hit Score</small></div>
+        <svg class="arrow" id="arrow" viewBox="0 0 24 24" aria-label="Efectul juriului"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
+      </div>
+      <div class="score-sub" id="score-sub"></div>
+      <div class="reach-big">TikTok-ul a ajuns la <b id="reach">0</b> <span id="reach-word">oameni</span></div>
+      <div class="score-sub" id="totals"></div>
+    </div>
+
+    <div class="controls">
+      <label for="track" class="muted">Piesa prezentată pe scenă</label>
+      <select class="input" id="track"></select>
+      <button class="btn" id="present" type="button">▶ Prezintă piesa în HitTok</button>
+      <button class="btn ghost" id="clear-spread" type="button">Șterge reacțiile la piesa asta</button>
+      <button class="btn ghost" id="reset" type="button">Șterge toți jurații</button>
+      <p class="error" id="control-error" role="alert"></p>
+    </div>
+  </aside>
+
+  <section class="map-wrap" id="map-wrap">
+    <canvas id="map" aria-label="Harta: unde ajunge TikTok-ul juraților"></canvas>
+    <div class="banner" id="banner" hidden></div>
+    <div class="legend">
+      <span><i style="background:#ffd166"></i>jurat</span>
+      <span><i style="background:#ff4d8d"></i>a primit TikTok-ul</span>
+      <span><i style="background:rgba(255,255,255,.35)"></i>populația virtuală (10.000)</span>
+    </div>
+    <div class="toast hide" id="toast"></div>
+  </section>
+</div>
+<script src="config.js"></script>
+<script src="qr.js"></script>
+<script src="ecran.js"></script>
+</body>
+</html>
