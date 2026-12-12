@@ -47,7 +47,9 @@ Trimiți fișierul ca `multipart/form-data`, în câmpul `file` (MP3 sau WAV, ma
   "moods": ["party"],
   "mood_scores": { "happy": 0.25, "sad": 0.03, "party": 0.55, "romantic": 0.07, "aggressive": 0.06, "calm": 0.04 },
   "repetition": 0.45,
-  "gemini_used": false,
+  "gemini_used": true,
+  "clips": [{"scene": "tractor", "time": "sunset", "before": "…", "after": "…", "post": "…", "comments": ["…", "…", "…"]}],
+  "trend": "Chef fără oprire",
   "warnings": []
 }
 ```
@@ -64,6 +66,8 @@ Trimiți fișierul ca `multipart/form-data`, în câmpul `file` (MP3 sau WAV, ma
 - `mood_scores`: la fel, pentru starea piesei. `mood` e starea cu scorul cel mai mare.
 - `repetition`: cât de repetitivă e piesa, `0` = mereu altceva, `1` = același lucru tot timpul.
 - `gemini_used`: `true` dacă Gemini (online) a ajutat la gen, stare și refren. Fără cheie sau internet e `false` și merge doar analiza noastră.
+- `clips`: 3 idei de clipuri pentru HitTok (dans, poveste, glumă), scrise de Gemini pentru piesa asta, sau `null` fără Gemini. Telefonul merge și cu `null`: alege singur.
+- `trend`: numele trendului, pentru verdict, sau `null`.
 - `warnings`: mesaje pentru utilizator dacă un model nu a mers. De obicei e listă goală.
 - `bpm` e `null` dacă piesa nu are un ritm clar.
 - `genre`, `genre_scores`, `mood` și `mood_scores` sunt `null` până leagă Timotei modelul CLAP/MERT. Până atunci, simularea ignoră starea piesei și folosește `target.genres`, iar dacă și acela e gol, tratează genul ca neutru.

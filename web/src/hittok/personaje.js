@@ -186,6 +186,12 @@ function head(g, look, p) {
   }
   g.fill()
 
+  if (p.shades) { // ochelarii de soare cad pe nas
+    const y = -34 * (1 - p.shades)
+    g.globalAlpha = clamp(p.shades * 2); g.fillStyle = '#101018'
+    g.beginPath(); g.roundRect(tx - 14.5, y - 4, 13, 9, 3.5); g.roundRect(tx + 1.5, y - 4, 13, 9, 3.5); g.rect(tx - 16, y - 4.5, 32, 2.6); g.fill()
+    g.fillStyle = 'rgba(255,255,255,.55)'; g.fillRect(tx - 11.5, y - 1.5, 4, 1.6); g.fillRect(tx + 4.5, y - 1.5, 4, 1.6); g.globalAlpha = 1
+  }
   if (p.phones) {
     g.strokeStyle = '#f5f5ff'; g.lineWidth = 3.6
     g.beginPath(); g.arc(0, -4, 20, Math.PI * 1.03, -0.1); g.stroke()

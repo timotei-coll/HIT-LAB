@@ -39,8 +39,8 @@ const POSTS = {
     comments: [['tudor_22', 'am dat replay de 6 ori doar pentru refren'], ['mara.z', 'o învăț până vineri, promit'], ['radu.bass', 'începutul e cam lung, dar refrenul salvează tot']] },
   story: { user: 'mira.noaptea', age: 22, city: 'Iași', tag: 'fiecare are o seară din asta #pov', likes: 968, saves: 254, shares: 411,
     comments: [['ioana.pe.repeat', 'de ce mă simt observată'], ['andra.mov', 'i-am trimis-o cui trebuia'], ['vladutz', 'nu e genul meu, dar o mai las o dată']] },
-  joke: { user: 'vlad.la.drum', age: 24, city: 'București', tag: 'etichetează prietenul #masina', likes: 1530, saves: 96, shares: 620,
-    comments: [['vladutz', 'sunt eu, nu comentez'], ['mara.z', 'prietenul meu la fiecare piesă nouă'], ['tudor_22', 'cine ține volanul cât cânți tu']] },
+  joke: { user: 'vlad.la.drum', age: 24, city: 'București', tag: 'etichetează prietenul care face așa', likes: 1530, saves: 96, shares: 620,
+    comments: [['vladutz', 'sunt eu, nu comentez'], ['mara.z', 'prietenul meu la fiecare piesă nouă'], ['tudor_22', 'am râs singur în cameră']] },
 }
 
 const num = (n) => n >= 10000 ? (n / 1000).toFixed(1).replace('.', ',') + 'K' : String(n)
@@ -51,7 +51,7 @@ const dot = (name) => { const d = el('span', 'ht-dot', name[0].toUpperCase()); d
 export function mountHitTok(root, { title, artist = '', analysis, audioUrl, cut = false, posts = {}, me = 'tu', onAction = () => {} }) {
   const clips = makeClips(analysis), box = el('div', 'ht-case'), ht = el('div', 'ht paused')
   const state = clips.map((c) => {
-    const p = { ...POSTS[c.kind], ...posts[c.kind] }
+    const own = c.tag ? { tag: c.tag, comments: c.comments.map((text, i) => [FRIENDS[(i * 2 + c.seed) % FRIENDS.length], text]) } : {}, p = { ...POSTS[c.kind], ...own, ...posts[c.kind] }
     return { ...p, comments: p.comments.slice(), liked: false, saved: false, reposted: false, followed: false, disliked: false, sent: new Set(), seen: false }
   })
   const song = [title, artist].filter(Boolean).join(' · ')

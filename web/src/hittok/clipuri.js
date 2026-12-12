@@ -3,6 +3,7 @@
 //   drawClip(ctx, latime, inaltime, clips[0], t) // t = secunde de la inceputul clipului
 // Sunetul: piesa, de la clip.start la clip.end. Acelasi t da mereu aceeasi imagine.
 import { TAU, CAST, box, city, clamp, ease, glow, lit, mix, neon, person, pop, rnd, shade, taper, vert } from './personaje.js'
+import { beach, concert, school, street, tractor } from './scene.js'
 
 const W = 360, H = 640, LEN = 15
 
@@ -17,24 +18,22 @@ const MOOD = {
   calm: { calm: true, a: '#4fd1c5', b: '#8fb8ff', sky: ['#07182a', '#1f5568'] },
 }
 
-const TEXT = { // [pana la refren, dupa refren]
-  dance: {
-    party: ['stai să intre refrenul…', 'acum tu, cu prietena ta'],
-    happy: ['stai să intre refrenul…', 'acum tu, cu prietena ta'],
-    aggressive: ['nu clipi.', 'fă-o și tu, dacă poți'],
-    sad: ['cu cine ai dansa pe asta?', 'trimite-i-o'],
-    romantic: ['cu cine ai dansa pe asta?', 'trimite-i-o'],
-    calm: ['pune căștile și stai un pic', 'trimite-i-o cui are nevoie'],
-  },
-  story: {
-    party: ['POV: ai zis că stai doar o oră', 'e 3 dimineața'],
-    happy: ['POV: toți ai tăi, aceeași seară', 'pe asta o ții minte'],
-    aggressive: ['POV: au zis că nu poți', 'uite-ne acum'],
-    sad: ['POV: ai zis că nu-i mai scrii', 'și a început refrenul'],
-    romantic: ['POV: îți scrie fix când pornește piesa', 'zâmbeai deja'],
-    calm: ['POV: ultimul autobuz spre casă', 'nu te grăbești nicăieri'],
-  },
+// Fara Gemini: scena si textele se aleg dupa starea, genul si "amprenta" piesei. [pana la refren, dupa refren]
+const UP = { party: 1, happy: 1, aggressive: 1 }
+const TEXT = {
+  room: { up: [['stai să intre refrenul…', 'acum tu, cu prietena ta'], ['mama: ce faci acolo?', 'eu:']], calm: [['cu cine ai dansa pe asta?', 'trimite-i-o'], ['încă un dans și plec', 'n-am mai plecat']] },
+  concert: { up: [['în capul meu, sub duș:', 'București, vă aud?'], ['când pornește piesa mea', 'nimeni nu mă oprește']], calm: [['dacă aș cânta-o live…', 'toată sala cu telefoanele sus'], ['o cânt pentru o singură persoană', 'și știe ea cine e']] },
+  beach: { up: [['vara asta, în sfârșit:', 'nu mai plecăm acasă'], ['POV: ai luat liber luni', 'și marți. și miercuri.']], calm: [['POV: marea, fără tine', 'tot a ta e melodia'], ['am venit să uit', 'și a început refrenul']] },
+  terrace: { up: [['POV: ai zis că stai doar o oră', 'e 3 dimineața'], ['POV: toți ai tăi, aceeași seară', 'pe asta o ții minte']] },
+  bus: { calm: [['POV: ai zis că nu-i mai scrii', 'și a început refrenul'], ['POV: ultimul autobuz spre casă', 'mai stau o stație']] },
+  street: { up: [['noi, după primul salariu:', 'orașul e al nostru'], ['10 minute până acasă', 'am ocolit tot orașul']], calm: [['hai să ne plimbăm un pic', 'am făcut tot orașul'], ['nu zicem nimic', 'zice piesa tot']] },
+  car: { up: [['eu: nu-mi place piesa asta', 'tot eu, la refren:']], calm: [['eu: nu mai ascult piese triste', 'tot eu, la refren:']] },
+  tractor: { up: [['când ai doar un tractor', 'dar te simți în Ferrari'], ['tata: du-te și ară', 'eu, la primul rând:']], calm: [['tata: de ce durează atât?', 'eu, pe câmp, cu refrenul:']] },
+  class: { up: [['profa: cine vine la tablă?', 'eu, când aud refrenul:'], ['ora 8, matematică', 'ora 8 și un refren']], calm: [['profa: la ce te gândești?', 'la nimic. la refren.']] },
 }
+const SLOTS = { dance: ['room', 'concert', 'beach'], story: ['terrace', 'bus', 'street', 'beach', 'concert'], joke: ['car', 'tractor', 'class'] }
+const TIMES = ['day', 'sunset', 'night', 'rain'], PAINT = ['#e0392f', '#2f7de0', '#f08a24', '#23a267', '#a04be0']
+const TOPS = ['#f4f1ff', '#2f8d78', '#ffb02e', '#6a5cff', '#ff6b6b', '#38b6d8', '#f277b0', '#9ccf4f'], PANTS = ['#4a5ca8', '#2c3050', '#643a80', '#3d5a52', '#7a4a3a']
 
 export function makeClips(song) {
   const energy = song.energy || [], duration = song.duration || energy.length || 60
@@ -53,13 +52,24 @@ export function makeClips(song) {
     const gap = 60 / (song.bpm || 100)
     beats = Array.from({ length: 80 }, (_, i) => hit + (i - 20) * gap)
   }
-  const mood = MOOD[song.mood] ? song.mood : 'happy'
-  const base = { start, end, hit, beats, mood, generated: true }
-  return [
-    { ...base, kind: 'dance', text: TEXT.dance[mood] },
-    { ...base, kind: 'story', text: TEXT.story[mood] },
-    { ...base, kind: 'joke', text: ['eu: nu-mi place piesa asta', 'tot eu, la refren:'] },
-  ]
+  const mood = MOOD[song.mood] ? song.mood : 'happy', side = UP[mood] ? 'up' : 'calm', used = new Set()
+  const print = Math.round(duration * 100 + (song.bpm || 0) * 37 + energy.reduce((s, x, i) => s + x * (i % 7), 0) * 10) // aceeasi piesa, aceleasi clipuri
+  return ['dance', 'story', 'joke'].map((kind, k) => {
+    const idea = song.clips?.[k], any = (list, n) => list[Math.floor(rnd(print * 0.013 + k * 17 + n) * list.length)]
+    let scene = TEXT[idea?.scene] ? idea.scene : null
+    if (!scene) {
+      const free = SLOTS[kind].filter((s) => TEXT[s][side] && !used.has(s))
+      scene = kind === 'joke' && ['manele', 'populara'].includes(song.genre) ? 'tractor' : any(free, 1)
+    }
+    used.add(scene)
+    const names = Object.keys(CAST).sort((a, b) => rnd(print + k + a.length * 7 + a.charCodeAt(0)) - rnd(print + k + b.length * 7 + b.charCodeAt(0)))
+    const cast = Object.fromEntries(names.map((n, i) => [n, { ...CAST[n], top: any(TOPS.slice(i * 2, i * 2 + 2), 3 + i), pants: any(PANTS, 7 + i) }]))
+    return {
+      start, end, hit, beats, mood, kind, scene, cast, who: names, generated: true, seed: Math.floor(rnd(print + k * 5) * 8), paint: any(PAINT, 11),
+      time: TIMES.includes(idea?.time) ? idea.time : mood === 'sad' ? any(['rain', 'night', 'sunset'], 12) : any(['day', 'sunset', 'night'], 12),
+      text: idea ? [idea.before, idea.after] : any(TEXT[scene][side] || Object.values(TEXT[scene])[0], 13), tag: idea?.post, comments: idea?.comments,
+    }
+  })
 }
 
 // ---------------------------------------------------------------- ritmul
@@ -90,8 +100,8 @@ const MOVES = [
   [-9, 8, 0.14, [-40, 4], [-4, -42], [-24, 0], [22, -18], -0.14],
   [9, 8, -0.14, [4, -42], [40, 4], [-22, -18], [24, 0], 0.14],
 ]
-function dancePose(x, floor, r) {
-  const i = Math.floor(r.count), k = ease((r.count - i) * 1.7), move = (q) => MOVES[((q % 8) + 8) % 8], a = move(i - 1), b = move(i)
+export function dancePose(x, floor, r, seed = 0) {
+  const i = Math.floor(r.count), k = ease((r.count - i) * 1.7), move = (q) => MOVES[(((q * [1, 3, 5, 7][seed % 4] + seed) % 8) + 8) % 8], a = move(i - 1), b = move(i)
   const v = (p) => Array.isArray(a[p]) ? [mix(a[p][0], b[p][0], k), mix(a[p][1], b[p][1], k)] : mix(a[p], b[p], k)
   const hop = Math.sin(k * Math.PI) * 5, lf = v(5), rf = v(6)
   return {
@@ -162,13 +172,13 @@ function dance(g, c, t, r, m) {
     const eyes = on > 0.5 ? 'shut' : 'open'
     shadow(x1, 30); shadow(x2, 30)
     lit(g, light, (o) => {
-      person(o, CAST.vlad, { hip: [x2, hy - 2], lean: -0.04 + s * 0.06, lh: [hand[0] - (x2 - 18), hand[1] - (hy - 53)], rh: [10, 48], lf: [x2 - 11 + s * 5, 580], rf: [x2 + 13 + s * 5, 580 - Math.max(0, -s) * 4], tilt: -0.12 + s * 0.05, turn: -1, eyes, smile: 0.9 })
-      person(o, CAST.ana, { hip: [x1, hy + 3], lean: 0.04 + s * 0.06, rh: [hand[0] - (x1 + 18), hand[1] - (hy - 48)], lh: [-10, 48], lf: [x1 - 12 + s * 5, 580 - Math.max(0, s) * 4], rf: [x1 + 10 + s * 5, 580], tilt: 0.14 + s * 0.05, turn: 1, eyes, smile: 0.9, swing: s * 0.6 })
+      person(o, c.cast.vlad, { hip: [x2, hy - 2], lean: -0.04 + s * 0.06, lh: [hand[0] - (x2 - 18), hand[1] - (hy - 53)], rh: [10, 48], lf: [x2 - 11 + s * 5, 580], rf: [x2 + 13 + s * 5, 580 - Math.max(0, -s) * 4], tilt: -0.12 + s * 0.05, turn: -1, eyes, smile: 0.9 })
+      person(o, c.cast.ana, { hip: [x1, hy + 3], lean: 0.04 + s * 0.06, rh: [hand[0] - (x1 + 18), hand[1] - (hy - 48)], lh: [-10, 48], lf: [x1 - 12 + s * 5, 580 - Math.max(0, s) * 4], rf: [x1 + 10 + s * 5, 580], tilt: 0.14 + s * 0.05, turn: 1, eyes, smile: 0.9, swing: s * 0.6 })
     })
   } else {
     let p
     if (r.on) {
-      p = dancePose(180, 580, r)
+      p = dancePose(180, 580, r, c.seed)
       p.mouth = 0.2 + r.pulse * 0.5
       p.eyes = Math.floor(r.count / 4) % 3 === 2 ? 'shut' : 'open'
     } else { // asteapta, apoi se lasa pe genunchi chiar inainte de refren
@@ -176,7 +186,7 @@ function dance(g, c, t, r, m) {
       p = { hip: [180 + b, 491 - r.pulse * 1.5 + near * 34], lean: 0.02, lh: [-10, 48], rh: [10, 48], lf: [166, 580], rf: [195, 580], tilt: b * 0.04, smile: near ? 1.2 : 0.5 }
     }
     shadow(p.hip[0], 40)
-    lit(g, light, (o) => person(o, CAST.ana, p))
+    lit(g, light, (o) => person(o, c.cast.ana, p))
   }
 }
 
@@ -221,9 +231,9 @@ function bus(g, c, t, r, m) {
   g.save()
   g.translate(180 + sway, 560); g.scale(1.75, 1.75); g.translate(-180, -560)
   const e = lit(g, { dark: 0.3 - on * 0.16, left: m.a, right: m.b, power: 0.18 + on * 0.16, rim: on > 0.4 ? m.a : m.b }, (o) => {
-    const j = CAST.mira.pants
+    const j = c.cast.mira.pants
     taper(o, [171, 560], [160, 604], 15, 14, shade(j, -0.1)); taper(o, [190, 560], [202, 604], 15, 14, j)
-    return person(o, CAST.mira, {
+    return person(o, c.cast.mira, {
       hip: [180, 560], lean: 0.02, lh: [14, 40], rh: [-14, 40], tilt: mix(0.14, -0.16, on), turn: mix(0.2, 0.9, on), phones: true,
       eyes: r.on && r.since > 0.5 ? 'shut' : 'open', brow: romantic ? 0 : -0.9 * (1 - on * 0.5), smile: mix(romantic ? 0.6 : -0.5, 0.75, on),
     })
@@ -299,7 +309,7 @@ function terrace(g, c, t, r, m) {
       ? { hip: [x + b, y], lean: Math.sin((r.count / 2) * Math.PI + i) * 0.07, lh: [-8, -44 - j * 0.3], rh: [10, i === 1 ? -44 : -34 - r.pulse * 14], tilt: Math.sin((r.count * Math.PI) / 2 + i) * 0.12, mouth: 0.4 + r.pulse * 0.5, eyes: (r.n + i) % 5 === 0 ? 'shut' : 'open', swing: -b * 0.4 }
       : { hip: [x + b * 0.5, y], lean: side * -0.05, lh: [-9, 46], rh: [8, 14], tilt: side * -0.12, turn: -side, smile: 1, mouth: i === 0 && Math.sin(t * 9) > 0 ? 0.35 : 0 }
     p.lf = [x - 13, 628 - j]; p.rf = [x + 13, 628 - j]
-    cup(o, person(o, CAST[who], p).R, ['#ff8a3d', '#5fe0d0', '#ff5fa8'][i])
+    cup(o, person(o, c.cast[who], p).R, ['#ff8a3d', '#5fe0d0', '#ff5fa8'][i])
   }))
   g.restore()
   g.fillStyle = vert(g, 590, 640, '#6b3f3a', '#3d2230'); g.fillRect(-40, 592, 440, 120)
@@ -341,7 +351,7 @@ function car(g, c, t, r, m) {
   const seat = (x, draw) => { g.save(); g.translate(x, 500); g.scale(1.62, 1.62); g.translate(-x, -500); lit(g, light, draw); g.restore() }
   // soferul
   const looking = t > c.hit * 0.45
-  seat(104, (o) => person(o, CAST.dan, {
+  seat(104, (o) => person(o, c.cast.dan, {
     hip: [104, 534 - bob * 0.35], lean: s2 * (on ? 0.05 : 0.025), lh: [2, 42], rh: [2, 42], belt: -1, tilt: s1 * (on ? 0.1 : 0.06),
     turn: on ? 0.8 : looking ? 0.9 : 0, mouth: on ? (r.n % 2 ? 0.5 : 0.1) : looking ? 0 : 0.35 * r.pulse, smile: 1.1, brow: on ? 0.6 : 0,
   }))
@@ -356,7 +366,7 @@ function car(g, c, t, r, m) {
     }
   }
   seat(256, (o) => {
-    const q = person(o, CAST.vlad, p)
+    const q = person(o, c.cast.vlad, p)
     if (!on) return
     o.save(); o.translate(q.R[0] - 2, q.R[1]); o.rotate(-0.35); box(o, -5, -19, 10, 25, 2.6, '#0e1020'); box(o, -2.4, -16, 5, 5, 1.6, '#4a5290'); o.restore() // telefonul-microfon
   })
@@ -408,7 +418,7 @@ function caption(g, text, k) {
 
 export function drawClip(g, w, h, clip, t) {
   const m = MOOD[clip.mood], r = rhythm(clip, t), k = Math.max(w / W, h / H)
-  const scene = clip.kind === 'dance' ? dance : clip.kind === 'joke' ? car : m.calm ? bus : terrace
+  const scene = { room: dance, terrace, bus, car, tractor, beach, concert, street, class: school }[clip.scene]
   g.save()
   g.setTransform(k, 0, 0, k, (w - W * k) / 2, (h - H * k) / 2)
   g.save(); scene(g, clip, t, r, m); g.restore()

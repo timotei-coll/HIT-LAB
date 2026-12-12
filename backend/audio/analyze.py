@@ -102,5 +102,7 @@ def analyze(data: bytes, song_id: str, title: str) -> dict:
         "mood_scores": rounded(moods),
         "repetition": round(structure.repetition(grid), 3),
         "gemini_used": heard is not None,
+        "clips": heard["clips"] if heard else None,  # ideas for HitTok
+        "trend": heard["trend"] if heard else None,
         "warnings": warnings,
     }

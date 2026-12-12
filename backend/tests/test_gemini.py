@@ -60,6 +60,13 @@ def test_good_answer_is_counted(monkeypatch):
     assert gemini.songs_used() == 1
 
 
+def test_clip_ideas_are_checked():
+    clip = {"scene": "tractor", "time": "day", "before": "a", "after": "b", "post": "c", "comments": ["d"]}
+    assert gemini.read_answer(answer(clips=[clip] * 3, trend="Trend"), 180)["clips"][0]["scene"] == "tractor"
+    for bad in (None, [], [clip], [{**clip, "scene": "racheta"}] * 3, [{**clip, "before": ""}] * 3):
+        assert gemini.read_answer(answer(clips=bad), 180)["clips"] is None
+
+
 def test_times_outside_the_song_are_dropped():
     assert gemini.read_answer(answer(chorus_start=500), 180)["chorus_start"] is None
     assert gemini.read_answer(answer(has_chorus=False, chorus_start=-1), 180)["chorus_start"] is None

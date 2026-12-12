@@ -30,7 +30,17 @@ MOODS = ("happy", "sad", "party", "romantic", "aggressive", "calm")
 PROMPT = """Listen to this whole song from the Romanian market. Judge only what you hear, the music and the Romanian or English lyrics. Do not try to identify the song.
 genre codes: pop; trap (also hip-hop and rap); manele (oriental Balkan ornaments, often accordion or synth solos); dance (club and electronic); rock; populara (traditional Romanian folk); other.
 mood codes: happy; sad; party; romantic; aggressive; calm.
-Give a probability for every code; each group sums to 1. Give the start in seconds of the first sung or rapped line of real lyrics (not shouts) and of the first full chorus. If the song truly has no chorus, has_chorus is false and chorus_start is -1."""
+Give a probability for every code; each group sums to 1. Give the start in seconds of the first sung or rapped line of real lyrics (not shouts) and of the first full chorus. If the song truly has no chorus, has_chorus is false and chorus_start is -1.
+
+Then invent 3 funny or touching 15-second cartoon clips that young Romanians would post with exactly this song: first a dance clip, then a story, then a joke. They start 3 seconds before the chorus and change when it hits. Use 3 different scenes that fit this song's theme; take car only if nothing else fits, it is overused.
+scene codes: room (dancing at home, neon); terrace (friends partying on a roof); bus (alone with headphones on a night bus); car (friend hates the song, then sings it loudest); tractor (driving a tractor in the village, sunglasses); beach; concert (singing on stage to a crowd); street (two friends on scooters); class (asleep at school, then dancing on the desk).
+time codes: day; sunset; night; rain.
+Write in natural, correct Romanian with diacritics, as teenagers do, specific to the theme of this song. before: on-screen text until the chorus, at most 40 characters. after: the punchline at the chorus, at most 36 characters. post: the caption, at most 60 characters. comments: 3 short varied reactions, one of them critical. trend: a catchy name for the trend, at most 30 characters. Never quote the lyrics, never name real people or brands, nothing vulgar or offensive."""
+
+
+SCENES = ("room", "terrace", "bus", "car", "tractor", "beach", "concert", "street", "class")
+TIMES = ("day", "sunset", "night", "rain")
+_TEXT = {"type": "STRING"}
 
 
 def _numbers(names):
@@ -39,8 +49,15 @@ def _numbers(names):
 
 SCHEMA = {"type": "OBJECT",
           "properties": {"genre": _numbers(GENRES), "mood": _numbers(MOODS), "has_chorus": {"type": "BOOLEAN"},
-                         "vocals_start": {"type": "NUMBER"}, "chorus_start": {"type": "NUMBER"}},
-          "required": ["genre", "mood", "has_chorus", "vocals_start", "chorus_start"]}
+                         "vocals_start": {"type": "NUMBER"}, "chorus_start": {"type": "NUMBER"}, "trend": _TEXT,
+                         "clips": {"type": "ARRAY", "minItems": 3, "maxItems": 3, "items": {
+                             "type": "OBJECT",
+                             "properties": {"scene": {"type": "STRING", "enum": list(SCENES)},
+                                            "time": {"type": "STRING", "enum": list(TIMES)},
+                                            "before": _TEXT, "after": _TEXT, "post": _TEXT,
+                                            "comments": {"type": "ARRAY", "items": _TEXT, "minItems": 3, "maxItems": 3}},
+                             "required": ["scene", "time", "before", "after", "post", "comments"]}}},
+          "required": ["genre", "mood", "has_chorus", "vocals_start", "chorus_start", "trend", "clips"]}
 
 
 def _key() -> str:
@@ -75,11 +92,25 @@ def _scores(raw: dict, names) -> dict:
     return {n: v / total for n, v in values.items()}
 
 
+def _clips(answer: dict) -> list | None:
+    """The ideas for the HitTok clips, or None if anything is missing."""
+    try:
+        clips = [{"scene": c["scene"], "time": c["time"], "before": c["before"].strip()[:60],
+                  "after": c["after"].strip()[:60], "post": c["post"].strip()[:90],
+                  "comments": [str(x).strip()[:120] for x in c["comments"][:3]]} for c in answer["clips"][:3]]
+    except (KeyError, TypeError, AttributeError):
+        return None
+    ok = len(clips) == 3 and all(c["scene"] in SCENES and c["time"] in TIMES and c["before"] and c["after"]
+                                 and c["post"] and c["comments"] for c in clips)
+    return clips if ok else None
+
+
 def read_answer(answer: dict, duration: float) -> dict:
     """Checks the answer: the model may return anything."""
     start = float(answer["chorus_start"])
     return {"genre": _scores(answer["genre"], GENRES), "mood": _scores(answer["mood"], MOODS),
             "has_chorus": bool(answer["has_chorus"]),
+            "clips": _clips(answer), "trend": str(answer.get("trend") or "").strip()[:40] or None,
             "chorus_start": start if answer["has_chorus"] and 0 <= start < duration - 5 else None}
 
 

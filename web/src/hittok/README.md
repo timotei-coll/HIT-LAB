@@ -1,6 +1,6 @@
 # HitTok: clipurile virtuale
 
-Trei clipuri de 15 secunde (dansul, povestea, gluma), desenate din cod pe refrenul piesei, într-un ecran de telefon cu swipe, like, comentarii, salvare, repost și trimitere.
+Trei clipuri de 15 secunde (dansul, povestea, gluma), diferite pentru fiecare piesă, desenate din cod pe refren, într-un ecran de telefon cu swipe, like, comentarii, salvare, repost și trimitere.
 
 **De încercat:** pornești serverul și site-ul, apoi deschizi `http://localhost:5173/hittok-test.html` și alegi un mp3.
 
@@ -33,6 +33,12 @@ import HitTok from './hittok/HitTok'
 | `follow`, `unfollow` | 0 |
 
 Suma punctelor dă săgeata de lângă scor: `rotate(${-65 * Math.tanh(points / 6)}deg)`. Punctele sunt alegerea noastră, nu date reale, și nu schimbă Hit Score-ul din simulare.
+
+## De ce diferă clipurile
+
+Sunt 9 scene desenate: cameră, terasă, autobuz, mașină, tractor, plajă, concert, trotinete, clasă. Gemini le alege după piesă și scrie textele, postarea și comentariile (`analysis.clips`). Dacă `analysis.clips` e `null`, scena și textele se aleg din cele pregătite în `clipuri.js`, după starea, genul și sunetul piesei. `analysis.trend` e numele trendului, pentru verdict.
+
+Scenă nouă: o funcție în `scene.js`, adăugată în `TEXT`, `SLOTS` și `drawClip` din `clipuri.js` și în `SCENES` din `backend/audio/gemini.py`.
 
 ## Bine de știut
 

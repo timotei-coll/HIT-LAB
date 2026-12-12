@@ -6,7 +6,7 @@ from pathlib import Path
 
 STORAGE = Path(__file__).resolve().parent.parent / "storage"
 # Raise this when the analysis changes, so old results are computed again.
-VERSION = 4
+VERSION = 5
 
 
 def song_id_for(data: bytes) -> str:
