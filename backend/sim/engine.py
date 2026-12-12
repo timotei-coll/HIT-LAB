@@ -1,4 +1,4 @@
-import base64
+﻿import base64
 
 import numpy as np
 
@@ -217,6 +217,155 @@ def build_breakdown(agents, states):
     }
 
 
+def choose_skip_second(
+    analysis,
+    agents,
+    agent_id,
+    duration,
+    rng
+):
+    n_seconds = max(1, int(duration) - 1)
+
+    seconds = np.arange(
+        1, n_seconds + 1, dtype=float
+    )
+
+    patience = max(
+        float(agents["intro_patience"][agent_id]),
+        1.0
+    )
+
+    preferred_energy = float(
+        agents["preferred_energy"][agent_id]
+    )
+
+    intro_risk = np.zeros(n_seconds)
+    chorus_risk = np.zeros(n_seconds)
+    energy_risk = np.zeros(n_seconds)
+    genre_risk = np.zeros(n_seconds)
+
+    # Intro duration and individual patience.
+    intro = analysis.get("intro_end")
+
+    if intro is not None and intro > 0:
+        during_intro = seconds <= intro
+
+        intro_risk = during_intro * (
+            0.4 * seconds / patience
+            + 2.0 * np.maximum(
+                seconds - patience, 0
+            ) / patience
+        )
+
+    # Local energy mismatch.
+    raw_energy = analysis.get("energy")
+
+    if raw_energy is not None and len(raw_energy):
+        energy = np.asarray(raw_energy, dtype=float)
+
+        indices = np.minimum(
+            seconds.astype(int),
+            len(energy) - 1
+        )
+
+        local_energy = energy[indices]
+
+        valid = np.isfinite(local_energy)
+
+        energy_risk[valid] = 2.5 * np.maximum(
+            preferred_energy - local_energy[valid],
+            0
+        )
+
+    # Waiting for the first chorus.
+    chorus = analysis.get("chorus")
+    chorus_multiplier = np.ones(n_seconds)
+
+    if chorus is not None:
+        start = chorus.get("start")
+        end = chorus.get("end")
+
+        if start is not None and 0 < start < duration:
+            chorus_risk = (
+                (seconds < start)
+                * 0.8
+                * np.maximum(seconds - 10, 0)
+                / 30
+            )
+
+            if end is None:
+                end = start + 10
+
+            during_chorus = (
+                (seconds >= start)
+                & (seconds <= end)
+            )
+
+            chorus_multiplier[during_chorus] = 0.35
+
+    # Genre mismatch.
+    genre = analysis.get("genre")
+
+    if genre in GENRES:
+        genre_index = GENRES.index(genre)
+
+        if not agents["genre_mask"][agent_id, genre_index]:
+            genre_risk[:] = 0.35
+
+    # Repetition becomes more important later.
+    repetition = float(
+        analysis.get("repetition") or 0
+    )
+
+    repetition = np.clip(repetition, 0, 1)
+
+    repetition_risk = (
+        2.0
+        * repetition
+        * (seconds / duration) ** 3
+    )
+
+    # Keep the existing API reason codes.
+    factors = np.stack([
+        intro_risk + chorus_risk,
+        energy_risk,
+        genre_risk,
+        repetition_risk
+    ])
+
+    labels = [
+        "intro_too_long",
+        "low_energy",
+        "not_my_genre",
+        "too_repetitive"
+    ]
+
+    # Conditional distribution of skip timing.
+    weights = (
+        0.05 + factors.sum(axis=0)
+    ) * chorus_multiplier
+
+    cumulative = np.cumsum(weights)
+
+    # Consume exactly one random value.
+    draw = rng.random() * cumulative[-1]
+
+    index = min(
+        int(np.searchsorted(cumulative, draw)),
+        n_seconds - 1
+    )
+
+    second = min(
+        float(seconds[index]),
+        duration
+    )
+
+    dominant = int(
+        np.argmax(factors[:, index])
+    )
+
+    return second, labels[dominant]
+
 def run_simulation(analysis, target, seed=42):
 
     rng = np.random.default_rng(seed + 2000)
@@ -318,38 +467,16 @@ def run_simulation(analysis, target, seed=42):
 
                 states[agent_id] = STATE_SKIPPED
 
-                patience = agents[
-                    "intro_patience"
-                ][agent_id]
-
-                second = rng.uniform(
-                    1,
-                    max(1, min(patience, duration))
+                second, reason = choose_skip_second(
+                    analysis,
+                    agents,
+                    agent_id,
+                    duration,
+                    rng
                 )
 
-                skip_second[agent_id] = min(
-                    second, duration
-                )
-
-                if intro > patience:
-                    reasons[agent_id] = (
-                        "intro_too_long"
-                    )
-
-                elif score < 0.4:
-                    reasons[agent_id] = (
-                        "not_my_genre"
-                    )
-
-                elif repetition > 0.7:
-                    reasons[agent_id] = (
-                        "too_repetitive"
-                    )
-
-                else:
-                    reasons[agent_id] = (
-                        "low_energy"
-                    )
+                skip_second[agent_id] = second
+                reasons[agent_id] = reason
 
             elif rng.random() < love_probability:
 
@@ -692,3 +819,4 @@ if __name__ == "__main__":
     )
 
     print("\nALL SIMULATION TESTS PASSED")
+
