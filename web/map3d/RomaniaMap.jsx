@@ -3,6 +3,7 @@ import { useState, useEffect, useMemo, useRef } from 'react'
 
 import MapCanvas from './MapCanvas.jsx'
 import MapControls from './MapControls.jsx'
+import AgentChat from './AgentChat.jsx'
 
 import {
   getGeography,
@@ -289,6 +290,14 @@ export default function RomaniaMap({
   Tired day: {agentDetails.tired_day ?? 'Not tired'}
 </p>
             </>
+          )}
+
+          {simulation && (
+            <AgentChat
+              key={`${simulation.sim_id}:${selectedAgent}`}
+              agentId={selectedAgent}
+              simId={simulation.sim_id}
+            />
           )}
 
           <button onClick={() => selectAgent(null)}>

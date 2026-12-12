@@ -1,4 +1,3 @@
-
 async function request(path, options = {}) {
   const response = await fetch(path, options)
 
@@ -45,4 +44,25 @@ export function getAgent(agentId, simId) {
   return request(
     `/api/agent/${agentId}?sim_id=${simId}`
   )
+}
+
+export function chatWithAgent(
+  agentId,
+  simId,
+  question,
+  history = []
+) {
+  return request(`/api/agent/${agentId}/chat`, {
+    method: 'POST',
+
+    headers: {
+      'Content-Type': 'application/json',
+    },
+
+    body: JSON.stringify({
+      sim_id: simId,
+      question,
+      history,
+    }),
+  })
 }

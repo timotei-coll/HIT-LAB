@@ -189,6 +189,38 @@ Fiecare listă are 10.000 de valori, în ordinea `id`-ului.
 - `skip_second` și `reason` sunt completate doar dacă `state` e `1`, altfel `null`.
 - `tired_day`: ziua din care nu mai ascultă piesa fiindcă s-a plictisit, sau `null`. Poate fi completat doar dacă `state` e `2` sau `3`.
 
+## 6. `POST /api/agent/{id}/chat`
+
+Chat cu un ascultător virtual. Doar citește rezultatul simulării; nu schimbă agenții, stările sau Hit Score-ul. Detalii: `docs/AI_LISTENER_CHAT.md`.
+
+```json
+{
+  "sim_id": "sim_d8fb27a80e53",
+  "question": "De ce ai dat skip?",
+  "history": [
+    { "role": "user", "text": "Ce muzica preferi?" },
+    { "role": "assistant", "text": "Imi plac trap si rock." }
+  ]
+}
+```
+
+- `history` e opțional (maximum 50 de mesaje trimise, backend-ul folosește ultimele 8). Cererile vechi cu doar `sim_id` și `question` funcționează la fel.
+- `question`: 1–1000 de caractere.
+
+```json
+{
+  "agent_id": 38,
+  "sim_id": "sim_d8fb27a80e53",
+  "answer": "Am renuntat la secunda 10...",
+  "mode": "ai",
+  "model": "claude-opus-5-5",
+  "synthetic": true
+}
+```
+
+- `mode`: `ai` (model generativ) sau `fallback` (răspuns pe reguli, când AI-ul nu e configurat sau nu răspunde). `model` e `null` la `fallback`.
+- `synthetic` e mereu `true`.
+
 ## Coduri permise
 
 Folosim exact aceste texte, și în date, și în cod.
