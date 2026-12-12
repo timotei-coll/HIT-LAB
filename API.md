@@ -20,7 +20,7 @@
 | `GET /api/population` | dă pozițiile agenților pentru hartă | Doby |
 | `GET /api/agent/{id}?sim_id=...` | dă un agent și reacția lui | Doby |
 | `POST /api/agent/{id}/chat` | vorbește cu agentul | Timotei, mai târziu |
-| `POST /api/crowd/join`, `WS /ws/crowd` | chestionarul QR | Timotei, mai târziu |
+| `/api/crowd/*`, `WS /ws/crowd` | leagă telefoanele din sală de ecranul mare | Timotei |
 | `POST /api/sim/{sim_id}/edit` | modifică piesa și o retestează | Timotei, mai târziu |
 
 ## 1. `POST /api/analyze`
@@ -216,6 +216,21 @@ Folosim exact aceste texte, și în date, și în cod.
   - `not_my_genre`: nu e genul lui
   - `too_repetitive`: prea repetitivă
 - **`county`** (codurile auto, 42): `AB`, `AG`, `AR`, `B`, `BC`, `BH`, `BN`, `BR`, `BT`, `BV`, `BZ`, `CJ`, `CL`, `CS`, `CT`, `CV`, `DB`, `DJ`, `GJ`, `GL`, `GR`, `HD`, `HR`, `IF`, `IL`, `IS`, `MH`, `MM`, `MS`, `NT`, `OT`, `PH`, `SB`, `SJ`, `SM`, `SV`, `TL`, `TM`, `TR`, `VL`, `VN`, `VS`
+
+## 6. `/api/crowd/*` și `WS /ws/crowd`
+
+Leagă telefoanele din sală de ecranul mare. Se folosesc prin `web/src/live/live.js`, explicat în `web/src/live/README.md`.
+
+| Adresă | Ce face |
+|---|---|
+| `POST /api/crowd/join` `{nickname, agent_id}` | dă `{token, nickname, agent_id}`; `agent_id` poate fi `null` |
+| `POST /api/crowd/show` `{song_id, start, title, artist, sim_id}` | alege piesa; doar de pe laptopul cu serverul |
+| `GET /api/crowd/show`, `GET /api/crowd/clip.mp3` | piesa aleasă și cele 15 secunde de sunet |
+| `POST /api/crowd/reset` | șterge oamenii și acțiunile; doar de pe laptopul cu serverul |
+| `WS /ws/crowd?token=...` | telefonul: trimite `{action, clip, to}` și primește noutățile |
+| `WS /ws/crowd` | ecranul mare: doar primește |
+
+Mesaje primite: `state`, `you`, `join`, `show`, `reset` și `action`, care are `person`, `action`, `clip`, `totals`, `reached`, `trend` (-1..1) și `lines`: `[de_la, la, reacția, pasul]`.
 
 ## Erori
 

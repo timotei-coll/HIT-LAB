@@ -7,6 +7,7 @@ export default defineConfig({
   server: {
     proxy: {
       '/api': 'http://localhost:8000',
+      '/ws': { target: 'ws://localhost:8000', ws: true },
     },
     // Panoul citește piesele gata analizate din ../data/examples.
     fs: { allow: ['..'] },

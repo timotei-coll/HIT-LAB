@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="ro">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Live, probă</title>
+<style>
+  * { box-sizing: border-box }
+  body { margin: 0; height: 100dvh; display: grid; grid-template-rows: auto 1fr; background: #14102b; color: #f3f0ff; font: 15px/1.4 Inter, system-ui, sans-serif; overflow: hidden }
+  header, form { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; justify-content: center; padding: 10px 16px }
+  button, .file { min-height: 42px; padding: 9px 14px; border: 1px solid #5a4f90; border-radius: 9px; background: none; color: inherit; font: inherit; cursor: pointer }
+  .file input { position: absolute; width: 1px; opacity: 0 } .file:focus-within, button:focus-visible { outline: 3px solid #ffd25e }
+  input[type=text] { min-height: 44px; padding: 0 12px; border: 0; border-radius: 9px; font: 16px system-ui }
+  main { position: relative; min-height: 0 } canvas { position: absolute; inset: 0; width: 100%; height: 100% }
+  #score { position: absolute; left: 20px; top: 8px } #score b { font-size: 54px; line-height: 1 } #score svg { transition: transform .5s, color .3s; vertical-align: -5px }
+  #counts { position: absolute; left: 20px; bottom: 16px; color: #cbc5ea; font-variant-numeric: tabular-nums } #counts p { margin: 4px 0 0 }
+  #stage { height: 100%; display: grid; place-content: center }
+</style>
+<body>
+<script type="module">
+import { makeClips } from '/src/hittok/clipuri.js'
+import { mountHitTok } from '/src/hittok/hittok.js'
+import '/src/hittok/hittok.css'
+import { TEXT, joinCrowd, loadShow, resetCrowd, startShow, watchCrowd } from '/src/live/live.js'
+import { makeLines } from '/src/live/lines.js'
+const $ = (q) => document.querySelector(q), add = (html) => document.body.insertAdjacentHTML('beforeend', html)
+new URLSearchParams(location.search).has('tel') ? phone() : screen()
+
+// ------------------------------------------------ telefonul: aici vine chestionarul lui Matei
+function phone() {
+  add('<form><label>Porecla <input type="text" maxlength="16" required></label><button>Intră</button><span role="status"></span></form><main><div id="stage"></div></main>')
+  const say = (t) => { $('[role=status]').textContent = t }
+  $('form').onsubmit = async (e) => {
+    e.preventDefault()
+    let tok, live, busy = false
+    const show = async () => {
+      if (busy) return
+      busy = true
+      try { const s = await loadShow(); if (!tok || tok.title !== s.title) { tok?.destroy(); tok = Object.assign(mountHitTok($('#stage'), { ...s, me: live?.nickname, onAction: (a) => live.onAction(a) }), { title: s.title }) } }
+      catch (error) { say(error.message) }
+      busy = false
+    }
+    try {
+      live = await joinCrowd({ nickname: $('input').value, onShow: () => show(), onReach: (n) => tok?.say(`Ai dus piesa la ${n} ${n === 1 ? 'om virtual' : 'oameni virtuali'}`), onReset: () => location.reload() })
+      $('form').innerHTML = `<span role="status"></span>`; say(`Ești ${live.nickname}`)
+    } catch (error) { say(error.message) }
+  }
+}
+
+// ------------------------------------------------ ecranul mare
+async function screen() {
+  add(`<header><label class="file">Alege piesa<input type="file" accept="audio/*"></label><button id="tel">Deschide un telefon</button><button id="reset">Golește sala</button><span role="status"></span></header>
+  <main><canvas></canvas><div id="score" hidden><b>0</b> Hit Score <span id="day"></span><br><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17M14 6l6 6-6 6"/></svg> Sala</div>
+  <div id="counts"><span></span><p></p></div></main>`)
+  const say = (t) => { $('[role=status]').textContent = t }, canvas = $('canvas'), g = canvas.getContext('2d')
+  const [pop, geo] = await Promise.all(['/api/population?seed=42', '/api/geography'].map((u) => fetch(u).then((r) => r.json())))
+  let states = null, sim = null, day = 0, from = 0, box
+  const project = (lon, lat) => [box.x + (lon - 20.2) * box.k * 0.7, box.y + (48.3 - lat) * box.k]
+  const lines = makeLines((i) => project(pop.lon[i], pop.lat[i]))
+  const rings = geo.features.flatMap((f) => (f.geometry.type === 'Polygon' ? [f.geometry.coordinates] : f.geometry.coordinates).map((p) => p[0]))
+  const back = document.createElement('canvas')
+  function paint() { // harta si punctele, doar cand se schimba ziua
+    back.width = canvas.width; back.height = canvas.height
+    const b = back.getContext('2d'), d = devicePixelRatio
+    b.scale(d, d); b.strokeStyle = '#4a4183'; b.fillStyle = '#1e1842'; b.lineWidth = 1
+    for (const r of rings) { b.beginPath(); r.forEach(([x, y], i) => b[i ? 'lineTo' : 'moveTo'](...project(x, y))); b.fill(); b.stroke() }
+    for (let i = 0; i < pop.n_agents; i++) { const s = states?.[day]?.[i] ?? 0; b.globalAlpha = s ? 0.95 : 0.35; b.fillStyle = ['#6d66a0', '#ff5d6c', '#f4f1ff', '#ff5fae'][s]; const [x, y] = project(pop.lon[i], pop.lat[i]); b.fillRect(x - 1, y - 1, s ? 2.6 : 1.6, s ? 2.6 : 1.6) }
+  }
+  function size() { const w = canvas.clientWidth, h = canvas.clientHeight, k = Math.min(w / 6.9, h / 5); box = { k, x: (w - 9.7 * 0.7 * k) / 2, y: (h - 4.85 * k) / 2 }; canvas.width = w * devicePixelRatio; canvas.height = h * devicePixelRatio; paint() }
+  addEventListener('resize', size); size()
+  function frame(now) {
+    if (sim) {
+      const d = Math.min(30, Math.floor((now - from) / 900))
+      if (d !== day && states) { // botii trimit, scorul creste pana la valoarea din simulare
+        day = d; paint()
+        sim.shares.filter((s) => s[0] === day).slice(0, 40).forEach((s, i) => setTimeout(() => lines.bot(s[1], s[2]), i * 20))
+        const heard = (n) => states[n].reduce((t, s) => t + (s > 0), 0)
+        $('#score b').textContent = Math.round(sim.summary.hit_score * heard(day) / Math.max(1, heard(30))); $('#day').textContent = `ziua ${day}`
+      }
+    }
+    g.setTransform(1, 0, 0, 1, 0, 0); g.drawImage(back, 0, 0); g.scale(devicePixelRatio, devicePixelRatio)
+    lines.draw(g, now); requestAnimationFrame(frame)
+  }
+  requestAnimationFrame(frame)
+  function count(m) {
+    const t = m.totals; $('#counts span').textContent = `♥ ${t.like}   ↻ ${t.repost}   ➤ ${t.share}   ⚑ ${t.save}   Sala a ajuns la ${m.reached} boți`
+    const a = $('#score svg'); a.style.transform = `rotate(${-65 * m.trend}deg)`; a.style.color = m.trend > 0 ? '#4be3a0' : m.trend < 0 ? '#ff7b7b' : '#b9b2dd'
+  }
+  watchCrowd((m) => {
+    if (m.type === 'state') { lines.people(m.people); count(m) }
+    if (m.type === 'join') lines.person(m.person)
+    if (m.type === 'action') { lines.crowd(m); count(m); if (TEXT[m.action]) $('#counts p').textContent = `${m.person.nickname} ${TEXT[m.action]}` }
+    if (m.type === 'reset') { lines.clear(); location.reload() }
+  })
+  $('#tel').onclick = () => open('/live-test.html?tel', '_blank')
+  $('#reset').onclick = () => resetCrowd().catch((e) => say(e.message))
+  $('input').onchange = async (e) => {
+    const file = e.target.files[0]
+    if (!file) return
+    try {
+      const ok = async (r) => { const b = await r.json(); if (!r.ok) throw new Error(b.detail?.message || 'Serverul a dat eroare.'); return b }
+      const body = new FormData(); body.append('file', file); say('Analizez piesa, durează cam un minut…')
+      const analysis = await ok(await fetch('/api/analyze', { method: 'POST', body })); say('Simulez 30 de zile…')
+      const { sim_id } = await ok(await fetch('/api/simulate', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ song_id: analysis.song_id }) }))
+      sim = await ok(await fetch(`/api/sim/${sim_id}`)); states = sim.states.map((s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0))); day = -1; from = performance.now(); $('#score').hidden = false
+      await startShow({ songId: analysis.song_id, start: makeClips(analysis)[0].start, title: analysis.title, simId: sim_id }); say(`„${analysis.title}” e pe telefoane`)
+    } catch (error) { say(error.message) }
+  }
+}
+</script>
+</body>
+</html>

@@ -17,6 +17,7 @@ from sim.population import (
 
 from sim.engine import run_simulation
 from audio.router import router as audio_router
+from crowd.router import hub as crowd, router as crowd_router
 
 
 app = FastAPI(
@@ -38,10 +39,12 @@ app.add_middleware(
 
 
 app.include_router(audio_router)
+app.include_router(crowd_router)
 
 
 # Simulation storage.
 SIMULATIONS = {}
+crowd.simulations = SIMULATIONS
 
 # Temporary local audio analysis for testing.
 TEST_ANALYSES = {

@@ -29,3 +29,8 @@ def save(song_id: str, data: bytes, analysis: dict) -> None:
     temp = target.with_suffix(".tmp")
     temp.write_text(json.dumps(analysis, ensure_ascii=False), encoding="utf-8")
     temp.replace(target)
+
+
+def audio_path(song_id: str) -> Path | None:
+    path = STORAGE / song_id / "song"
+    return path if re.fullmatch(r"[0-9a-f]{12}", song_id) and path.exists() else None

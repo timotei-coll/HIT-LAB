@@ -227,6 +227,7 @@ export function mountHitTok(root, { title, artist = '', analysis, audioUrl, cut 
   addEventListener('resize', fit)
   fit(); paint(); frame = requestAnimationFrame(tick)
   return {
+    say: toast, // un mesaj scurt peste clip, de exemplu „Ai dus piesa la 14 oameni”
     destroy() { alive = false; cancelAnimationFrame(frame); audio.pause(); removeEventListener('resize', fit); removeEventListener('keydown', keys); box.remove() },
   }
 }
