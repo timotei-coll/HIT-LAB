@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ro">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HitTok, test</title>
+<style>
+  body { margin: 0; height: 100dvh; display: grid; grid-template-rows: auto 1fr; background: #1b1735; color: #f3f0ff; font: 16px system-ui, sans-serif }
+  header { padding: 12px; text-align: center }
+  #stage { min-height: 0; display: grid; place-content: center }
+</style>
+<body>
+<header><label>Alege o piesă (mp3): <input type="file" accept="audio/*"></label> <span role="status"></span></header>
+<main id="stage"></main>
+<script type="module">
+import { mountHitTok } from '/src/hittok/hittok.js'
+import '/src/hittok/hittok.css'
+const status = document.querySelector('[role=status]'), stage = document.querySelector('#stage')
+let tok, points
+document.querySelector('input').onchange = async (e) => {
+  const file = e.target.files[0]
+  if (!file) return
+  status.textContent = 'Analizez piesa, durează cam un minut…'
+  try {
+    const body = new FormData()
+    body.append('file', file)
+    const r = await fetch('/api/analyze', { method: 'POST', body })
+    if (!r.ok) throw new Error(`Serverul a răspuns ${r.status}`)
+    const analysis = await r.json()
+    tok?.destroy()
+    points = 0
+    status.textContent = 'Gata'
+    tok = mountHitTok(stage, {
+      title: analysis.title, analysis, audioUrl: URL.createObjectURL(file),
+      onAction: (a) => { points += a.points; status.textContent = `${a.action}, total ${points}` },
+    })
+  } catch (error) { status.textContent = `Nu a mers: ${error.message}` }
+}
+</script>
+</body>
+</html>

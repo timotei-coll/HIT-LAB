@@ -1,0 +1,104 @@
+/* Ecranul HitTok. Pe calculator apare intr-un iPhone, pe un telefon adevarat ocupa tot ecranul. */
+.ht { position: relative; flex: none; width: 393px; height: 852px; overflow: hidden; border-radius: 55px; background: #000; color: #fff; font: 14px/1.35 -apple-system, "SF Pro Text", Inter, "Segoe UI", system-ui, sans-serif; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent }
+.ht-case { position: relative; flex: none; padding: 12px; border-radius: 67px; background: #08080b; box-shadow: 0 0 0 2px #5d5f69, 0 0 0 5px #24252c, 0 0 0 6px #70727d }
+.ht-case::before, .ht-case::after { content: ""; position: absolute; width: 4px; border-radius: 2px; background: #555761 }
+.ht-case::before { left: -9px; top: 178px; height: 62px; box-shadow: 0 78px 0 #555761, 0 -60px 0 -14px #555761 }
+.ht-case::after { right: -9px; top: 214px; height: 98px }
+.ht *, .ht *::before { box-sizing: border-box }
+.ht button { border: 0; padding: 0; background: none; color: inherit; font: inherit; cursor: pointer; touch-action: manipulation }
+.ht button:focus-visible, .ht input:focus-visible { outline: 2px solid #fff; outline-offset: 2px }
+.ht svg { display: block }
+
+/* bara de sus a telefonului */
+.ht-status { position: absolute; z-index: 5; inset: 0 0 auto; height: 54px; padding: 18px 30px 0 50px; display: flex; justify-content: space-between; align-items: center; font-size: 17px; font-weight: 600; pointer-events: none }
+.ht-status span { display: flex; gap: 6px; align-items: center }
+.ht-island { position: absolute; z-index: 6; left: 50%; top: 11px; width: 124px; height: 36px; margin-left: -62px; border-radius: 18px; background: #000; pointer-events: none }
+.ht-island::after { content: ""; position: absolute; right: 11px; top: 12px; width: 12px; height: 12px; border-radius: 50%; background: radial-gradient(circle at 40% 40%, #263457, #090b14 70%) }
+.ht-tabs { position: absolute; z-index: 4; inset: 58px 0 auto; display: flex; justify-content: center; gap: 20px; font-size: 17px; font-weight: 600; color: rgba(255, 255, 255, .66); text-shadow: 0 1px 3px rgba(0, 0, 0, .5); pointer-events: none }
+.ht-tabs b { position: relative; color: #fff; font-weight: 700 }
+.ht-tabs b::after { content: ""; position: absolute; left: 50%; bottom: -7px; width: 28px; height: 3px; margin-left: -14px; border-radius: 2px; background: #fff }
+.ht-tabs svg { position: absolute; right: 16px; top: -1px }
+
+/* clipurile */
+.ht-feed { position: absolute; inset: 0 0 83px; overflow: hidden; touch-action: none; cursor: pointer }
+.ht-clip { position: absolute; inset: 0; will-change: transform }
+.ht-clip canvas { position: absolute; width: 100%; height: 100% }
+.ht-clip::after { content: ""; position: absolute; inset: auto 0 0; height: 46%; background: linear-gradient(rgba(0, 0, 0, 0), rgba(0, 0, 0, .62)); pointer-events: none }
+.ht-rail { position: absolute; z-index: 2; right: 8px; bottom: 14px; width: 52px; display: grid; justify-items: center; gap: 13px; font-size: 12px; font-weight: 600; text-shadow: 0 1px 2px rgba(0, 0, 0, .55) }
+.ht-rail button { display: grid; justify-items: center; gap: 2px; min-width: 48px; min-height: 48px }
+.ht-rail button > svg { filter: drop-shadow(0 1px 2px rgba(0, 0, 0, .4)); transition: transform .12s }
+.ht-rail button:active > svg { transform: scale(.86) }
+.ht-face { position: relative; width: 48px; height: 48px; border: 1.5px solid #fff; border-radius: 50%; display: grid; place-items: center; font-size: 19px; font-weight: 700; text-shadow: none }
+.ht-rail .ht-follow { position: relative; margin-bottom: 7px }
+.ht-plus { position: absolute; left: 50%; bottom: -9px; width: 22px; height: 22px; margin-left: -11px; border-radius: 50%; background: #ff2d55; display: grid; place-items: center; font: 700 17px/1 system-ui; text-shadow: none }
+.ht-follow[aria-pressed=true] .ht-plus { background: #fff; color: #ff2d55; font-size: 13px }
+.ht-like path { fill: #fff; transition: fill .12s }
+.ht-like[aria-pressed=true] path { fill: #ff2d55 }
+.ht-like[aria-pressed=true] svg { animation: ht-pop .36s }
+.ht-save[aria-pressed=true] path { fill: #ffc82e }
+.ht-disc { width: 46px; height: 46px; border-radius: 50%; background: radial-gradient(circle, var(--c) 0 32%, #17171c 33% 60%, #2b2b33 61% 64%, #17171c 65%); animation: ht-spin 5s linear infinite }
+.ht-text { position: absolute; z-index: 2; left: 12px; right: 84px; bottom: 14px; display: grid; gap: 6px; text-shadow: 0 1px 2px rgba(0, 0, 0, .5) }
+.ht-text b { font-size: 16px }
+.ht-text small { font-size: 12px; opacity: .85 }
+.ht-again { display: none; justify-self: start; padding: 4px 9px; border-radius: 6px; background: rgba(0, 0, 0, .48); font-size: 12px; font-weight: 600; text-shadow: none }
+.ht-again.on { display: block }
+.ht-song { display: flex; gap: 7px; align-items: center; overflow: hidden; white-space: nowrap }
+.ht-song svg { flex: none }
+.ht-song div { overflow: hidden; flex: 1; -webkit-mask: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); mask: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent) }
+.ht-song i { display: inline-block; font-style: normal; animation: ht-run 9s linear infinite }
+.ht-heart { position: absolute; z-index: 3; width: 96px; margin: -48px; pointer-events: none; animation: ht-heart .8s forwards }
+.ht-pause { position: absolute; z-index: 3; left: 50%; top: 50%; margin: -36px; opacity: .6; pointer-events: none; display: none }
+.ht.paused .ht-pause { display: block }
+.ht.paused .ht-disc, .ht.paused .ht-song i { animation-play-state: paused }
+.ht-time { position: absolute; z-index: 4; left: 0; right: 0; bottom: 83px; height: 2px; background: rgba(255, 255, 255, .28); pointer-events: none }
+.ht-time i { display: block; height: 100%; background: #fff; transform-origin: 0 0 }
+
+/* bara de jos */
+.ht-nav { position: absolute; inset: auto 0 0; height: 83px; padding: 8px 6px 0; display: grid; grid-template-columns: repeat(5, 1fr); justify-items: center; align-items: start; background: #000; font-size: 10.5px; font-weight: 500; color: #9a9aa2 }
+.ht-nav span { display: grid; justify-items: center; gap: 3px }
+.ht-nav .on { color: #fff }
+.ht-new { width: 45px; height: 29px; margin-top: 3px; border-radius: 9px; background: #fff; color: #000; box-shadow: -3px 0 0 #8b5cff, 3px 0 0 #ff5fa8; place-content: center; font: 600 24px/1 system-ui }
+.ht-home { position: absolute; z-index: 9; left: 50%; bottom: 8px; width: 139px; height: 5px; margin-left: -69px; border-radius: 3px; background: #fff; pointer-events: none }
+
+/* comentarii si trimitere */
+.ht-shade { position: absolute; z-index: 7; inset: 0; background: rgba(0, 0, 0, .35); opacity: 0; pointer-events: none; transition: opacity .25s }
+.ht-sheet { position: absolute; z-index: 8; inset: auto 0 0; height: 560px; padding: 14px 0 26px; border-radius: 14px 14px 0 0; background: #fff; color: #17171c; display: flex; flex-direction: column; transform: translateY(102%); visibility: hidden; transition: transform .28s cubic-bezier(.2, .8, .2, 1), visibility 0s .28s; user-select: text }
+.ht-sheet.share { height: auto; padding-bottom: 34px }
+.ht-sheet.on { transform: none; visibility: visible; transition-delay: 0s }
+.ht-shade.on { opacity: 1; pointer-events: auto }
+.ht-sheet h2 { margin: 0 0 12px; text-align: center; font-size: 14px; font-weight: 700 }
+.ht-sheet .ht-x { position: absolute; right: 4px; top: 2px; width: 44px; height: 44px; display: grid; place-items: center; font-size: 20px }
+.ht-list { flex: 1; overflow-y: auto; padding: 0 16px; display: grid; gap: 17px; align-content: start }
+.ht-list div { display: grid; grid-template-columns: 36px 1fr; gap: 1px 10px }
+.ht-list .ht-dot { grid-row: span 2 }
+.ht-list small, .ht-people small { color: #696971; font-size: 12.5px; font-weight: 600 }
+.ht-list p { margin: 0; font-size: 15px; overflow-wrap: anywhere }
+.ht-dot { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; color: #fff; font-weight: 700 }
+.ht-write { display: flex; gap: 8px; padding: 10px 12px 4px; border-top: 1px solid #ececf0 }
+.ht-write input { flex: 1; min-width: 0; height: 42px; padding: 0 14px; border: 0; border-radius: 21px; background: #f1f1f4; color: inherit; font: 16px system-ui, sans-serif }
+.ht-write button { min-width: 64px; border-radius: 21px; background: #ff2d55; color: #fff; font-weight: 700 }
+.ht-people { display: flex; gap: 6px; padding: 2px 10px 16px; overflow-x: auto; scrollbar-width: none }
+.ht-people button, .ht-more button { flex: none; width: 76px; display: grid; justify-items: center; gap: 6px; text-align: center }
+.ht-people .ht-dot { width: 54px; height: 54px; font-size: 20px }
+.ht-people button[aria-pressed=true] .ht-dot { background: #20b26b !important }
+.ht-people button[aria-pressed=true] small { color: #14834c }
+.ht-more { display: flex; gap: 6px; padding: 16px 10px 0; border-top: 1px solid #ececf0; font-size: 12.5px }
+.ht-more span { width: 50px; height: 50px; border-radius: 50%; background: #f1f1f4; display: grid; place-items: center }
+.ht-more [aria-pressed=true] span { background: #ffc82e }
+.ht-toast { position: absolute; z-index: 10; left: 50%; top: 104px; max-width: 320px; transform: translate(-50%, -14px); padding: 10px 16px; border-radius: 9px; background: rgba(24, 24, 30, .94); font-weight: 600; text-align: center; opacity: 0; transition: .2s; pointer-events: none }
+.ht-toast.on { opacity: 1; transform: translate(-50%, 0) }
+.ht-start { position: absolute; z-index: 12; inset: 0; width: 100%; display: grid; place-content: center; justify-items: center; gap: 14px; background: rgba(5, 3, 16, .5) !important; font-size: 19px !important; font-weight: 700 !important }
+
+@keyframes ht-pop { 40% { transform: scale(1.35) } }
+@keyframes ht-spin { to { transform: rotate(1turn) } }
+@keyframes ht-run { to { transform: translateX(-50%) } }
+@keyframes ht-heart { 0% { opacity: 0; transform: rotate(var(--r)) scale(1.7) } 20%, 60% { opacity: 1; transform: rotate(var(--r)) scale(1) } 100% { opacity: 0; transform: translateY(-70px) rotate(var(--r)) scale(1.35) } }
+
+@media (max-width: 500px) and (pointer: coarse) { /* telefon adevarat: fara rama */
+  .ht-case { position: fixed; inset: 0; padding: 0; border-radius: 0; zoom: 1 !important; box-shadow: none }
+  .ht-case::before, .ht-case::after, .ht-status, .ht-island, .ht-home { display: none }
+  .ht { width: 100%; height: 100%; border-radius: 0 }
+  .ht-tabs { top: 18px }
+  .ht-nav { height: 58px } .ht-feed { bottom: 58px } .ht-time { bottom: 58px }
+}
+@media (prefers-reduced-motion: reduce) { .ht-disc, .ht-song i { animation: none } }
