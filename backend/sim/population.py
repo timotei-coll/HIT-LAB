@@ -1,4 +1,4 @@
-from pathlib import Path
+﻿from pathlib import Path
 from functools import lru_cache
 
 import numpy as np
@@ -255,16 +255,24 @@ def generate_population(seed=42, data_source="real"):
 
     # Temporary geographic positions:
     # official county seats.
-    coordinates = counties.set_index("county")
+    if data_source == "real":
+        from sim.geography import assign_coordinates
 
-    lat = sampled["county"].map(
-        coordinates["lat"]
-    ).to_numpy(dtype=float)
+        lat, lon = assign_coordinates(
+            sampled["county"].to_numpy(),
+            folder,
+            seed
+        )
+    else:
+        coordinates = counties.set_index("county")
 
-    lon = sampled["county"].map(
-        coordinates["lon"]
-    ).to_numpy(dtype=float)
+        lat = sampled["county"].map(
+            coordinates["lat"]
+        ).to_numpy(dtype=float)
 
+        lon = sampled["county"].map(
+            coordinates["lon"]
+        ).to_numpy(dtype=float)
     # Eurostat online music consumption.
     music_probability = np.array([
         music_rates[group]
@@ -496,3 +504,4 @@ if __name__ == "__main__":
 
     print("MUSIC AUDIENCE TESTS PASSED")
     print("\nALL BASIC TESTS PASSED")
+

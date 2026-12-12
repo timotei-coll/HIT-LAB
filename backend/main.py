@@ -315,3 +315,40 @@ def agent_details(agent_id: int, sim_id: str):
             internal["tired_day"][i]
         )
     }
+@app.get("/api/geography")
+def get_geography():
+    path = (
+        Path(__file__).resolve().parent
+        / "data"
+        / "real"
+        / "romania_counties.geojson"
+    )
+
+    if not path.exists():
+        api_error(
+            404,
+            "geography_not_found",
+            "County boundaries not found"
+        )
+
+    with path.open(encoding="utf-8") as file:
+        return json.load(file)
+
+@app.get("/api/geography")
+def get_geography():
+    path = (
+        Path(__file__).resolve().parent
+        / "data"
+        / "real"
+        / "romania_counties.geojson"
+    )
+
+    if not path.exists():
+        api_error(
+            404,
+            "geography_not_found",
+            "County boundaries not found"
+        )
+
+    with path.open(encoding="utf-8") as file:
+        return json.load(file)

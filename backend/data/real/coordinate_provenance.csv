@@ -1,0 +1,20 @@
+locality_id,locality_name,county,lat,lon,source_url,source_feature,coordinate_license,accessed,population_reference,previous_issue,status
+179141,București Sectorul 1,B,44.49136,26.06020,https://www.geonames.org/11055041/sector-1.html,ADM3,CC BY 4.0,2026-12-12,2021-12-01,coordinates_missing,candidate_pending_local_polygon_check
+179150,București Sectorul 2,B,44.45816,26.13830,https://www.geonames.org/11055040/sector-2.html,ADM3,CC BY 4.0,2026-12-12,2021-12-01,coordinates_missing,candidate_pending_local_polygon_check
+179169,București Sectorul 3,B,44.41796,26.16905,https://www.geonames.org/11055044/sector-3.html,ADM3,CC BY 4.0,2026-12-12,2021-12-01,coordinates_missing,candidate_pending_local_polygon_check
+179178,București Sectorul 4,B,44.38191,26.12273,https://www.geonames.org/11055042/sector-4.html,ADM3,CC BY 4.0,2026-12-12,2021-12-01,coordinates_missing,candidate_pending_local_polygon_check
+179187,București Sectorul 5,B,44.40217,26.06236,https://www.geonames.org/11055043/sector-5.html,ADM3,CC BY 4.0,2026-12-12,2021-12-01,coordinates_missing,candidate_pending_local_polygon_check
+179196,București Sectorul 6,B,44.43778,26.01743,https://www.geonames.org/11055039/sector-6.html,ADM3,CC BY 4.0,2026-12-12,2021-12-01,coordinates_missing,candidate_pending_local_polygon_check
+54984,Cluj-Napoca,CJ,46.76667,23.60000,https://www.geonames.org/681290/cluj-napoca.html,PPLA,CC BY 4.0,2026-12-12,2021-12-01,shared_coordinates_unverified,candidate_pending_local_polygon_check
+9271,Arad,AR,46.18333,21.31667,https://www.geonames.org/686254/arad.html,PPLA,CC BY 4.0,2026-12-12,2021-12-01,shared_coordinates_unverified,candidate_pending_local_polygon_check
+60428,Constanța,CT,44.18073,28.63432,https://www.geonames.org/680963/constanta.html,PPLA,CC BY 4.0,2026-12-12,2021-12-01,not excluded in v1; check v2,candidate_pending_local_polygon_check
+57751,Frata,CJ,46.70000,24.05000,https://www.geonames.org/postal-codes/RO/13/cluj.html?page=5,postal place 407285,CC BY 4.0,2026-12-12,2021-12-01,shared_coordinates_unverified,candidate_pending_local_polygon_check
+59737,Pădureni,CJ,46.59316,24.02700,https://www.geonames.org/671509/padureni.html,"PPL, UAT 59693",CC BY 4.0,2026-12-12,2021-12-01,coordinates_missing,candidate_pending_local_polygon_check
+59247,Rișca,CJ,46.73967,23.10625,https://www.geonames.org/668842/rasca.html,"PPLA2, UAT 59238",CC BY 4.0,2026-12-12,2021-12-01,coordinates_missing,candidate_pending_local_polygon_check
+57957,Gârbău,CJ,46.83305,23.35240,https://www.geonames.org/677246/garbau.html,"PPLA2, UAT 57948",CC BY 4.0,2026-12-12,2021-12-01,shared_coordinates_unverified,candidate_pending_local_polygon_check
+114328,Târgu Mureș,MS,46.54245,24.55747,https://www.geonames.org/665004/targu-mures.html,PPLA,CC BY 4.0,2026-12-12,2021-12-01,shared_coordinates_unverified,candidate_pending_local_polygon_check
+44827,Buzău,BZ,45.15000,26.83333,https://www.geonames.org/683123/buzau.html,PPLA,CC BY 4.0,2026-12-12,2021-12-01,shared_coordinates_unverified,candidate_pending_local_polygon_check
+136492,Satu Mare,SM,47.79926,22.86255,https://www.geonames.org/667873/satu-mare.html,PPLA,CC BY 4.0,2026-12-12,2021-12-01,shared_coordinates_unverified,candidate_pending_local_polygon_check
+13506,Câmpulung,AG,45.26667,25.05000,https://www.geonames.org/681850/campulung.html,"PPLA2, UAT 13490",CC BY 4.0,2026-12-12,2021-12-01,shared_coordinates_unverified,candidate_pending_local_polygon_check
+130990,Băicoi,PH,45.03333,25.85000,https://www.geonames.org/685811/baicoi.html,"PPLA2, UAT 130981",CC BY 4.0,2026-12-12,2021-12-01,shared_coordinates_unverified,candidate_pending_local_polygon_check
+1357,Blaj,AB,46.17508,23.91578,https://www.geonames.org/684612/blaj.html,"PPLA2, UAT 1348",CC BY 4.0,2026-12-12,2021-12-01,shared_coordinates_unverified,candidate_pending_local_polygon_check
