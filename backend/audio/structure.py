@@ -184,6 +184,21 @@ def find_chorus(g: Grid) -> tuple[float, float] | None:
     return float(g.times[start]), float(g.times[start + w])
 
 
+def choose_chorus(ours, parts, voice_start: float) -> tuple[tuple[float, float] | None, bool]:
+    """Combines our measurement with the parts named by All-In-One. Returns (chorus, sure).
+
+    When both methods point at the same place the answer is reliable. When they do not,
+    All-In-One is right more often, but the user should check it.
+    """
+    named = [(a, b) for a, b, name in parts or [] if name == "chorus" and a >= voice_start - 1]
+    if not named:
+        return ours, False
+    first = named[0]
+    if ours and abs(ours[0] - first[0]) <= 3:
+        return ours, True
+    return first, False
+
+
 def _first_step_up(g: Grid, limit: float, chorus_start: float | None) -> float:
     """For music without voice: the bar that best splits a quiet opening from the rest.
 
@@ -202,11 +217,34 @@ def _first_step_up(g: Grid, limit: float, chorus_start: float | None) -> float:
     return where
 
 
-def find_intro_end(g: Grid, active: np.ndarray | None, chorus_start: float | None) -> float:
-    """Where the voice comes in, or where the music really starts if there is no voice."""
+def lyrics_start(words: list[tuple[float, float]] | None) -> float | None:
+    """The first word that opens a real line: 5 or more words in 4 seconds, most of them clear.
+
+    Shouts and voice effects in an intro give a word here and there, or very uncertain ones.
+    """
+    words = words or []
+    for i, (start, _) in enumerate(words):
+        line = [p for t, p in words[i:] if t < start + 4]
+        if len(line) >= 5 and np.mean(line) >= 0.5:
+            return start
+    return None
+
+
+def find_intro_end(g: Grid, active: np.ndarray | None, chorus_start: float | None,
+                   words=None, parts=None) -> float:
+    """Where the lyrics start, or where the music really starts if nobody sings."""
     duration = g.times[-1]
     end = None
     if active is not None:
+        end = lyrics_start(words)
+        if end is None and parts:
+            opening = 0.0
+            for _, stop, name in parts:
+                if name not in ("start", "intro"):
+                    break
+                opening = stop
+            end = opening if opening > 1 else None
+    if end is None and active is not None:
         for i in np.flatnonzero(active):
             if active[i:i + 40].mean() >= 0.5:  # sung for at least 2 of the next 4 seconds
                 end = i / 10

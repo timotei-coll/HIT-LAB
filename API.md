@@ -37,6 +37,7 @@ Trimiți fișierul ca `multipart/form-data`, în câmpul `file` (MP3 sau WAV, ma
   "energy": [0.12, 0.15, 0.80],
   "intro_end": 14.0,
   "chorus": { "start": 48.0, "end": 64.0 },
+  "chorus_sure": true,
   "drops": [48.0, 112.0],
   "genre": "pop",
   "genre_scores": { "pop": 0.62, "trap": 0.08, "manele": 0.03, "dance": 0.20, "rock": 0.04, "populara": 0.01, "other": 0.02 },
@@ -50,6 +51,8 @@ Trimiți fișierul ca `multipart/form-data`, în câmpul `file` (MP3 sau WAV, ma
 - `beats`: momentele bătăilor, pentru pulsul hărții.
 - `energy`: un număr pe secundă, `0` = liniște, `1` = maximul piesei. `energy[s]` e secunda `s`. Lungimea este `floor(duration)`.
 - `chorus`: primul refren, sau `null` dacă nu a fost găsit.
+- `chorus_sure`: `true` dacă două metode diferite au găsit același refren. La `false`, site-ul roagă producătorul să-l verifice.
+- `intro_end`: secunda la care încep versurile. La piesele fără voce, momentul în care pornește muzica propriu-zisă.
 - `drops`: poate fi listă goală.
 - `genre_scores`: cât seamănă piesa cu fiecare gen, cu suma 1. `genre` e genul cu scorul cel mai mare.
 - `mood_scores`: la fel, pentru starea piesei. `mood` e starea cu scorul cel mai mare.

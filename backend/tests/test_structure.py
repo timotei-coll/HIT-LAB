@@ -58,6 +58,26 @@ def test_chorus_followed_by_an_equally_loud_part():
     assert structure.find_chorus(grid)[0] == 28.0
 
 
+@pytest.mark.parametrize("ours, parts, expected", [
+    ((48, 64), [(0, 15, "intro"), (46, 62, "chorus")], ((48, 64), True)),       # agree: keep ours, it is finer
+    ((90, 106), [(0, 15, "verse"), (46, 62, "chorus")], ((46, 62), False)),     # disagree: trust the model
+    ((48, 64), [(0, 15, "chorus"), (47, 62, "chorus")], ((48, 64), True)),      # no chorus before the singing
+    ((48, 64), [(0, 60, "verse")], ((48, 64), False)),
+    ((48, 64), None, ((48, 64), False)),
+    (None, [(46, 62, "chorus")], ((46, 62), False)),
+    (None, None, (None, False)),
+])
+def test_two_chorus_methods_are_combined(ours, parts, expected):
+    assert structure.choose_chorus(ours, parts, voice_start=10) == expected
+
+
+def test_lyrics_start_skips_shouts():
+    line = [(9 + i * 0.4, 0.8) for i in range(8)]
+    assert structure.lyrics_start([(0.5, 0.9), (3, 0.7)] + line) == 9
+    assert structure.lyrics_start([(i * 0.3, 0.2) for i in range(10)]) is None
+    assert structure.lyrics_start([]) is None and structure.lyrics_start(None) is None
+
+
 def test_drop_at_the_chorus():
     _, grid, _, _, truth = measure(bpm=128)
     assert any(abs(d - truth["chorus_start"]) <= 2 for d in structure.find_drops(grid))

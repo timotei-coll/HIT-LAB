@@ -14,17 +14,6 @@ log = logging.getLogger("hitlab.audio")
 _lock = threading.Lock()
 
 
-def _excerpts(duration: float, intro_end: float, chorus) -> list[float]:
-    """Starts of up to three 10 s excerpts that represent the song."""
-    last = max(0.0, duration - 10)
-    starts = [intro_end, chorus[0] if chorus else duration * 0.5, duration * 0.7]
-    kept = []
-    for s in (min(s, last) for s in starts):
-        if all(abs(s - k) >= 5 for k in kept):
-            kept.append(s)
-    return kept
-
-
 def analyze(data: bytes, song_id: str, title: str) -> dict:
     stereo = load_song(data)
     duration = stereo.shape[1] / FULL_SR
@@ -50,17 +39,26 @@ def analyze(data: bytes, song_id: str, title: str) -> dict:
         else:
             beats, downbeats = tracked
 
-        vocals = attempt("Demucs", "Vocea nu a putut fi separată. Intro-ul și refrenul sunt mai puțin sigure.",
-                         lambda: soxr.resample(models.separate_vocals(stereo), FULL_SR, structure.SR))
+        stems = attempt("Demucs", "Vocea nu a putut fi separată. Intro-ul și refrenul sunt mai puțin sigure.",
+                        lambda: models.separate_stems(stereo))
+        vocals = soxr.resample(stems["vocals"], FULL_SR, structure.SR) if stems else None
+        parts = attempt("All-In-One", "Refrenul a fost căutat cu o singură metodă. Verifică-l.",
+                        lambda: models.song_parts(stems)) if stems else None
+        words = attempt("Whisper", "Începutul versurilor este estimat doar după voce.",
+                        lambda: models.sung_words(stems["vocals"])) if stems else None
+        del stems
 
         active = structure.voice_activity(vocals, y)
         grid = structure.build_grid(y, vocals, structure.bar_times(beats, downbeats, duration), active)
         chorus = structure.find_chorus(grid)
-        intro_end = structure.find_intro_end(grid, active, chorus[0] if chorus else None)
+        # The chorus is chosen first: a wrong one must not cut the intro short.
+        voice_start = structure.find_intro_end(grid, active, None, words, parts)
+        chorus, chorus_sure = structure.choose_chorus(chorus, parts, voice_start)
+        intro_end = structure.find_intro_end(grid, active, chorus[0] if chorus else None, words, parts)
         tempo = structure.tempo_from_beats(beats)
 
         tags = attempt("CLAP", "Genul și starea piesei nu au putut fi estimate.",
-                       lambda: models.genre_and_mood(mono_full, _excerpts(duration, intro_end, chorus)))
+                       lambda: models.genre_and_mood(mono_full))
 
     genres, moods = tags or (None, None)
 
@@ -76,6 +74,7 @@ def analyze(data: bytes, song_id: str, title: str) -> dict:
         "energy": [round(float(e), 3) for e in structure.energy_per_second(y)],
         "intro_end": round(intro_end, 2),
         "chorus": {"start": round(chorus[0], 2), "end": round(chorus[1], 2)} if chorus else None,
+        "chorus_sure": chorus_sure,
         "drops": [round(d, 2) for d in structure.find_drops(grid)],
         "genre": max(genres, key=genres.get) if genres else None,
         "genre_scores": rounded(genres),
