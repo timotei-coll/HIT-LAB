@@ -42,7 +42,8 @@ Trimiți fișierul ca `multipart/form-data`, în câmpul `file` (MP3 sau WAV, ma
   "genre_scores": { "pop": 0.62, "trap": 0.08, "manele": 0.03, "dance": 0.20, "rock": 0.04, "populara": 0.01, "other": 0.02 },
   "mood": "party",
   "mood_scores": { "happy": 0.25, "sad": 0.03, "party": 0.55, "romantic": 0.07, "aggressive": 0.06, "calm": 0.04 },
-  "repetition": 0.45
+  "repetition": 0.45,
+  "warnings": []
 }
 ```
 
@@ -53,6 +54,8 @@ Trimiți fișierul ca `multipart/form-data`, în câmpul `file` (MP3 sau WAV, ma
 - `genre_scores`: cât seamănă piesa cu fiecare gen, cu suma 1. `genre` e genul cu scorul cel mai mare.
 - `mood_scores`: la fel, pentru starea piesei. `mood` e starea cu scorul cel mai mare.
 - `repetition`: cât de repetitivă e piesa, `0` = mereu altceva, `1` = același lucru tot timpul.
+- `warnings`: mesaje pentru utilizator dacă un model nu a mers. De obicei e listă goală.
+- `bpm` e `null` dacă piesa nu are un ritm clar.
 - `genre`, `genre_scores`, `mood` și `mood_scores` sunt `null` până leagă Timotei modelul CLAP/MERT. Până atunci, simularea ignoră starea piesei și folosește `target.genres`, iar dacă și acela e gol, tratează genul ca neutru.
 
 ## 2. `POST /api/simulate`
