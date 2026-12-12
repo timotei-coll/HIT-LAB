@@ -18,41 +18,43 @@ Chatul descrie **rezultatul final al simulării (ziua 30)**, nu ziua selectată 
 
 ## Providerul AI
 
-- Provider: **Anthropic Claude**, prin SDK-ul oficial Python `anthropic` (`backend/requirements.txt`).
-- Model implicit: `claude-opus-5-5`, cu `effort: "low"` pentru răspunsuri scurte și rapide.
-- Este activat fallback-ul server-side pentru refuzuri (`fallbacks: "default"`).
-- Cost orientativ: aproximativ 2.000 de tokeni la intrare și câteva sute la ieșire pentru o întrebare, adică în jur de 1–2 cenți la tarifele publice ($4 / $20 per milion de tokeni). Verificați tarifele și limitele contului vostru înainte de demo.
+Sunt suportați doi provideri. Backend-ul îl alege automat după cheia găsită:
+
+| Provider | Cost | Model implicit | Cheie |
+|---|---|---|---|
+| **Google Gemini** (recomandat pentru hackathon) | nivel gratuit, cu limite de cereri | `gemini-flash-latest` | `GEMINI_API_KEY`, de la aistudio.google.com („Get API key”) |
+| **Anthropic Claude** | plătit (circa 1–2 cenți pe întrebare) | `claude-opus-5-5`, cu `effort: "low"` | `ANTHROPIC_API_KEY`, de la console.anthropic.com |
+
+- Dacă există ambele chei, se folosește Gemini. Fără nicio cheie, răspund doar regulile.
+- Pe nivelul gratuit, Google poate folosi datele trimise pentru îmbunătățirea produselor sale. Noi trimitem doar profiluri sintetice și analiza piesei.
+- Limitele planului gratuit se pot schimba; verificați-le înainte de demo. La depășirea limitei, chatul trece automat pe răspunsurile pe reguli.
 
 ### Configurare (Windows / PowerShell)
 
-Cheia API se păstrează **doar în backend**, ca variabilă de mediu. Nu se scrie în cod și nu se publică pe GitHub.
-
-Varianta recomandată este fișierul `backend\.env`, citit automat la pornirea backend-ului. Fișierul este ignorat de Git.
+Cheia se păstrează **doar în backend**, în fișierul `backend\.env`, citit automat la pornire și ignorat de Git.
 
 ```powershell
 cd C:\Users\Andrei\HIT-LAB\backend
-.\.venv\Scripts\python.exe -m pip install anthropic==2.20.0
 notepad .env
 ```
 
-Conținutul fișierului `.env`:
+Conținutul fișierului `.env` (o singură linie):
 
 ```
-ANTHROPIC_API_KEY=cheia-voastra
+GEMINI_API_KEY=cheia-de-la-google
 ```
 
-O variabilă setată direct în terminal (`$env:ANTHROPIC_API_KEY = "..."`) are prioritate față de `.env`.
+După orice modificare a fișierului `.env`, backend-ul trebuie repornit. O variabilă setată direct în terminal are prioritate față de `.env`.
 
 Variabile opționale:
 
 | Variabilă | Implicit | Rol |
 |---|---|---|
-| `HITLAB_AI_PROVIDER` | `anthropic` | `off` = numai răspunsuri pe reguli |
-| `HITLAB_AI_MODEL` | `claude-opus-5-5` | modelul Claude folosit |
-| `HITLAB_AI_EFFORT` | `low` | `low` / `medium` / `high` |
+| `HITLAB_AI_PROVIDER` | `auto` | `gemini`, `anthropic` sau `off` (numai reguli) |
+| `HITLAB_AI_MODEL` | după provider | alt model Gemini sau Claude |
+| `HITLAB_AI_EFFORT` | `low` | doar Claude: `low` / `medium` / `high` |
 | `HITLAB_AI_TIMEOUT` | `20` | secunde până la fallback |
 
-Fără cheie, chatul funcționează numai în modul fallback.
 
 ## Ce date ajung la provider
 

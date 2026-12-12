@@ -4,16 +4,19 @@ The chat only READS the simulation result. It never changes agents,
 states or the Hit Score.
 
 Two answer modes:
-- "ai": a generative model (Claude, via the official `anthropic` SDK)
-  answers in first person, grounded in a fact sheet built here.
+- "ai": a generative model answers in first person, grounded in a
+  fact sheet built here. Providers: Google Gemini (free tier) or
+  Anthropic Claude.
 - "fallback": rule-based answers built from the same facts. Used when
-  the AI is disabled, not configured, times out or fails.
+  no AI key is configured, or the AI times out or fails.
 
-Configuration (environment variables, backend only):
-- ANTHROPIC_API_KEY   key for the Claude API (never commit it).
-- HITLAB_AI_PROVIDER  "anthropic" (default) or "off".
-- HITLAB_AI_MODEL     default "claude-opus-5-5".
-- HITLAB_AI_EFFORT    default "low" (short chat answers, low latency).
+Configuration (environment variables or backend/.env, never in git):
+- GEMINI_API_KEY      key from Google AI Studio (free tier).
+- ANTHROPIC_API_KEY   key for the Claude API (paid).
+- HITLAB_AI_PROVIDER  "auto" (default), "gemini", "anthropic" or "off".
+                      "auto" prefers Gemini, then Claude, then rules.
+- HITLAB_AI_MODEL     default "gemini-flash-latest" / "claude-opus-5-5".
+- HITLAB_AI_EFFORT    Claude only, default "low".
 - HITLAB_AI_TIMEOUT   seconds, default 20.
 """
 
@@ -653,12 +656,33 @@ _client = None
 
 
 def ai_settings():
+    """Pick the AI provider from the environment.
+
+    HITLAB_AI_PROVIDER = auto (default) | gemini | anthropic | off.
+    "auto" uses Gemini when GEMINI_API_KEY is set, otherwise Claude
+    when ANTHROPIC_API_KEY is set, otherwise rule-based answers only.
+    """
+
+    provider = os.environ.get(
+        "HITLAB_AI_PROVIDER", "auto"
+    ).strip().lower()
+
+    if provider == "auto":
+        if os.environ.get("GEMINI_API_KEY"):
+            provider = "gemini"
+        elif os.environ.get("ANTHROPIC_API_KEY"):
+            provider = "anthropic"
+        else:
+            provider = "off"
+
+    default_model = {
+        "gemini": "gemini-flash-latest",
+        "anthropic": "claude-opus-5-5",
+    }.get(provider)
 
     return {
-        "provider": os.environ.get(
-            "HITLAB_AI_PROVIDER", "anthropic"
-        ).strip().lower(),
-        "model": os.environ.get("HITLAB_AI_MODEL", "claude-opus-5-5"),
+        "provider": provider,
+        "model": os.environ.get("HITLAB_AI_MODEL") or default_model,
         "effort": os.environ.get("HITLAB_AI_EFFORT", "low"),
         "timeout": float(os.environ.get("HITLAB_AI_TIMEOUT", "20")),
     }
@@ -679,15 +703,8 @@ def _get_client(timeout):
     return _client
 
 
-def ai_answer(question, facts, history):
-    """Ask the model. Returns (answer, model) or raises on failure."""
-
-    settings = ai_settings()
-
-    if settings["provider"] != "anthropic":
-        raise RuntimeError("AI provider disabled")
-
-    client = _get_client(settings["timeout"])
+def _build_prompt(question, facts, history):
+    """System text plus alternating user/assistant messages."""
 
     messages = clean_history(history)
 
@@ -701,6 +718,13 @@ def ai_answer(question, facts, history):
         + "\n=== FIȘA FAPTELOR ===\n"
         + facts_to_text(facts)
     )
+
+    return system, messages
+
+
+def _anthropic_answer(settings, system, messages):
+
+    client = _get_client(settings["timeout"])
 
     extra = {}
 
@@ -736,6 +760,108 @@ def ai_answer(question, facts, history):
     return text, response.model
 
 
+GEMINI_URL = (
+    "https://generativelanguage.googleapis.com/v1beta/models/"
+    "{model}:generateContent"
+)
+
+
+def _gemini_answer(settings, system, messages, opener=None):
+    """Google Gemini REST API (has a free tier).
+
+    Uses only the Python standard library, so no extra package is
+    needed. `opener` replaces urllib's urlopen in tests.
+    """
+
+    import json
+    import urllib.error
+    import urllib.request
+
+    key = os.environ.get("GEMINI_API_KEY", "").strip()
+
+    if not key:
+        raise RuntimeError("GEMINI_API_KEY is not set")
+
+    body = {
+        "systemInstruction": {"parts": [{"text": system}]},
+        "contents": [
+            {
+                "role": "model" if m["role"] == "assistant" else "user",
+                "parts": [{"text": m["content"]}],
+            }
+            for m in messages
+        ],
+        "generationConfig": {
+            "maxOutputTokens": 2048,
+            "temperature": 0.4,
+        },
+    }
+
+    request = urllib.request.Request(
+        GEMINI_URL.format(model=settings["model"]),
+        data=json.dumps(body).encode("utf-8"),
+        headers={
+            "Content-Type": "application/json",
+            "x-goog-api-key": key,
+        },
+        method="POST",
+    )
+
+    open_url = opener or urllib.request.urlopen
+
+    try:
+        with open_url(request, timeout=settings["timeout"]) as response:
+            data = json.loads(response.read().decode("utf-8"))
+
+    except urllib.error.HTTPError as error:
+        try:
+            detail = json.loads(error.read().decode("utf-8"))
+            detail = detail["error"]["message"]
+        except Exception:
+            detail = str(error)
+        raise RuntimeError(
+            f"Gemini HTTP {error.code}: {detail}"
+        ) from None
+
+    candidates = data.get("candidates") or []
+
+    if not candidates:
+        reason = (data.get("promptFeedback") or {}).get("blockReason")
+        raise RuntimeError(f"Gemini returned no answer ({reason})")
+
+    candidate = candidates[0]
+    parts = (candidate.get("content") or {}).get("parts") or []
+
+    text = "".join(
+        part.get("text", "")
+        for part in parts
+        if not part.get("thought")
+    ).strip()
+
+    if not text:
+        raise RuntimeError(
+            f"empty answer (finishReason={candidate.get('finishReason')})"
+        )
+
+    return text, data.get("modelVersion") or settings["model"]
+
+
+def ai_answer(question, facts, history):
+    """Ask the configured model. Returns (answer, model) or raises."""
+
+    settings = ai_settings()
+
+    system, messages = _build_prompt(question, facts, history)
+
+    if settings["provider"] == "gemini":
+        return _gemini_answer(settings, system, messages)
+
+    if settings["provider"] == "anthropic":
+        return _anthropic_answer(settings, system, messages)
+
+    raise RuntimeError("AI provider disabled")
+
+
 def answer_question(question, agent, analysis, history=None):
     """Main entry point used by the API endpoint.
 
@@ -750,7 +876,7 @@ def answer_question(question, agent, analysis, history=None):
         return {"answer": text, "mode": "ai", "model": model}
 
     except Exception as error:
-        if ai_settings()["provider"] == "anthropic":
+        if ai_settings()["provider"] != "off":
             log.warning(
                 "AI chat unavailable, using fallback: %r", error
             )
