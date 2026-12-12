@@ -1,0 +1,1001 @@
+artist_id,artist_name,genre,popularity
+70e6fee5-36b1-4cdb-b573-2132f9566dad,Alexandra Stan,pop,0.85022101
+99efca32-eea1-45fb-92cb-8798976a9769,INNA,dance,0.84468734
+aeeeaab0-7262-4eef-aa80-198c98b2ba95,Negură Bunget,rock,0.73816573
+41f0dc28-8482-41b8-b28c-05ac31af0928,Taraf de Haïdouks,other,0.72579491
+5065d088-66a5-48a5-98c2-dc8b70fe6361,Bălănescu Quartet,other,0.71889668
+6531c8b1-76ea-4141-b270-eb1ac5b41375,Magica,rock,0.69638665
+a0d3f28b-3f9c-4a75-a9a4-a47c317182ab,Elena,pop,0.66489691
+3955d078-f44f-4797-8bcb-54d000674443,Radio Killer,dance,0.65508479
+741004e3-4315-46f3-bdbd-f1b6a2a85cf7,Tom Boxer,dance,0.64709628
+875705c2-152d-4ead-bfb2-16982ab419c3,Angela Gheorghiu,other,0.64587927
+0605bc31-a1e1-46c6-8430-1cab40c6cf5a,Activ,pop,0.63384001
+85aa38a8-139b-47a8-93ff-cb70f82bfac3,Dordeduh,rock,0.63314019
+b143a19b-7161-4d93-a522-cd6771fd5a46,Sergiu Celibidache,other,0.62725550
+6886e4ad-a55b-4b1e-a9c4-98bad7a43473,Fly Project,dance,0.62455266
+d5948de6-b880-487a-84ef-d9e043417a3d,Deepside Deejays,dance,0.61695439
+dff7bf31-661a-4c7e-962b-4b75eea6fdeb,Dinu Lipatti,other,0.61276000
+904ad106-4f8a-4a69-9086-1490c3f3c92d,Mandinga,pop,0.61026840
+9c1e63a7-daa8-4a05-85e6-bc8389d7d551,Kumm,rock,0.60048965
+1537563a-8c38-492c-aafd-54b4b6271327,Clara Haskil,other,0.59447890
+b629d16d-6560-4cb4-8f24-afdcc1d44803,Shukar Collective,other,0.58095757
+d921784e-7fdd-47f2-8ddf-b8254355230d,byron,rock,0.57922808
+8fb78a16-0cba-4175-8c92-d9645dfb007d,Bucovina,rock,0.57809539
+7083851d-e086-4489-8009-3b11a7b6b39c,Vama Veche,rock,0.56961544
+d7430ba2-59ce-48a4-9541-f9b480866125,Sunrise Inc.,pop,0.56072283
+9083ed56-19bc-4e3d-8b3a-c86d41833ebb,Ileana Cotrubaș,other,0.55731206
+f3ea2315-12c4-45cf-b276-7eb1aa8f9a86,Cargo,rock,0.55126858
+86e2f349-3a2d-42ef-9511-5abf76b7a785,Eugen Cicero,other,0.54676867
+dd73f26e-d4d6-40e7-bceb-c47f055f9466,Play & Win,dance,0.54664161
+03af061d-a82b-4ae4-a5e4-c60e9cabb568,Tiarra,rock,0.54137907
+aa42b6f3-7a32-4f7e-9183-f7f6cb39f9fe,Andra,dance,0.53528947
+7d39b4c9-1c18-4ec1-924f-1c5bd89b27a9,Grimus,rock,0.53034453
+97aa65d7-6f3c-45ca-8fc7-6fcfbd6b6eba,Firma,rock,0.52353025
+8329bd12-2094-40e8-a5b3-ba3dacdfe289,3 Sud Est,dance,0.52037620
+40de1c05-2a3b-4fab-a7c6-82776c37edfa,Taxi,pop,0.51929548
+9f2da0ae-e499-4912-9baa-3ea6ef9e0f20,Voltaj,pop,0.51755269
+df059eef-fa7d-47ae-803e-713c9ba09ea4,Valeriu Sterian,rock,0.49920208
+a91567d1-c7c2-4d34-be4c-b3936a329c5c,Deepcentral,dance,0.49595567
+c1436968-fee3-454d-a356-e4ea4d25b016,Trooper,rock,0.49358624
+8e6972eb-0221-4803-b823-066f0d0737ca,Loredana,pop,0.49269458
+e2394c43-a47f-4035-86b7-689bf1abc972,Hi-Q,pop,0.49114158
+8fb29587-460e-4e56-adf4-cc7317f4c9fc,Compact,rock,0.48257716
+31530ac4-f55f-4bf4-a979-2162979a756e,Andreea Bălan,pop,0.48228438
+22acca02-ddc0-49d3-b323-4ee2da28253c,Bere Gratis,pop,0.47790904
+ef0117f9-a023-405d-a3a4-d3701b17b8fb,Clouds,rock,0.47327002
+55922ce9-b044-4a1a-bbb0-2b88b4f2fa85,Anonim,other,0.47193952
+0495e8a3-85b1-4971-89d9-cf78e6f944c4,Connect‐R,pop,0.47177158
+0a869d8f-a916-41e8-9b33-6f406767166d,Smiley,rock,0.46955436
+9ec85acc-7b08-4656-b332-702753ee668e,C.T.C.,other,0.46583210
+bec02ec4-34be-43db-9be1-006606174fd2,Radu Lupu,other,0.46324671
+a0076bb6-c4cc-4669-bfba-3e18f75f8f1e,Sarmalele reci,rock,0.45899999
+ead23de9-ec1b-4386-816c-f78f5a6002bf,Nightlosers,other,0.45759813
+acc451d7-bd3c-4b09-8508-eb52133772c4,Dirty Shirt,rock,0.45698942
+edf935ab-f4bb-4485-b948-3c3c97399bb1,Altar,rock,0.45575739
+73e3558f-3d2a-43f2-9915-3a33926c280c,Jonel Perlea,other,0.45215561
+96150d73-b910-4cfe-b304-4caecf8a769d,Zale,other,0.45106339
+6255b6b6-2798-440e-969f-048ec20c04c8,Пётр Лещенко,other,0.44995545
+c61f8331-33f2-45b8-87fe-8bffa2cbc64e,Semnal M,rock,0.44860453
+2f3297a0-8f6e-40ff-a46a-0bbdb62ecd24,Luna amară,rock,0.44535705
+7b235527-fdbb-4520-806d-22b4cfd104b4,Sergiu Comissiona,other,0.44270575
+5932319d-53f0-49f7-8436-f0466a76b362,Maria Tănase,other,0.43605041
+7c6afe3d-ecc6-48e4-b85c-b8853ba62aeb,Adrian Copilul Minune,manele,0.43415575
+79c6ccfc-b61a-4b13-b13a-fa05c05d910b,Cristian Vasile,other,0.43022057
+3fad1f84-9fcb-4e25-8dc5-52a432cbbd3f,Abigail,rock,0.42071742
+b468b27e-91d2-410f-b0f4-0d885de7b3a5,Paraziții,other,0.42071742
+c57daabb-8e6d-4514-a112-1a0eb1a80ea6,Aura Urziceanu,other,0.41209540
+c3a6d4c7-60eb-4b94-9f42-909ebf54595f,Mircea Baniciu,rock,0.41136205
+1ddb579b-e2b7-479a-a3cb-0c79c572d9d8,Florin Salam,manele,0.41099274
+5a8b229c-b797-4b66-8e48-c3e7bf9d4770,Andreea Bănică,pop,0.41062166
+6ff9f79b-e813-4ee2-8cd5-b46e8e1dad96,Șuie Paparude,dance,0.40835678
+11e20d6c-b88b-4075-9af7-bf360a061d5d,Lucian Ban,other,0.40719885
+d21669ad-164b-4b1b-81af-8b2b59dba064,Sandu Ciorbă,populara,0.40522942
+641e5893-9ac5-41df-949c-f67871ade5bb,Bosquito,pop,0.39943095
+cc8cb59b-ef90-41f4-a915-098ad3399c7c,Claudia Cream,pop,0.39943095
+1e1f8c04-fe49-41da-8e1f-78d8e122ea11,Paula Seling,pop,0.39899958
+7430bf42-636b-42ae-863f-8a7463dfcefd,Blaxy Girls,pop,0.39769076
+4242aa47-6c67-4416-aefd-089f1cbf8cfe,Hara,pop,0.39724949
+190415de-6147-4b6b-af5f-63e62b221510,Impact,dance,0.39408774
+d2d4a192-cb47-4033-8847-83ab7935e18c,Ronnie Romero,rock,0.39269192
+6d639a5c-d39d-4e69-afa9-ffc85583b904,Aurelian Andreescu,other,0.38834592
+6e6c49ff-d87c-42ff-8199-6864caa39c3c,Talisman,pop,0.38734590
+aca78ed4-9609-4c79-bb57-756aad636fb8,Corina Chiriac,other,0.38214119
+70ff47b1-3ec3-41f7-bd45-a48d19fb3a31,Emil Klein,other,0.38105666
+52f9651d-ce3f-4cfc-9f72-c6fe740fbf4c,Robin and the Backstabbers,pop,0.38050861
+24ac9fcd-488a-4479-b501-4666f80d51ee,Blondy,pop,0.37884066
+504acb1a-e50a-4bd8-a8ed-77cf4c2572b2,Nane,other,0.37713579
+5e5c010d-b41b-42cc-8846-2e2cb796af1b,Anna Lesko,pop,0.37655900
+61ac6354-43b5-41c8-9106-5e6145be915a,R.A.C.L.A.,other,0.37420766
+523a3784-62cb-4829-a01c-5e31869a07d3,Gothic,rock,0.36799458
+04eec1fd-8b2f-4461-a248-2ceb2b7b3b98,Fără Zahăr,rock,0.36468933
+30f53666-aa3b-44c1-80c1-4d09929e28e8,George Enescu,other,0.36193902
+677a8ff7-69cc-4a38-a80f-220b45a1966d,A.S.I.A.,pop,0.36052613
+a2a35cac-3fe6-4abb-a2d4-eb6465dbb0b7,La Familia,other,0.36052613
+d68754e2-b1d1-4c27-9b66-eafe92e460bf,Constantin Silvestri,other,0.35980984
+6387ec0b-8b1d-46df-8685-6c66f6681cc4,Alexandru Andrieș,other,0.35762011
+07976537-32fc-4b54-b9fc-8f85aa26848e,Gabi Luncă,populara,0.35612491
+a713dc95-5d6e-4dff-b6cd-130a87bcd7b7,Anca Parghel,other,0.35536628
+ce14f76a-2647-4847-b875-88ad55e8bce9,Gică Petrescu,other,0.35536628
+72302dc2-f653-4192-becc-0af88c08d8a4,Mihaela Runceanu,other,0.34901212
+4ebe75e3-0baa-454c-b2b7-594e7aac141f,Marcel Pavel,pop,0.34562695
+45151ada-1382-4130-8904-3d58673e2bad,Dan Spătaru,other,0.34475687
+1bf27c06-110d-4a2d-8eae-4ca22d8f3464,Nicolas Simion,other,0.34208607
+6e7aaa5d-4904-41f4-889b-bd4cfbdf5bae,Maximilian,other,0.33931929
+299143b8-6eff-473b-94e4-74e41a6f2da1,Nicolae Guță,manele,0.33837449
+efb68860-36e7-4194-922e-b7970e327042,Krypton,rock,0.32713597
+f470334e-c2ec-4175-98ce-d24ce6081de7,Survolaj,rock,0.31779114
+772976a9-5ce5-4ad0-98b3-88ee0098e9a9,Candy,pop,0.31265587
+4381a7e7-165f-41a7-b01b-79dde01f1413,Vali Vijelie,manele,0.29967185
+0174bce4-3eb6-4aa3-b24f-1934c353a1c6,N&D,dance,0.29808416
+66969696-3503-4662-8aa0-61980480b5f7,André,dance,0.29480705
+7c630a33-b556-4d2c-a1b2-955f74820ade,Johnny Răducanu,other,0.29480705
+2097f21d-836f-4349-9440-2bc515d5c557,Sofia Vicoveanca,populara,0.29138424
+516c80a8-367b-46a4-b4c5-27c785877ed1,Dan Mândrilă,other,0.28594666
+07183f48-7f69-4d31-845e-eaed18b09924,Mădălina Manole,pop,0.27593251
+3597e94d-aa91-47b2-9ad5-9e006be44b74,K-pital,dance,0.27593251
+109bab67-2343-4807-bd40-f4fa99e16394,Fuego,other,0.27153129
+2b0d5df3-4046-4bdb-901d-1de99c8e4b12,Katharos XIII,other,0.27153129
+89dd79f4-ae1b-4c62-948c-1825700688e8,Days of Confusion,rock,0.23442955
+61562d10-8710-4d10-a471-ae647df52e87,Benone Sinulescu,populara,0.22672308
+6cd21219-6e40-4827-95f6-6644e68b1216,Octave,rock,0.21815866
+15f066f0-a2a1-4955-85d4-c1ddffa8858d,Antract,rock,0.21349053
+5163b34d-ba74-4564-9135-a160663c19cb,Desperado,other,0.20852104
+5a1df268-048f-449f-b424-ba01701b6b60,Călin Pop,rock,0.20852104
+72149e84-835b-4fda-aadd-787cfae5617b,VH2,pop,0.20320856
+df2af11d-0d00-4b98-b2df-6e5a624dfb23,Rehab Nation,other,0.16918724
+6b342a50-7588-4d07-bd86-2c8c9f400586,Ioan Gyuri Pascu,rock,0.16011790
+87d41655-e5df-40f4-9002-d731d89667b8,Drăgan Muntean,populara,0.16011790
+a58231ea-39e7-4c0c-b374-38996f342519,János Kőrössy,other,0.16011790
+7cde7248-f6cc-4372-84c9-28dd2dddc569,Metropol,rock,0.14983592
+de76cd02-3ced-4b3d-9d86-c6f8636d0e82,Desant,rock,0.13796626
+9e8ace7e-e136-445b-9e19-fd1949195091,Mircea Tiberian,other,0.12392742
+9edb62db-fab1-4858-b587-99b86b37fba9,Pedro Negrescu,other,0.12392742
+cb340202-41da-4c04-a63b-2f6da3ca0546,Exotic,pop,0.05337263
+ed4975f8-0d06-47fd-8a3d-0a2e9e1aa9b1,Richard Oschanitzky,other,0.05337263
+5b11f4ce-a62d-471e-81fc-a69a8278c7da,Nirvana,rock,1.00000000
+9c9f1380-2516-4fc9-a3e6-f9f61941d090,Muse,rock,0.99827172
+95e1ead9-4d31-4808-a7ac-32c3614c116b,The Killers,rock,0.99251149
+67f66c07-6e61-4026-ade5-7e782fad3a5d,Foo Fighters,rock,0.99011163
+084308bd-1654-436f-ba03-df6697104e19,Green Day,rock,0.98770534
+83d91898-7763-47d7-b03b-b92132375c47,Pink Floyd,rock,0.98654903
+11ae9fbb-f3d7-4a47-936f-4c0a04d3b3b5,The White Stripes,rock,0.98518958
+69ee3720-a7cb-4402-b48d-a02c366f2bcf,The Cure,rock,0.98434954
+ada7a83c-e3e1-40f1-93f9-3e73dbc9298a,Arctic Monkeys,rock,0.98360568
+678d88b2-87b0-403b-b63d-5da7465aecc3,Led Zeppelin,rock,0.98111531
+65f4f0c5-ef9e-490c-aee3-909e7ae6b2ab,Metallica,rock,0.98103730
+6ffb8ea9-2370-44d8-b678-e9237bbd347b,Kings of Leon,rock,0.98071812
+f181961b-20f7-459e-89de-920ef03c7ed0,The Strokes,rock,0.98044538
+aa7a2827-f74b-473c-bd79-03d065835cf7,Franz Ferdinand,rock,0.98010753
+cc0b7089-c08d-4c10-b6b0-873582c17fd6,System of a Down,rock,0.97937528
+9efff43b-3b29-4082-824e-bc82f646f93d,The Doors,rock,0.97810450
+ea4dfa26-f633-4da6-a52a-f49ea4897b58,R.E.M.,rock,0.97805550
+10adbe5e-a2c0-4bf3-8249-2b4cbf6e6ca8,Massive Attack,other,0.97748879
+ba0d6274-db14-4ef5-b28d-657ebde1a396,The Smashing Pumpkins,rock,0.97736184
+5fee3020-513b-48c2-b1f7-4681b01db0c6,Florence + the Machine,rock,0.97701206
+b95ce3ff-3d05-4e87-9e01-c97b66af13d4,Eminem,other,0.97633479
+584c04d2-4acc-491b-8a0a-e63133f4bfc4,Yeah Yeah Yeahs,rock,0.97391372
+eeb1195b-f213-4ce1-b28c-8565211f8e43,Guns N’ Roses,rock,0.97353047
+0039c7ae-e1a7-4a7d-9b49-0cbc716821a6,Death Cab for Cutie,rock,0.97321725
+3798b104-01cb-484c-a3b0-56adc6399b80,Rage Against the Machine,rock,0.97281396
+8c538f11-c141-4588-8ecb-931083524186,Bloc Party,rock,0.97242014
+d15721d8-56b4-453d-b506-fc915b14cba2,The Black Keys,rock,0.97221754
+23a03e33-a603-404e-bcbf-2c00159d7067,The Offspring,rock,0.97214871
+847e8284-8582-4b0e-9c26-b042a4f49e57,Placebo,rock,0.97203342
+40f5d9e4-2de7-4f2d-ad41-e31a9a9fea27,The Smiths,rock,0.97166871
+66c662b6-6e2f-4930-8610-912e24c63ed1,AC/DC,rock,0.97046892
+c5c2ea1c-4bde-4f4d-bd0b-47b200bf99d6,The xx,pop,0.97044356
+83b9cbe7-9857-49e2-ab8e-b57b01038103,Pearl Jam,rock,0.97030417
+b6b2bb8d-54a9-491f-9607-7b546023b433,Pixies,rock,0.96997414
+7dc8f5bd-9d0b-4087-9f73-dc164950bbd8,Queens of the Stone Age,rock,0.96969759
+c296e10c-110a-4103-9e77-47bfebb7fb2e,Bob Marley & The Wailers,other,0.96966256
+a66999a7-ae5c-460e-ba94-1a01143ae847,Snow Patrol,rock,0.96827499
+a8ebde98-7e91-46c7-992c-90039ba42017,De La Soul,other,0.96802752
+f82bcf78-5b69-4622-a5ef-73800768d9ac,JAŸ‐Z,other,0.96790215
+5d02f264-e225-41ff-83f7-d9b1f0b1874a,Simon & Garfunkel,rock,0.96759817
+3d2b98e5-556f-4451-a3ff-c50ea18d57cb,Aerosmith,rock,0.96690831
+dfe9a7c4-8cf2-47f4-9dcb-d233c2b86ec3,Amy Winehouse,other,0.96679956
+5182c1d9-c7d2-4dad-afa0-ccfeada921a8,Black Sabbath,rock,0.96635701
+06fb1c8b-566e-4cb2-985b-b467c90781d4,Jimi Hendrix,rock,0.96538685
+9a58fda3-f4ed-4080-a3a5-f457aac9fcdd,Joy Division,rock,0.96505833
+437a0e49-c6ae-42f6-a6c1-84f25ed366bc,Bon Iver,other,0.96504195
+af37c51c-0790-4a29-b995-456f98a6b8c9,Vampire Weekend,rock,0.96401868
+f6f2326f-6b25-4170-b89d-e235b25508e8,Sigur Rós,rock,0.96355217
+a96ac800-bfcb-412a-8a63-0a98df600700,Modest Mouse,rock,0.96343006
+e3e0abcd-7671-4482-a9d8-462f5acc9be5,Incubus,rock,0.96332282
+b23e8a63-8f47-4882-b55b-df2c92ef400e,Interpol,rock,0.96287947
+9e0e2b01-41db-4008-bd8b-988977d6019a,The Police,rock,0.96146269
+cb67438a-7f50-4f2b-a6f1-2bb2729fd538,Air,other,0.96119608
+33b3c323-77c2-417c-a5b4-af7e6a111cc9,The Jimi Hendrix Experience,rock,0.96014135
+5dfdca28-9ddc-4853-933c-8bc97d87beec,Marilyn Manson,rock,0.95977237
+9d1ebcfe-4c15-4d18-95d3-d919898638a1,Lou Reed,rock,0.95975988
+69b39eab-6577-46a4-a9f5-817839092033,Kasabian,rock,0.95854209
+197450cd-0124-4164-b723-3c22dd16494d,Frank Sinatra,other,0.95826092
+c07f0676-9143-4217-8a9f-4c26bd636f13,My Chemical Romance,rock,0.95780474
+109958eb-a335-4c5e-907e-597ff4c6af46,Creedence Clearwater Revival,rock,0.95746083
+ac865b2e-bba8-4f5a-8756-dd40d5e39f46,Korn,rock,0.95649428
+c3f28da8-662d-4f09-bdc7-3084bf685930,Iron & Wine,other,0.95639400
+860b2707-6153-4e3a-aa57-74d2b42c55b5,Justice,dance,0.95628084
+c7020c6d-cae9-4db3-92a7-e5c561cbad50,Keane,rock,0.95606119
+f4a31f0a-51dd-4fa7-986d-3095c40c5ed9,Evanescence,rock,0.95604372
+73fdb566-a9b1-494c-9f32-51768ec9fd27,OutKast,other,0.95513303
+f37b3f31-b1f8-4b88-8cb5-b34f709b17d7,Iggy Pop,rock,0.95493414
+70248960-cb53-4ea4-943a-edb18f7d336f,Bruce Springsteen,rock,0.95489456
+664c3e0e-42d8-48c1-b209-1efca19c0325,The National,rock,0.95465757
+5cbef01b-cc35-4f52-af7b-d0df0c4f61b9,Sonic Youth,rock,0.95431938
+2f548675-008d-4332-876c-108b0c7ab9c5,Sia,pop,0.95398548
+fa97dd36-1b82-43d7-a6e4-2adeafd59cef,Fleet Foxes,rock,0.95341669
+bc710bcf-8815-42cf-bad2-3f1d12246aeb,Nickelback,rock,0.95331103
+1f43d76f-8edf-44f6-aaf1-b65f05ad9402,The Flaming Lips,rock,0.95299934
+79491354-3d83-40e3-9d8e-7592d58d790a,Deep Purple,rock,0.95241468
+8f9d6bb2-dba4-4cca-9967-cc02b9f4820c,Limp Bizkit,rock,0.95232827
+ca891d65-d9b0-4258-89f7-e6ba29d83767,Iron Maiden,rock,0.95227192
+07b6020a-c539-4d68-aeef-f159f3befc76,Band of Horses,rock,0.95212725
+f90e8b26-9e52-4669-a5c9-e28529c47894,Snoop Dogg,other,0.95211707
+b2d122f9-eadb-4930-a196-8f221eeb0c66,Rammstein,rock,0.95182622
+34c63966-445c-4613-afe1-4f0e1e53ae9a,Fatboy Slim,dance,0.95175399
+985c709c-7771-4de3-9024-7bda29ebe3f9,Norah Jones,other,0.95172264
+e5c7b94f-e264-473c-bb0f-37c85d4d5c70,Belle and Sebastian,rock,0.95148428
+4449ccf6-c948-4d33-aa97-b6ad98ce4b5b,Metric,rock,0.95096400
+f0c8f75f-8736-4b1d-b312-9349fcff321d,Wolfmother,rock,0.94970502
+614e3804-7d34-41ba-857f-811bad7c2b7a,Dire Straits,rock,0.94937087
+d4d17620-fd97-4574-92a8-a2cb7e72ce42,The Verve,rock,0.94915514
+0af78501-5647-4c18-9a0d-66ac8789e13b,Beirut,other,0.94886998
+020bfbb4-05c3-4c86-b372-17825c262094,Audioslave,rock,0.94869371
+eea8a864-fcda-4602-9569-38ab446decd6,Louis Armstrong,other,0.94841373
+d8354b38-e942-4c89-ba93-29323432abc3,Thirty Seconds to Mars,rock,0.94800640
+daeec599-bf5d-4428-994a-e76ba5f86e2f,Passion Pit,pop,0.94799601
+302bd7b9-d012-4360-897a-93b00c855680,David Guetta,dance,0.94759202
+299278d3-25dd-4f30-bae4-5b571c28034d,The Postal Service,pop,0.94740791
+f2eef649-a6d5-4114-afba-e50ab26254d2,Sum 41,rock,0.94705415
+8dd98bdc-80ec-4e93-8509-2f46bafc09a7,Calvin Harris,dance,0.94673398
+d8915e13-d67a-4aa0-9c0b-1f126af951af,Hot Chip,pop,0.94673398
+c544ed4d-2390-4442-a83e-1ea2883b09c8,Lynyrd Skynyrd,rock,0.94656580
+6f6fd596-76e0-4b82-aa37-f558ac2d337b,Gotye,rock,0.94644995
+153c9281-268f-4cf3-8938-f5a4593e5df4,Soundgarden,rock,0.94618828
+59a7fbcb-ff74-494d-abd0-9c82359040c9,Grizzly Bear,rock,0.94597660
+7527f6c2-d762-4b88-b5e2-9244f1e34c46,Deftones,rock,0.94595027
+4bd95eea-b9f6-4d70-a36c-cfea77431553,Alice in Chains,rock,0.94520990
+2386cd66-e923-4e8e-bf14-2eebe2e9b973,3 Doors Down,rock,0.94518403
+88d1360a-bc2d-47df-90d1-d2de285560aa,La Roux,pop,0.94516067
+2ddd167f-5b8a-4372-b350-6ad50493bac0,The Fray,rock,0.94490431
+a466c2a2-6517-42fb-a160-1087c3bafd9f,Slipknot,rock,0.94489746
+7b885d42-3c41-4f43-9944-a5855ec5155e,Goldfrapp,other,0.94444274
+2fddb92d-24b2-46a5-bf28-3aed46f4684c,Kylie Minogue,pop,0.94423966
+8aa5b65a-5b3c-4029-92bf-47a544356934,Ozzy Osbourne,rock,0.94402036
+66fc5bf8-daa4-4241-b378-9bc9077939d2,Tool,rock,0.94377737
+487bfd74-71bf-46dd-b89c-80b7a0f06f2f,The Hives,rock,0.94339362
+e795e03d-b5d5-4a5f-834d-162cfb308a2c,PJ Harvey,rock,0.94302716
+c5eb9407-caeb-4303-b383-6929aa94021c,Papa Roach,rock,0.94285475
+eb872766-98f6-453d-883f-2ae908a18315,TV on the Radio,rock,0.94268271
+d700b3f5-45af-4d02-95ed-57d301bda93e,Mogwai,rock,0.94257721
+2944824d-4c26-476f-a981-be849081942f,Nina Simone,other,0.94246003
+0efe858c-89e5-4e47-906a-356fa953fd6e,Editors,rock,0.94212612
+cd8c5019-5d75-4d5c-bc28-e1e26a7dd5c8,José González,other,0.94176446
+a94a7155-c79d-4409-9fcf-220cb0e4dc3a,Talking Heads,rock,0.94155116
+bf710b71-48e5-4e15-9bd6-96debb2e4e98,The Knife,other,0.94105761
+2eada8f8-056a-4093-bbc2-004909ce743b,Broken Social Scene,rock,0.94088530
+4236acde-2ce2-441c-a3d4-38d55f1b5474,Explosions in the Sky,rock,0.94012541
+f9ef7a22-4262-4596-a2a8-1d19345b8e50,Garbage,rock,0.93998445
+9a3bf45c-347d-4630-894d-7cf3e8e0b632,Santana,other,0.93919966
+f46bd570-5768-462e-b84c-c7c993bbf47e,Eagles,rock,0.93909434
+97b1142f-c71e-4971-8736-4a8ceaf6b4c3,The Decemberists,rock,0.93880678
+6a65d878-fcd0-42cf-aff9-ca1d636a8bcc,Foals,rock,0.93860352
+2ce02909-598b-44ef-a456-151ba0a3bd70,Ray Charles,other,0.93852520
+561d854a-6a28-4aa7-8c99-323e6ce46c2a,Miles Davis,other,0.93850169
+b665b768-0d83-4363-950c-31ed39317c15,Van Halen,rock,0.93845268
+04cd0cfd-bfd1-4c36-bc38-95c35e2c045f,Cream,rock,0.93785110
+84eac621-1c5a-49a1-9500-555099c6e184,Spoon,rock,0.93783371
+20ff3303-4fe2-4a47-a1b6-291e26aa3438,James Brown,other,0.93782660
+39c2a93d-9afa-4a22-9bba-c087ab056e1c,Jefferson Airplane,rock,0.93772017
+e1f1e33e-2e4c-4d43-b91b-7064068d3283,KISS,rock,0.93762350
+4bb4e4e4-5f66-4509-98af-62dbb90c45c5,Disturbed,rock,0.93753346
+c3cceeed-3332-4cf0-8c4c-bbde425147b6,Scorpions,rock,0.93708049
+97b20fe3-0924-4a5f-9955-d0b5c5f9587f,Santigold,pop,0.93653763
+4a00ec9d-c635-463a-8cd4-eb61725f0c60,deadmau5,dance,0.93631901
+54799c0e-eb45-4eea-996d-c4d71a63c499,Ella Fitzgerald,other,0.93621896
+b2dbfc09-b332-408b-a235-1850e41971c5,Bloodhound Gang,rock,0.93569559
+e6de1f3b-6484-491c-88dd-6d619f142abc,Hans Zimmer,other,0.93539340
+ad279295-653f-42e1-9aaa-b731df2e78ba,Owl City,pop,0.93508756
+cfbc0924-0035-4d6c-8197-f024653af823,Nas,other,0.93503059
+abd506e1-6f2b-4d6f-b937-92c267f6f88b,Journey,rock,0.93469572
+be407b02-f3e6-4ed5-9489-f8e5f0ab36dc,The Raconteurs,rock,0.93410876
+c23b637b-97c6-41eb-8ef6-6c724efc80a8,Zero 7,other,0.93406851
+57961a97-3796-4bf7-9f02-a985a8979ae9,Motörhead,rock,0.93388562
+7c7f9c94-dee8-4903-892b-6cf44652e2de,Tears for Fears,rock,0.93335322
+078a9376-3c04-4280-b7d7-b20e158f345d,A Perfect Circle,rock,0.93315351
+69158f97-4c07-4c4e-baf8-4e4ab1ed666e,Boards of Canada,other,0.93249787
+0bfba3d3-6a04-4779-bb0a-df07df5b0558,Stereophonics,rock,0.93180071
+5f572b31-8fd9-45ae-9beb-358c98d839df,The Dandy Warhols,rock,0.93174425
+20883363-1ea4-4d72-ad72-c0e767038f3e,The Mars Volta,rock,0.93085949
+b267ca80-034e-4dc1-9ed4-ec45f1fed41d,Good Charlotte,rock,0.93084217
+efa2c11a-1a35-4b60-bc1b-66d37de88511,DJ Shadow,other,0.92992546
+611700cf-27f0-4dc9-ae80-c513a767853e,Michael Bublé,other,0.92959487
+5f6ab597-f57a-40da-be9e-adad48708203,Dr. Dre,other,0.92909652
+b15ebd71-a252-417d-9e1c-3e6863da68f8,Faith No More,rock,0.92897686
+b4d32cff-f19e-455f-86c4-f347d824ca61,Eurythmics,rock,0.92897642
+8e68819d-71be-4e7d-b41d-f1df81b01d3f,50 Cent,other,0.92887567
+82b1f5fd-cd31-41a9-b5d4-7e33f0eb9751,Otis Redding,other,0.92845573
+8475297d-fb78-4630-8d74-9b87b6bb7cc8,of Montreal,rock,0.92786629
+95f5b748-d370-47fe-85bd-0af2dc450bc0,Sublime,rock,0.92758364
+a505bb48-ad65-4af4-ae47-29149715bff9,Thievery Corporation,other,0.92734708
+0741b30d-e15b-4a8c-b2e5-8834a03d6116,Cold War Kids,rock,0.92734481
+fabb37f8-eb2a-4cc1-a72a-b56935bbb72d,Three Days Grace,rock,0.92726549
+bdacc37b-8633-4bf8-9dd5-4662ee651aec,Slayer,rock,0.92724463
+081b133e-ce74-42ba-92c1-c18234acb532,Andrew Bird,rock,0.92689181
+00a9f935-ba93-4fc8-a33a-993abe9c936b,Nightwish,rock,0.92680199
+47c8f88b-987a-4b64-9175-2b1b57809727,Billy Idol,rock,0.92668785
+24e1b53c-3085-4581-8472-0b0088d2508c,Avenged Sevenfold,rock,0.92623280
+541f16f5-ad7a-428e-af89-9fa1b16d3c9c,Pantera,rock,0.92602845
+1c3919b2-43ca-4a4a-935d-9d50135ec0ef,AFI,rock,0.92594500
+0638ba22-040f-438d-83a5-9b670c4adaf5,Ludacris,other,0.92562138
+d59c4cda-11d9-48db-8bfe-b557ee602aed,Billie Holiday,other,0.92553285
+382f1005-e9ab-4684-afd4-0bdae4ee37f2,2Pac,other,0.92473889
+788ad31c-bf0c-4a31-83f8-b8b130d79c76,Apocalyptica,rock,0.92455873
+debabff3-2559-46e5-862d-ef2a906d7010,Daryl Hall & John Oates,pop,0.92419336
+a81259a0-a2f5-464b-866e-71220f2739f1,ZZ Top,rock,0.92369764
+8c32bb01-58a3-453b-8050-8c0620edb0e5,Stone Temple Pilots,rock,0.92325414
+b5fa29f1-6c22-4321-a488-b5f363b06b06,The Stone Roses,rock,0.92302208
+d530dbf9-69b1-404f-98f2-0431104f5a1e,Bullet for My Valentine,rock,0.92280999
+a9044915-8be3-4c7e-b11f-9e2d2ea0a91e,Megadeth,rock,0.92246807
+6b335658-22c8-485d-93de-0bc29a1d0349,Judas Priest,rock,0.92165683
+fbe054ec-a143-4101-9e9e-64abc5ff5ac9,Nat King Cole,other,0.92160218
+e105c272-b5d7-4135-82ef-d60bded54345,The Wombats,rock,0.92148006
+6648391e-7890-4f6c-b939-976f215195d3,UNKLE,other,0.92145268
+76b2e842-5e85-4c97-ab62-d5bc315595b5,Pulp,rock,0.92139152
+3f542031-b054-454d-b57b-812fa2a81b11,Yo La Tengo,rock,0.92119353
+0ae49abe-d6af-44fa-8ab0-b9ace5690e6f,Bombay Bicycle Club,rock,0.92064247
+3bcff06f-675a-451f-9075-99e8657047e8,Four Tet,other,0.92019637
+3630fff3-52fc-4e97-ab01-d68fd88e4135,Yellowcard,rock,0.92017549
+067102ea-9519-4622-9077-57ca4164cfbb,Morcheeba,other,0.92000575
+534ee493-bfac-4575-a44a-0ae41e2c3fe4,Rush,rock,0.91996887
+fd429857-5ace-4609-ae54-1502c3bdac11,Billy Talent,rock,0.91971818
+a16e47f5-aa54-47fe-87e4-bb8af91a9fdd,Ennio Morricone,other,0.91913626
+f93dbc64-6f08-4033-bcc7-8a0bb4689849,Tom Petty and the Heartbreakers,rock,0.91888233
+31745282-b1ea-4d62-939f-226b14d68e7c,In Flames,rock,0.91842284
+854a1807-025b-42a8-ba8c-2a39717f1d25,Breaking Benjamin,rock,0.91833021
+4cc51547-88ae-49a2-bf7e-0ef65ee7a94c,HIM,rock,0.91830270
+7c158ea8-c0aa-410e-bdc1-20bba9759577,The Cinematic Orchestra,other,0.91807105
+3cb3928a-526c-4a3d-93c5-53315fa9bde0,Elbow,rock,0.91797748
+4f416ed7-dda2-45de-a6f1-b986e861cf4b,Deerhunter,rock,0.91786074
+62d364d2-550b-420e-b918-b3bd1e4a2efc,Broken Bells,rock,0.91777717
+b625448e-bf4a-41c3-a421-72ad46cdb831,John Coltrane,other,0.91769967
+32efea44-6cb5-4b4f-bdaa-c8b8f6cef981,Manic Street Preachers,rock,0.91756863
+481bf5f9-2e7c-4c44-b08a-05b32bc7c00d,INXS,rock,0.91755216
+0d8b0d50-e4cf-4da4-965d-f24c58ec3268,Boston,rock,0.91699867
+d5d97b2b-b83b-4976-814a-056d9076c8c3,The Notorious B.I.G.,other,0.91698157
+28503ab7-8bf2-4666-a7bd-2644bfc7cb1d,Dream Theater,rock,0.91660229
+36bfa85f-737b-41db-a8fc-b8825850ffc3,Pavement,rock,0.91648762
+c1d4f2ba-cf39-460c-9528-6b827d3417a1,Yes,rock,0.91587067
+9689aa5a-4471-4fb4-9721-07cecda0fa9f,A Tribe Called Quest,other,0.91569221
+136c4166-85b3-4994-aa04-59857c434199,Fun,pop,0.91556509
+cf15719f-51f9-4db8-a15d-5eed9664ce69,Lupe Fiasco,other,0.91544728
+c995a379-60b9-404b-bd97-a7e2de0751d3,Rob Zombie,rock,0.91512249
+ccd4879c-5e88-4385-b131-bf65296bf245,Echo & the Bunnymen,rock,0.91481498
+8262d8e4-9137-4bb3-a787-3caabbbc13e9,The Used,rock,0.91455172
+93ccd76c-3790-4435-a8bf-02bc26294b93,Bush,rock,0.91442591
+b5bd9f88-962e-4730-84a7-795592ba42e8,Silversun Pickups,rock,0.91437714
+07e748f1-075e-428d-85dc-ce3be434e906,Dave Matthews Band,rock,0.91418228
+69689acf-d9cd-4d20-a972-47db4ed51b1a,Kansas,rock,0.91317984
+4ca783b7-5bf7-4348-b494-46680660050f,Stone Sour,rock,0.91314008
+1a120ec5-35b3-4f3e-aa49-7201550d9feb,RJD2,other,0.91306922
+172e1f1a-504d-4488-b053-6344ba63e6d0,Nick Cave & the Bad Seeds,rock,0.91272272
+77c167d2-4965-4421-830a-9815e4956475,Dinosaur Jr.,rock,0.91265860
+160629ab-ec18-4931-8c95-02cb92d06186,Foreigner,rock,0.91206313
+c7423e0c-ab3e-4ab4-be10-cdff5a9d3062,Blue Öyster Cult,rock,0.91174702
+4b1a830b-0a1f-42e5-b8d5-1d6743912e99,Creed,rock,0.91169430
+7570a0dd-5a67-401b-b19a-261eee01a284,Manu Chao,other,0.91154927
+535afeda-2538-435d-9dd1-5e10be586774,"Earth, Wind & Fire",other,0.91116567
+4967c0a1-b9f3-465e-8440-4598fd9fc33c,Enya,other,0.91114443
+d2ff6b6b-fc30-48dc-8952-06f9d8fc64f8,Supertramp,rock,0.91012630
+777a21a8-0d0f-4cf3-86b4-65bc0eba5649,Staind,rock,0.90947085
+e938a15c-b17e-4e7a-9f68-ff0d536cab44,The Jesus and Mary Chain,rock,0.90941083
+c48d4327-8122-4286-af66-05e1ee6ac4d8,Mazzy Star,pop,0.90832704
+eace2373-31c8-4aba-9a5c-7bce22dd140a,Within Temptation,rock,0.90824116
+99075985-0d80-4692-a15e-b16f78831792,Swedish House Mafia,dance,0.90808482
+fc7376fe-1a6f-4414-b4a7-83f50ed59c92,Flying Lotus,other,0.90800682
+321531fc-db73-4ffa-a959-61a61a2908c1,Erykah Badu,other,0.90792467
+fbcd7b29-455f-49e6-9c4f-8249d20a055e,Seether,rock,0.90779455
+169c4c28-858e-497b-81a4-8bc15e0026ea,Porcupine Tree,rock,0.90775600
+936addc3-91aa-49de-8ec0-0dc186de151f,Misfits,rock,0.90769697
+bc5e2ad6-0a4a-4d90-b911-e9a7e6861727,Mastodon,rock,0.90768527
+fd3c3f9f-a471-498e-ab3a-940ac20b6bbd,Panda Bear,other,0.90758462
+6a726ac6-019e-455c-8bbb-571a77bed52e,Thin Lizzy,rock,0.90738879
+9311e2bc-bb3f-44cf-90d8-b1fe6912b60b,Brand New,rock,0.90731244
+c14b4180-dc87-481e-b17a-64e4150f90f6,Opeth,rock,0.90690412
+dcaa4f81-bfb7-44eb-8594-4e74f004b6e4,NOFX,rock,0.90656072
+37c78aeb-d196-42b5-b991-6afb4fc9bc2e,Dead Kennedys,rock,0.90599551
+75af9d25-cf32-49c0-9192-60bd8e9784e6,Matchbox Twenty,rock,0.90571764
+3a6d6481-142d-423f-91d4-55bbfff318ed,Toro y Moi,pop,0.90511234
+a0b8cb9e-7532-45fe-a74c-30e7c4009a39,Missy Elliott,other,0.90462160
+bdbd48f5-abf3-4a4f-9a21-4551dbc3fde9,Heart,rock,0.90410443
+630662ea-1c7d-4208-99fd-ba3afec20f0c,Amon Tobin,other,0.90397690
+331ce348-1b08-40b9-8ed7-0763b92bd003,Roxy Music,rock,0.90346032
+bfcb6630-9b31-4e63-b11f-7b0363be72b5,The Lumineers,rock,0.90331872
+892500b7-09a6-4049-ba92-2d192dd70563,Biffy Clyro,rock,0.90265361
+ac2d1c91-3667-46aa-9fe7-170ca7fce9e2,Godsmack,rock,0.90249550
+ae1b47d5-5128-431c-9d30-e08fd90e0767,Coheed and Cambria,rock,0.90138908
+78ea5ea1-3c4d-4b7e-ac5d-68900319ebe2,Siouxsie and the Banshees,rock,0.90046462
+1d93c839-22e7-4f76-ad84-d27039efc048,Sepultura,rock,0.90004341
+c8b03190-306c-4120-bb0b-6f2ebfc06ea9,The Weeknd,pop,0.89973344
+9639cd52-c351-4a17-9797-58880e95a7ef,The Mountain Goats,other,0.89885044
+f57e14e4-b030-467c-b202-539453f504ec,Children of Bodom,rock,0.89873163
+26f07661-e115-471d-a930-206f5c89d17c,Mötley Crüe,rock,0.89870469
+d2db1078-c170-4e22-b261-14f3ad60a690,DEVO,rock,0.89860014
+7249b899-8db8-43e7-9e6e-22f1e736024e,Def Leppard,rock,0.89841764
+69421e11-e4c3-4854-951b-ceab4972e38e,Alkaline Trio,rock,0.89646442
+3648db01-b29d-4ab9-835c-83f6a5068fe4,Godspeed You! Black Emperor,rock,0.89557849
+62162215-b023-4f0e-84bd-1e9412d5b32c,All Time Low,pop,0.89537702
+eab76c9f-ff91-4431-b6dd-3b976c598020,Infected Mushroom,dance,0.89437838
+b616d6f0-ec1f-4c69-8a79-12a97ece7372,Anthrax,rock,0.89406843
+7e13cd1c-0300-4d03-bd8e-5f86dd99d74f,At the Drive‐In,rock,0.89373971
+5ca3f318-d028-4151-ac73-78e2b2d6cdcc,Tom Petty,rock,0.89362959
+244afcb7-fa9a-49b1-9aa6-0149512d1c52,Thrice,rock,0.89336803
+6fea1339-260c-40fe-bb7a-ace5c8438955,Lacuna Coil,rock,0.89313032
+c55193fb-f5d2-4839-a263-4c044fca1456,Dio,rock,0.89301578
+6faa7ca7-0d99-4a5e-bfa6-1fd5037520c6,Grateful Dead,rock,0.89271449
+42faad37-8aaa-42e4-a300-5a7dae79ed24,Low,rock,0.89251606
+f1d1df24-91af-4d27-83a4-9b4ad29b37eb,Enigma,other,0.89211050
+db008806-16f6-48fc-8521-3d953709689d,A Day to Remember,rock,0.89198010
+1d11e2a1-4531-4d61-a8c7-7b5c6a608fd2,Ice Cube,other,0.89170208
+298909e4-ebcb-47b8-95e9-cc53b087fc65,Lamb of God,rock,0.89152122
+84dc4f23-c0b8-4fe1-bbca-a3993ddc8fc2,Primus,rock,0.89043877
+d8e41375-bd8d-4e39-9da7-f0c171e97086,Grouplove,rock,0.89042340
+adc0f033-95c2-4e0b-87bc-c23ed3f26ce6,Shinedown,rock,0.88985714
+b8c5cc4f-239f-4e02-b46f-b040b77c2030,Nightmares on Wax,other,0.88942173
+1f5ff245-2837-4d4a-a609-e93e544478c3,Trivium,rock,0.88832192
+e3cb4543-210f-499a-b0d1-3882c312dfb9,Rainbow,rock,0.88807260
+3b39abeb-0064-4eed-9ddd-ee47a45c54cb,Ghostface Killah,other,0.88804167
+4d86ad4e-28d8-4e9f-8cf4-735c57060fdc,Squarepusher,other,0.88780734
+ef58d4c9-0d40-42ba-bfab-9186c1483edd,DragonForce,rock,0.88769673
+8456e9f7-debf-4579-a86c-33a325a35d2d,Chevelle,rock,0.88747048
+233fc3f3-6de2-465c-985e-e721dbabbace,Fugazi,rock,0.88662489
+13df2a46-f72f-40e7-aa63-26fcf62c7048,Ministry,rock,0.88660567
+34cf95c7-4be9-4efd-a48a-c2ea4a0bb114,America,rock,0.88656798
+1ba1d493-7114-45e2-b163-a36d49a0c065,Chet Baker,other,0.88640008
+22a1f4d7-81ff-4216-ac06-3387da6bc118,Machine Head,rock,0.88637001
+fa34b363-79df-434f-a5b8-be4e6898543f,Ludovico Einaudi,other,0.88629438
+7fe96b15-5608-430e-ad25-77a01353c5d9,Young the Giant,rock,0.88612666
+cbef45a9-7acb-4325-94c9-70081ac8d1b8,Tycho,other,0.88609106
+f1df0431-9250-4ec8-95d8-f19ce7cf7fb6,Stereolab,rock,0.88580644
+b38225b8-8e5f-42aa-bcdc-7bae5b5bdab3,King Crimson,rock,0.88564622
+329f95db-f02e-40bf-a5f7-0dea11529ce3,Enter Shikari,rock,0.88510632
+f434ae2b-b203-490d-a8ac-aa9cd51c0e73,She Wants Revenge,rock,0.88498783
+1a425bbd-cca4-4b2c-aeb7-71cb176c828a,One Direction,pop,0.88429209
+393e5448-896f-43e9-b80b-4ee58e1e71a4,The Ronettes,other,0.88387733
+f6beac20-5dfe-4d1f-ae02-0b0a740aafd6,"Tyler, The Creator",other,0.88356680
+6655955b-1c1e-4bcb-84e4-81bcd9efab30,Ólafur Arnalds,other,0.88195259
+a16371b9-7d36-497a-a9d4-42b0a0440c5e,Slowdive,rock,0.88164976
+c3c82bdc-d9e7-4836-9746-c24ead47ca19,Mark Ronson,other,0.88159397
+16a43d5e-c52d-4eaa-9c3b-00b2c1d8e816,Skillet,rock,0.88087418
+fdb53441-e5e6-4657-9aad-8dab672e1cdc,Purity Ring,pop,0.88075895
+6c85f4c3-026c-4c16-9a7c-f546f42ed0fb,Guided by Voices,rock,0.88009155
+7fa7fc04-1011-4876-8095-ecd232edea87,Blind Guardian,rock,0.87955326
+20aa23e3-3532-42ca-acf6-e8c2e9df2688,Anathema,rock,0.87947906
+e631bb92-3e2b-43e3-a2cb-b605e2fb53bd,Arch Enemy,rock,0.87847039
+c17f08f4-2542-46fb-97f3-3202d60c225a,Fear Factory,rock,0.87832068
+477b8c0c-c5fc-4ad2-b5b2-191f0bf2a9df,Armin van Buuren,dance,0.87757294
+44f42386-a733-4b51-8298-fe5c807d03aa,Mindless Self Indulgence,rock,0.87714547
+319b1175-ced9-438f-986b-9239c3edd92d,Sonata Arctica,rock,0.87689815
+765774a0-2060-469b-8b7d-612eea48579b,Helloween,rock,0.87615401
+ec22a32b-acab-432e-a88c-ffe6ae68fa16,Noisia,dance,0.87515764
+674a7e8c-9682-419a-8e05-2358e28b5359,Underoath,rock,0.87491010
+61ed9c9c-79eb-4e8f-8015-bd599ac0ab49,Katatonia,rock,0.87437387
+ccda046a-2674-4f7d-97e6-f23d6c156432,Dead Can Dance,other,0.87250544
+ea0f2a37-7007-4217-a812-396227f5013a,Kyuss,rock,0.87209247
+60a23fda-a440-4ab9-a344-7dfdd2ed341a,Alter Bridge,rock,0.87196516
+509f20b2-5df3-4aec-9bbc-002131fb3f99,Max Richter,other,0.87182275
+5b687684-ad34-4a9f-b425-0e7aa81fbd38,Amon Amarth,rock,0.87084385
+54f8c12e-571c-4c5a-9f79-5336b39e84b0,The Pretty Reckless,rock,0.87076927
+7e07ffb5-c0f6-4891-a74d-a5e12a247785,Die Antwoord,dance,0.87058013
+c0eee88b-47f2-4cd2-ac48-a045e902a432,Ween,rock,0.87040097
+d89de379-665d-425c-b2e9-41b95d1edb36,Silverstein,rock,0.86976724
+17167af8-c1da-45cc-bba2-9d23f068b7a3,Dimmu Borgir,rock,0.86940083
+f98711e5-06f7-43ed-8239-da0f61a9c460,The Alan Parsons Project,rock,0.86820416
+1bc41dff-5397-4c53-bb50-469d2c277197,The Dillinger Escape Plan,rock,0.86742684
+cf8b3b8c-118e-4136-8d1d-c37091173413,Meshuggah,rock,0.86687940
+130c2184-14f2-4180-a216-04b5a333be57,Sampha,other,0.86640704
+e6424fa5-08d3-41c6-96f3-8549f733708c,Clipse,other,0.86569202
+7e8571b1-7c5a-4739-bc51-73d422ee9d74,Five Finger Death Punch,rock,0.86564762
+a63df8c3-28e4-41db-bac2-c6c6e8ff8f28,Type O Negative,rock,0.86455059
+aa1d4315-5246-42b2-b62b-f997d046d8b2,Emancipator,other,0.86440095
+553d8166-27b0-49fe-b8e4-89a984e2c375,The Sisters of Mercy,rock,0.86420782
+cbcbb22c-3a8d-46af-b4ba-09c98f0d7931,J Dilla,other,0.86401112
+4753fcb7-9270-493a-974d-8daca4e49125,Volbeat,rock,0.86384595
+321fdfbb-426b-43f7-8295-fa9aca6348d9,Hollywood Undead,rock,0.86372391
+fa31e7d4-a03a-4110-98fc-f8826e95ec25,Converge,rock,0.86348133
+0b0c25f4-f31c-46a5-a4fb-ccbf53d663bd,Jon Hopkins,other,0.86295415
+25b7b584-d952-4662-a8b9-dd8cdfbfeb64,A$AP Rocky,trap,0.86262728
+420e923e-e74c-42ef-b771-2e2bcee93394,Woodkid,pop,0.86237806
+f5aca88c-e3c1-4bc2-af33-68a9a9f7b56a,Killing Joke,rock,0.86202334
+87b9b3b8-ab93-426c-a200-4012d667a626,The War on Drugs,rock,0.86105757
+d75d1f08-bbb8-4eae-9877-399ca9121197,Mobb Deep,other,0.86095034
+a1ced3e5-476c-4046-bd74-d428f419989b,Daughter,rock,0.86079675
+9d30e408-1559-448b-b491-2f8de1583ccf,Dark Tranquillity,rock,0.86069993
+a39acc4a-985e-4173-a9ed-f325f2d3bc1c,Steve Aoki,other,0.86006216
+efaefde1-e09b-4d49-9d8e-b1304d2ece8d,Amorphis,rock,0.85944424
+9ccfbc94-a4f4-42f7-b6f5-d903ab77cccb,Melvins,rock,0.85903062
+cca40a67-e959-46f8-a3f3-8a3f77d2da9e,Russian Circles,rock,0.85848747
+dbb3b771-ae77-4381-b61c-758b5b7898ec,Death,rock,0.85841875
+c4ff10e0-ae5a-467d-a409-6e0b4bf241eb,Perfume Genius,pop,0.85827113
+10bf95b6-30e3-44f1-817f-45762cdc0de0,Paradise Lost,rock,0.85808426
+d1515727-4a93-4c0d-88cb-d7a9fce01879,Jamie xx,dance,0.85803747
+8cf49f40-b8fe-4a63-b4ea-f922d6145bb4,Sub Focus,dance,0.85781539
+1c5efd53-d6b6-4d63-9d22-a15025cf5f07,Gojira,rock,0.85583091
+7808accb-6395-4b25-858c-678bbb73896b,Bastille,pop,0.85516984
+21985b14-1b0d-44fe-b357-310b29bba510,Epica,rock,0.85378333
+875203e1-8e58-4b86-8dcb-7190faf411c5,J. Cole,other,0.85350372
+c7ee3bc9-780c-42c0-91e9-4cd70ad692d3,Tim Hecker,other,0.85313288
+1fefa8b3-806b-4ab9-a066-66574b22aa16,Atticus Ross,other,0.85252837
+6e4277d8-7b64-44a3-b823-13bd15114e22,Puscifer,rock,0.85195044
+97b226c8-7140-4da3-91ac-15e62e131a81,Macklemore & Ryan Lewis,other,0.85190581
+ea9078ef-20ca-4506-81ea-2ae5fe3a42e8,Madlib,other,0.85178625
+a436dd02-0549-4c91-b608-df451217fdeb,Parkway Drive,rock,0.85160353
+52b9e109-44a0-45eb-a197-226c4abab232,Sevendust,rock,0.85082303
+57652bf8-cfe8-42e7-b9a7-5572a7080d8d,Boris,rock,0.85025184
+7754905b-8bf7-48e2-935a-03d566fec464,Moderat,other,0.84975708
+f089f636-6b85-4e0e-a192-0d30ed2b44d1,Ramin Djawadi,other,0.84931530
+e2305342-0bde-4a2c-aed0-4b88694834de,Unknown Mortal Orchestra,rock,0.84813820
+43c0958c-27ef-46c4-b4cc-83cfca54170d,The Devil Wears Prada,rock,0.84769976
+2449300a-6ca7-45da-8102-22789d256475,Kamelot,rock,0.84669015
+4e0dffde-ad2d-45b7-9c75-d57ce55de061,Rhapsody of Fire,rock,0.84658160
+8000598a-5edb-401c-8e6d-36b167feaf38,Eluveitie,rock,0.84499552
+74963434-dcb6-4b14-98cc-99873b06db66,Future Islands,pop,0.84394423
+f9133036-ab3d-4e97-bd11-7a2c98ad148a,Death Grips,other,0.84348386
+05b5488d-7141-4b21-819b-d4713abf2a98,Vince Guaraldi,other,0.84309517
+39a31de6-763d-48b6-a45c-f7cfad58ffd8,Sabaton,rock,0.84235832
+45074d7c-5307-44a8-854f-ae072e1622ae,KMFDM,rock,0.84217369
+7e571e09-887e-4544-b993-eb75e7837ec1,Grouper,other,0.83951994
+e3c4c4af-f83b-4168-84cb-898009dd0447,Agnes Obel,other,0.83874503
+56c4b861-0922-4c3a-a9b9-3bfcb00f8274,Zedd,dance,0.83845242
+8ac9e35c-e92d-4030-99ef-ba4127b1555c,Static‐X,rock,0.83841792
+370bd5a3-4abf-4356-8576-3a8fc0c11d65,Above & Beyond,dance,0.83830569
+2f522f5c-111c-4ce8-8bd0-d82e97c227ad,Daddy Yankee,other,0.83760708
+a9416fb3-4d28-4575-abae-f0d160be83ed,Neurosis,rock,0.83608837
+9cea062d-d476-447f-98b4-e67e14bfd1e4,Oneohtrix Point Never,other,0.83560673
+b5ff61dd-0154-4e80-b46b-c733f87db602,DIIV,rock,0.83441654
+05dffdbe-dc6e-4c8d-a075-50a09c4cb45c,Architects,rock,0.83424825
+150e14bd-915d-4574-b574-f77dd7ea72ad,Michael Giacchino,other,0.83412217
+6318e724-7e6b-4e41-a35b-080065077c80,Protest the Hero,rock,0.83359283
+d2b83114-af3e-4397-b570-10d81f1dd650,Trans‐Siberian Orchestra,rock,0.83319381
+9d2fde91-4633-430d-87f0-2b9bbb7fa451,Asking Alexandria,rock,0.83294568
+4ebb5ad3-9018-407d-8c24-c03011ab9ac6,American Football,rock,0.83123497
+92bb085a-2924-4479-b627-181a1835d2f5,植松伸夫,other,0.83020696
+ae65c507-d9a0-4d42-9a6c-2b1f82158b9f,Disclosure,dance,0.83019417
+1595addf-f76b-450a-a097-af852ff35f27,Nujabes,other,0.83000195
+03f3deb7-0419-4bf9-a1e7-511946385717,The Alchemist,other,0.82919584
+f2fb0ff0-5679-42ec-a55c-15109ce6e320,Die Ärzte,pop,0.82865099
+97b8d224-5660-419c-8dff-4b3bf0c33983,The Neighbourhood,rock,0.82722105
+744b52c8-509b-4451-abfd-a17d18d4bd1d,Vince Guaraldi Trio,other,0.82720442
+044fd265-79dd-43eb-afc4-8b20becf7e17,Thundercat,other,0.82676743
+bce6d667-cde8-485e-b078-c0a05adea36d,ScHoolboy Q,other,0.82543800
+d347406f-839d-4423-9a28-188939282afa,Cult of Luna,rock,0.82460648
+0743b15a-3c32-48c8-ad58-cb325350befa,blink‐182,rock,0.82409561
+d03a54bc-6e07-4c04-a8d4-7fbf2bd07a01,Nils Frahm,other,0.82397083
+6a93afbb-257f-4166-b389-9f2a1e5c5df8,CHVRCHES,pop,0.82345745
+3d254f1e-7d18-431b-baeb-68e57695dfdb,Blood Orange,pop,0.82186615
+c9dd033c-0270-463c-b3ec-f4b7712486fe,Rita Ora,other,0.82175198
+dd77b8da-cdc7-46b8-8a7f-10894ca0490e,Alcest,rock,0.82149628
+172053e5-a7fb-4548-a64d-c53858b5e775,Father John Misty,rock,0.82007178
+c0252a1b-0133-46bb-8c4f-cade46349ec3,Alestorm,rock,0.81987081
+dc0da7d1-231c-4058-8e6e-1c0801848602,We Came as Romans,rock,0.81935689
+69681b02-05b8-4685-80cb-e98983b7a96f,Mother Mother,rock,0.81855160
+2ec89bcc-5bf9-4d2a-ac5e-44b7496d115a,La Dispute,rock,0.81851251
+f5c4c27e-5902-4fc0-adfb-7775da3d5363,Yasiin Bey,other,0.81661629
+51c76d97-0635-433c-b26d-66beb81657f8,Lord Huron,other,0.81240006
+38474d18-9204-4f60-a137-1fcc6750b869,Skepta,other,0.81105191
+44c64a30-1d58-49c5-b314-6e02fba49526,久石譲,other,0.80919373
+16456fed-c9f2-4adf-b6ea-97b648c474d2,Dance Gavin Dance,rock,0.80751115
+0febdcf7-4e1f-4661-9493-b40427de2c13,Wu‐Tang Clan,other,0.80367338
+c376498a-cdf6-422b-9055-3fce84424402,近藤浩治,other,0.80133315
+f413369d-d72f-46b9-8744-2d09344a9c6a,Jeremy Soule,other,0.80110007
+c1f8e226-75ea-4fe6-83ce-59c122bcbca4,Insomnium,rock,0.79921915
+ce45313f-00cd-4748-a7f8-a5b64463a5d8,LORN,other,0.79884989
+eaed2193-e026-493b-ac57-113360407b06,Halestorm,rock,0.79832413
+c0daae21-ec2a-4dd0-a323-4f53f5945d04,King Krule,dance,0.79774356
+f04cc80e-0f59-45b8-aaf4-ac81035644e9,And One,pop,0.79669528
+38f59974-2f4d-4bfa-b2e3-d2696de1b675,Little Mix,other,0.79425955
+f4abc0b5-3f7a-4eff-8f78-ac078dbce533,Billie Eilish,pop,0.79201526
+1154d345-8061-4d04-a52a-6214288523ac,Title Fight,rock,0.79035048
+53e40f93-f4af-4f8c-819c-7bbe4b6f0a1c,Lindsey Stirling,other,0.79009507
+064db6e8-fdfb-4acb-a327-fc2de75b37de,Кино,rock,0.78851433
+a0cef17a-4574-44f4-9f97-fd068615dac6,Periphery,rock,0.78828584
+21645c31-fe1c-45a4-955c-3e172b12c3f9,Freddie Gibbs,other,0.78766856
+8d0acf0e-c099-49ac-b4b3-d57ca9eb2561,The Ocean,rock,0.78744033
+9ee2638f-c3a3-4532-bc08-54d397241c2a,Karnivool,rock,0.78706030
+e56ab1ae-1cfa-4d0e-b33b-af31bff677c7,Falling in Reverse,rock,0.78481490
+7ea8a523-b33d-4944-ad31-fad25a81d603,toe,rock,0.78302041
+754294d5-d7d2-4ea2-8184-1dcaaf55a56f,BADBADNOTGOOD,other,0.77882227
+56f62fe8-d3a0-46e0-b5df-a64a8b4b4274,James Arthur,pop,0.77842219
+38f0c7ac-46eb-49ca-b3ab-c785ccd05a60,TV Girl,pop,0.77387169
+1c5b9bd6-76e8-4fe7-a6df-3bc0b5a452cc,Motionless in White,rock,0.77111679
+eb380962-99bb-46c0-af40-1c7790a7822a,Amaranthe,rock,0.76983122
+f4ccf6c5-ad41-4f8f-bb9e-6e2c6ad23302,Deafheaven,rock,0.76814155
+13c9c494-09aa-4518-8572-9f41dbdff461,K.I.Z,other,0.76657863
+ca1dcba2-792c-4550-abf2-7b45396e81ca,bôa,rock,0.76570013
+cc3e537d-ff34-423f-8cd6-635a80f4dba7,Gesaffelstein,dance,0.76508027
+134e6410-6954-45d1-bd4a-0f2d2ad5471d,Zara Larsson,pop,0.76503181
+28737730-ec70-4da5-89c5-77ac13c5c34d,Khalid,other,0.76493853
+ecfc32cb-b26e-41a0-8b41-7100c6a3fcc4,Kraftklub,rock,0.76347992
+d0c7656d-8169-4f77-9dbe-b8f24e40105d,Kali Uchis,other,0.76329707
+b3933fd6-fba9-44b1-992a-1e8128324ca1,下村陽子,other,0.76328563
+91a81925-92f9-4fc9-b897-93cf01226282,The Chainsmokers,dance,0.76318638
+373a4c98-a46b-48e4-86ec-f6ca65b4f438,Chance the Rapper,other,0.76285337
+78e854b8-9713-4ff2-9218-6b3784893bff,Vince Staples,other,0.75992123
+20395131-fbde-43ce-b141-b700cfdae99c,Glass Animals,rock,0.75794344
+301b45a4-b8b9-410e-8344-4b4eaf96691a,Marshmello,dance,0.75725760
+3ef77bdc-b1ce-4e44-aa4b-acfa763c5284,Powerwolf,rock,0.75671945
+a17ce9c3-8f6f-4dcc-a1b7-2a04ab9e31f0,Swae Lee,trap,0.75530664
+2e222fce-02ae-4221-b1c6-3c3242b423b6,ODESZA,dance,0.75288258
+56756959-1e78-429c-b897-e1d056cb0225,Tove Lo,pop,0.75266833
+8837b875-3689-4646-b3fd-d8b53815c7a8,Lil Uzi Vert,trap,0.75230406
+dacc2d64-7e59-42a8-87a9-10c53919aff2,Clean Bandit,pop,0.75192037
+31445b1e-96f3-4c7f-84ec-dd02e647e690,DJ Snake,dance,0.75183189
+37b2cb82-ef79-4d46-a184-a549450aa231,21 Savage,trap,0.75098179
+b7d92248-97e3-4450-8057-6fe06738f735,Shawn Mendes,pop,0.75011766
+2baf3276-ed6a-4349-8d2e-f4601e7b2167,Playboi Carti,trap,0.74905582
+0d79fe8e-ba27-4859-bb8c-2f255f346853,BTS,pop,0.74887205
+d1393ecb-431b-4fde-a6ea-d769f2f040cb,Kacey Musgraves,other,0.74687774
+4dbe08c1-b40a-43b3-ab89-210000bd8ab2,London Grammar,rock,0.74651814
+8be564c3-dfba-440b-af8c-4ffbceeef45e,RAYE,other,0.74529919
+db48610c-6d8f-4d10-90ca-c4d14bb1a8b1,G‐Eazy,other,0.74506757
+aec46991-e896-4c1f-80cc-aed97b0cdc73,Igorrr,other,0.74262742
+3e1f2ee4-16be-4406-bf18-6173840cf2b1,Martin Garrix,dance,0.74253259
+5f95440d-7737-4a36-9bcf-c05337f7129b,Denzel Curry,trap,0.74233255
+add5f522-25df-41c4-815e-0ca9f60b83e4,Ava Max,pop,0.74160807
+a80c5dc5-b12e-4667-9f5a-b568961f3839,Run the Jewels,other,0.74085119
+6143403a-df6c-429e-8ee6-ef869896b0da,Quavo,trap,0.74054942
+e5712ceb-c37a-4c49-a11c-ccf4e21852d4,Troye Sivan,pop,0.74034929
+6ef00829-fa94-4fee-a5a6-b28e1208e96a,ONE OK ROCK,rock,0.74011257
+59db3d82-86ea-451f-881f-dffc8ec387c9,Metro Boomin,trap,0.73972505
+134cb0bc-06fa-42f7-8078-b0c858349975,Jack Harlow,other,0.73726718
+16d837ab-208f-4588-89bb-c036b5c5a0a6,Гражданская оборона,rock,0.73622262
+298f4089-1948-44b5-b5e8-d5381f42362f,X Ambassadors,rock,0.73531743
+b46e298d-d3a5-4695-a03e-63e8c523b23e,Daniel Caesar,other,0.73511971
+27638856-79a1-4495-b7da-1912899560c7,bbno$,other,0.73496006
+2921ca1d-206e-411a-8d2e-e12494dcfa9a,Low Roar,other,0.73436815
+d616b606-cf6a-4b6e-ab0f-e253b8db6610,JID,other,0.73426813
+6f500293-7396-4903-b4fd-118127d06f9e,RADWIMPS,rock,0.73367086
+27e2997f-f7a1-4353-bcc4-57b9274fa9a4,BABYMETAL,pop,0.73284834
+f9133869-f87c-459c-9aa7-2f176cda7e06,Tate McRae,pop,0.73238250
+d8f43dc5-4613-48ac-8c23-a62b82f8c67a,Caroline Polachek,pop,0.73229697
+0221734a-35a8-40f7-b5c5-2f61a200bc7c,Migos,trap,0.73208562
+cf075492-d880-4afc-b87b-d6b03e33dacc,Electric Callboy,rock,0.73170715
+830e5c4e-6b7d-431d-86ab-00c751281dc5,5 Seconds of Summer,pop,0.73047873
+7a3970c9-ecd8-4eee-a267-4d8c77d97ff3,The Marías,pop,0.72917101
+396a9525-0994-4542-b480-c4587feeb476,Tinashe,other,0.72888532
+f58384a4-2ad2-4f24-89c5-c7b74ae1cce7,King Gizzard & the Lizard Wizard,rock,0.72836478
+d42a5768-ada1-4fb6-85fd-f61aba6264e0,Lil Baby,trap,0.72798563
+f23ef341-33bd-47c1-b83c-846a78581f05,PARTYNEXTDOOR,other,0.72566445
+54fc0558-12b5-4854-9d57-9441bcd73a72,Kim Petras,pop,0.72560225
+8fb5370b-9568-4b61-9da5-2aa12c9928db,Lizzo,other,0.72559602
+25ab7547-a4d2-480b-b028-c7f3497bc858,Men I Trust,pop,0.72556490
+aea4c9b9-9f8d-49dc-b2ca-57d6f26e8634,Khruangbin,rock,0.72485815
+163218c2-9e0f-4d2d-aecb-ebbdef6aab70,Robin Schulz,dance,0.72438547
+92631c53-91ed-48f5-a09d-a104ba69cdc7,Offset,trap,0.72303343
+aa62b28e-b6d4-4086-91d4-e5fac1ed56f3,Royal Blood,rock,0.72251699
+79c67eb5-3851-4b28-bfe0-3adfcd6f58d7,Pentatonix,other,0.72251052
+185527bf-c293-4c24-8213-ed98fb8976be,Angel Olsen,pop,0.72138164
+87ae83df-6173-40cc-a0f2-bad543faa6aa,DaBaby,trap,0.72123030
+8ab5d936-49d1-415e-92c8-151e0e7dd912,FERG,trap,0.72073474
+d8f0f6ac-a0a7-47bd-9786-f9106d7bdd11,Ice Nine Kills,rock,0.71998871
+81d12ca7-5b89-4d21-8736-860b7400b4eb,Baby Keem,trap,0.71818737
+2eb55bd9-cfbf-44fd-a5da-92dd825284c7,AJR,pop,0.71762346
+3547f34a-db02-4ab7-b4a0-380e1ef951a9,Wolf Alice,rock,0.71529715
+5a6131f9-f8db-4722-b4d7-6a0c7183c590,benny blanco,pop,0.71498351
+a2e55cf5-ca3a-4c26-ba62-fc4a4f2bc603,Leprous,rock,0.71399866
+62b914a7-d775-4bb4-bb5e-d46e7df115b5,Benson Boone,pop,0.71303769
+879d43c6-13a8-42f6-b8df-a9b7d50aa9e2,Duster,rock,0.71258215
+5f43abf6-92a5-468a-a633-b73f94627972,ILLENIUM,dance,0.71242724
+94c64122-dbd4-4927-b2fa-f204b0b4b0c2,Ravyn Lenae,other,0.71233119
+5660a8c7-d0d9-4181-89b4-8e125328e31e,NF,other,0.71173745
+7e2e4e3a-4e85-4d5a-b78e-5e4afd467a3e,Nothing But Thieves,rock,0.71154349
+5dfa70d0-d170-4b5d-a901-e6c2edc96dd1,Vladimir Cosma,other,0.71143885
+850a8b03-98a7-4fd3-afbd-5e5520b4ef5f,Conan Gray,pop,0.71126663
+8da127cc-c432-418f-b356-ef36210d82ac,TWICE,pop,0.71077784
+201412c6-7ced-472b-87a9-9259ec3c07d3,Brent Faiyaz,other,0.71036938
+7df4c4de-3181-4a69-bd36-9d663970cebb,Alex G,rock,0.71008826
+49d67664-6962-4f69-adc4-f52208c78dd2,Rich Brian,trap,0.70952292
+1a19b0cd-fa9d-4363-b130-b3eb394cf373,MASS OF THE FERMENTING DREGS,rock,0.70950759
+58e235fc-f6ea-4614-9ed4-9855a5665ae1,Bleachers,pop,0.70920020
+15e0d608-0869-429b-898d-3d8db3ecedd5,Olivia Dean,other,0.70913087
+9fae44ec-b95c-4b0f-a0a6-f0008613eabf,Wallows,pop,0.70903833
+b9545342-1e6d-4dae-84ac-013374ad8d7c,IU,pop,0.70869806
+303abdee-ffca-4685-a582-6aaaefd81b01,Carpenter Brut,other,0.70834850
+f29e031f-c6b6-4d52-8edd-dc8e14378e74,JVKE,pop,0.70820823
+502cf908-9921-48bc-bf0e-265c881c0156,sombr,pop,0.70749515
+f7441bc7-d7de-4813-a2fc-31a4033d396d,Gracie Abrams,pop,0.70692624
+68c261d5-48c8-4ea9-9466-9fc908dc79bb,Magdalena Bay,pop,0.70652867
+045494aa-e913-4e62-bf4e-dcc276e0075a,Kelela,other,0.70618512
+0fabbc1d-8d94-4a61-bd1d-1099ad1e4559,Car Seat Headrest,rock,0.70615308
+df6c619f-4334-43e2-8b6a-4a32af1e4f85,YOASOBI,pop,0.70540444
+be465d4f-c28d-4ba1-94ab-ebaada7db8af,IDLES,rock,0.70512892
+b0337af1-8d93-4671-b6c9-ba306bf942bf,Central Cee,trap,0.70481166
+c2e7d4ac-5e30-4b55-99b7-e49d99fd7c63,The Plot in You,rock,0.70415675
+01a36baf-fa2d-4659-8bc2-dbfb5ffed791,Mick Gordon,rock,0.70413208
+8ce77888-cd3b-4014-b710-88f83ec93633,MAX,pop,0.70181968
+7746d775-9550-4360-b8d5-c37bd448ce01,“Weird Al” Yankovic,pop,0.70091609
+21a14ee3-cede-420a-9d6d-a33517d2f952,Alec Benjamin,pop,0.70052064
+99450990-b24e-4132-bb68-235f8c3e2564,Alvvays,pop,0.69996705
+775ad383-ac2d-479a-af9d-b561442cb749,Sleep Token,rock,0.69909402
+eecada09-acfc-472d-ae55-e9e5a43f12d8,Bad Omens,rock,0.69887421
+757ed661-fbad-4e45-b1cd-a6b09f06f54a,Yung Lean,other,0.69877729
+344bfb00-27f0-4ff2-b96b-048ed1c6a968,Polyphia,rock,0.69862727
+f7625f34-1799-42a4-a1c6-22b5377c767b,Arca,other,0.69844155
+5318e774-f5b6-4ee0-82cb-4dcf398c3ff8,Parcels,pop,0.69839726
+7b748dac-f5ce-45a7-9b95-c1d8b5b013ed,Turnstile,rock,0.69801535
+b747dabe-b66c-48f6-bae6-b5e16d86b9ab,Crumb,other,0.69774777
+ad322b8b-31b2-437d-8fd8-1af13c1d7b91,GIVĒON,other,0.69600374
+2a7ef045-ca10-4cb5-8fe9-1f5d38e84bc2,GloRilla,trap,0.69534287
+ef326b3d-61f0-4379-aca0-21237d696d63,$uicideboy$,trap,0.69502881
+609a2ea3-f446-4e31-8eef-9f7591afb55a,Alex Warren,pop,0.69452735
+1ee37742-1e3d-4e61-84d2-bc85f4c1459a,LE SSERAFIM,pop,0.69436881
+312c7cc1-9b5c-4406-963b-9f73f50674c0,Rebecca Black,pop,0.69357116
+2077273e-eaa1-4f49-903c-f286ededecb9,Morgan Wallen,other,0.69246910
+9c935736-7530-41e4-b776-1dbcf534c061,Spiritbox,rock,0.69244996
+9058d01e-8afc-47a4-8664-621fb5f159c0,Slayyyter,pop,0.69134133
+cd689e77-dfdd-4f81-b50c-5e5a3f5e38a4,Bladee,trap,0.69112741
+dc7fd424-6ba4-45cc-b407-7716c7bb3605,HUNTR/X,pop,0.69106897
+f1693075-b637-49f8-8d0e-8cee8bec77cb,Lena Raine,other,0.69066841
+96800e05-9924-4321-859a-76e0d4750f2f,Smino,other,0.69032481
+1921c28c-ec61-4725-8e35-38dd656f7923,I Prevail,rock,0.68995001
+5b2a8faa-ffee-4706-a1a8-58f109bc8ca2,Tems,other,0.68960319
+7d3ec1fb-c3f1-4853-915e-871c0718eae4,TheFatRat,dance,0.68926477
+abbf7d85-9a7f-4a6c-80bd-bf71f2c7d520,KATSEYE,pop,0.68917493
+93a4d03b-4f0e-42da-ae0b-a62876e46071,Joey Valence & Brae,other,0.68859349
+9e6a6a2f-f696-4cc0-87f1-e4f712e46802,Yeat,trap,0.68759078
+da357978-095d-4621-a7ee-2c0f336c5e8a,Her’s,rock,0.68711013
+e6fdf3f9-8077-4126-b0cf-94da9a8b627e,Lil Tecca,trap,0.68474551
+e3f7631b-e50b-4923-9049-2fa84dfcaf71,BONES,trap,0.68425736
+8ab64ebd-200e-47af-a3fc-92540e186214,Gigi Perez,other,0.68420411
+925c7673-0e85-410f-b7e4-d9705a7aa619,Lin‐Manuel Miranda,other,0.68304489
+e134b52f-2e9e-4734-9bc3-bea9648d1fa1,Ado,pop,0.68299080
+ee0b11de-0c8a-4267-9886-198f4579e1db,Lizzy McAlpine,other,0.68280660
+7d0e8067-10b9-4069-95dc-1110a0fbb877,Vulfpeck,other,0.68263284
+3478a5d1-bd96-4584-aa54-4d6e0a329658,Sam Fender,rock,0.68187894
+610b71d9-fa78-47d6-9073-083922e73840,Addison Rae,pop,0.68172507
+c40a79e9-3b9e-492e-9469-0e5b952ad3e1,Against the Current,pop,0.68100663
+0068ae6c-7156-40f9-a81f-39294af6a549,i‐dle,pop,0.68075079
+51e90731-08c0-4f60-89b6-5b78e5844de8,Zach Bryan,other,0.68071736
+c75b226d-d643-41dc-a2b7-00c0ff8c8e7b,Pomme,other,0.68062814
+b51c672b-85e0-48fe-8648-470a2422229f,aespa,pop,0.68058348
+23c8056b-ee13-4cfc-a772-2f5292e35bb5,Jung Kook,pop,0.68031503
+37177491-dc86-4536-8ac2-51887ccfa0bb,The Rare Occasions,rock,0.68002315
+6897b46a-9236-4480-9ed7-300f6b85d62f,Ninajirachi,dance,0.68002315
+7e92584c-ca97-48bf-8a12-0327db0f6ac8,Tainy,other,0.67969628
+edf078bd-ab50-477a-9e3d-f4c0c1d3470b,STARSET,rock,0.67837474
+823ed9ad-3412-47dc-9caf-b7be02121fcf,Set It Off,rock,0.67829427
+5c14e10e-735e-4108-a8a5-74d8771672da,ERRA,rock,0.67630171
+9f57f48c-706e-4dc3-9c67-a790e44ae930,Lefty GunPlay,other,0.67547093
+e5e045da-59a3-4b65-8bb4-3c7f3ac9a529,Creepy Nuts,other,0.67543513
+4f0cb3b7-6c06-4317-ae35-ddf3106a17ee,Red Velvet,pop,0.67490805
+c20ee61f-071f-4e65-9c81-45ee931a54ce,Luke Combs,other,0.67330483
+6b128dd7-e998-4edb-a4f5-400fef190445,ILLIT,pop,0.67049269
+6def3fa9-836f-4b50-8815-b96cc92e63b8,Nothing More,rock,0.66848084
+e0c97a4d-c392-41a9-a374-57af3e3eeab3,Geese,rock,0.66701663
+bd052b81-353a-4bce-8cd8-72ba9d4ce414,Lane 8,dance,0.66511562
+3fd78e94-efeb-43a1-bc19-ad2dd1afbd5a,EDEN,rock,0.66456767
+11d94660-1963-4020-8762-4c5907e2ea48,Psychedelic Porn Crumpets,rock,0.66387721
+66120159-5fe7-4cdb-8c9a-7ac68e393c6f,Czarface,other,0.66315249
+facf743e-1231-410d-bdf1-9ba11a6a4f3c,高中正義,other,0.66266083
+ebf76ca6-a2c5-4d3a-8e84-7fa3be9e22ab,Alligatoah,other,0.66227940
+98a1e0ab-35fa-40dd-b62c-9fda46fdb061,Beartooth,rock,0.66222273
+dfc6a151-3792-4695-8fda-f64723eaa788,ヨルシカ,rock,0.66145357
+cfd45526-701e-457a-b3bd-013506a890a6,Snail’s House,other,0.66112362
+eead7215-59da-45f5-b719-62f349ef4133,HUGEL,dance,0.66106609
+60d2ea34-1912-425f-bf9c-fc544e4448cd,澤野弘之,other,0.66044494
+adab38f4-297d-4af8-9450-4e84697240e7,Good Kid,rock,0.66041593
+b3785a55-2cf6-497d-b8e3-cfa21a36f997,EXO,pop,0.66019798
+62e4d845-5a9f-462f-a909-8e480dd3c1b8,Saja Boys,pop,0.65987721
+c197848a-506b-425f-af0c-649b55ecc913,케빈,pop,0.65844673
+5e3bc4c7-adbe-40e0-b56e-57d755908d52,윤하,pop,0.65768382
+38e0beaf-c6ea-4561-808c-ba4a84b66341,Christopher Larkin,other,0.65733728
+3165f5e0-44ff-446a-81d7-c09ec69661ae,PUP,rock,0.65701950
+0328349c-0d97-406b-9182-2be9025f7504,Fox Stevenson,dance,0.65670041
+56eb02c4-1f16-4613-8bb3-b4a752283fc3,Loathe,rock,0.65662423
+d72ae77d-ca32-498d-870e-8204165b8ee4,t+pazolite,other,0.65508479
+e3513b4f-2a13-45f5-8ead-e79b1af0bf68,Modern Baseball,rock,0.65298845
+9ca10859-49e2-44e3-b3d6-04c535207bc2,Knocked Loose,rock,0.65292451
+b629da42-c668-49d2-be67-498605ee2a13,SUGA,pop,0.65265216
+d25f6294-686a-4569-b1b9-fe64bfef2519,BigXthaPlug,other,0.65189417
+58f1e354-ecbc-4fd3-aa25-97eb1d9bd8b9,RM,pop,0.65109589
+7d858977-5361-491c-bacf-8cdeb2ebf7c7,稲泉りん,pop,0.65018990
+9d0ddf82-b7b1-45fc-a287-763df2b5d08a,Odds,rock,0.65004062
+b2f2216a-d7a9-4ce0-8b8f-f494d9a8c196,IVE,pop,0.64989106
+9d027d72-790e-40ec-bbb7-61aa613457de,TOMORROW X TOGETHER,pop,0.64871776
+d2582c77-6b0f-4b2f-802f-8f3cad1a5fec,Jimin,pop,0.64843010
+29037fbf-ca05-4819-9f2b-de685b5b26b0,UMI,other,0.64815837
+7f625f35-7e53-4f08-9201-16643979484b,The Warning,rock,0.64688901
+5f1adfe1-4d07-4141-b181-79e5d379d539,Lil Ugly Mane,other,0.64619406
+bb2b7bbf-75e5-43f8-8a9f-7769ae7d832a,Rachel Chinouriri,pop,0.64617660
+fd36f43e-5bd1-488e-b844-0e059250ef78,glaive,pop,0.64607179
+4c74fc48-8108-4556-87af-154af74f2ce5,The Beths,rock,0.64490937
+653f3412-63c8-4bd8-bce1-a33aaf93a837,Wage War,rock,0.64458927
+151bb385-1af0-40b6-9269-bf2ed982311f,かめりあ,dance,0.64426784
+5fd29907-c3c5-4b1d-a799-7cf9bbd288fc,Angine de Poitrine,rock,0.64325917
+8bd5a8fb-4c25-401d-a597-2c24affdd5c5,2hollis,dance,0.64231056
+6aed0a74-92a7-47e6-97d1-7b6a72afec4b,Faouzia,pop,0.64229220
+95663592-1447-4579-90f7-c94733476667,ENHYPEN,pop,0.64210838
+c74a9a82-29bf-486d-bf93-b4516ac3e338,Temper City,rock,0.64060308
+e4378b7a-6138-441a-aa34-50e11a562066,Reneé Rapp,pop,0.64033989
+e156615d-3ddd-4491-9584-4b9d971472c4,NELL,rock,0.64030222
+08784766-8643-4b8e-bd0b-c61399ff9539,Joost,dance,0.63931624
+f09d2950-e3c6-47b2-b21c-2bad2cd3f616,Agust D,pop,0.63902946
+e86fc1f5-d632-44b2-8aea-38f83aadffe8,Lorna Shore,rock,0.63856838
+cb0b303c-45f2-4542-8850-d766fc4eeb81,ConcernedApe,other,0.63661692
+f4e44995-1890-42a0-a6c1-9185b71655fa,Northlane,rock,0.63630004
+98f7cec1-3be2-4ccf-97a9-3dbb001700b4,重音テト,pop,0.63594199
+d9a9b6aa-c5c5-40dc-95ec-0bff029245c0,Dayseeker,rock,0.63548205
+bba23ba3-5f01-4b19-b57b-8ce3230573de,Beast in Black,rock,0.63530132
+cb191900-8ad8-46b9-b021-a093ee2b2f9b,SawanoHiroyuki[nZk],other,0.63518060
+43b079f9-551f-441f-bd54-9b20e19c6fbb,David Deejay,dance,0.63251738
+ed3f4831-e3e0-4dc0-9381-f5649e9df221,Arijit Singh,pop,0.63226683
+09720eec-3871-49d5-932d-eb7542768cd3,Jin,pop,0.63131996
+bbe3ca80-7fb3-4a7f-acef-071606af0d3d,DOMi & JD BECK,other,0.62840743
+b7e442b4-30cd-4bd2-9238-032e74f7807d,Currents,rock,0.62781146
+860d7dc2-618d-437e-a3bb-7b91c2d40095,Ken Carson,trap,0.62736702
+2d623e82-73e2-4179-9c44-e963980f2d58,NMIXX,pop,0.62678537
+051f5167-0c74-4339-87b5-5e84f5a7469d,Movements,rock,0.62482956
+12a9e259-f7cb-4fca-87b1-a6c5fd38c300,Hot Mulligan,rock,0.62385603
+4ba8a084-2772-400f-9738-6736895c965d,Chat Pile,rock,0.62294088
+f40856e6-079f-4a0a-916e-9e6a5e04f646,ADÉLA,pop,0.62222945
+b49817f8-3343-4639-9461-386fb951fa4b,Jawsh 685,pop,0.62220562
+431ed486-4606-485a-b11d-f05feb860257,Imminence,rock,0.62143920
+745c5b92-325f-451d-bd52-e6b95229c776,YENA,pop,0.62066508
+b09de30a-09ac-4cc9-8812-49bb12e2bfa6,Bilmuri,rock,0.61951378
+6ac275dd-eb37-42cf-9a60-6b147320c7be,KNEECAP,other,0.61837007
+7de336ea-298e-430b-9fcf-5e574256c6e6,The Crane Wives,other,0.61636533
+8a9d0b90-951e-4ab8-b2dc-9d3618af3d28,Mori Calliope,other,0.61480709
+5829cd4f-e693-4b03-abe5-1226243c23d6,BABYMONSTER,pop,0.61329697
+51dca3ab-7618-4816-9353-ac417462bb51,BAND‐MAID,rock,0.61324344
+a1d9b90f-df46-49f2-b05e-7aa9b205c66c,Dony,pop,0.61175664
+8e9ed070-ed81-4c04-9d47-68cf571507cb,LANDMVRKS,rock,0.61140098
+c9e3089c-a7bc-4df5-80f9-9161eaa74a02,Tiffany Day,pop,0.61046295
+368f19e5-51c0-45d7-80c5-963be6971ac7,Thornhill,rock,0.60979386
+56252a59-5731-4a3b-96d2-fea7fe88a5d6,feeble little horse,rock,0.60937271
+de701d16-34d0-4ffb-a64e-2f07dea8e7a3,South Arcade,rock,0.60917538
+06bb5fcc-f2b3-428d-b8e7-079060311b6d,STAYC,pop,0.60697072
+14d2a235-30e2-489f-b490-f9dc7d2c0861,ずっと真夜中でいいのに。,pop,0.60379835
+d27808c8-d3a6-4bbe-acc2-22d5e19f3bca,CORTIS,pop,0.59673437
+c27f4400-6fc4-41bc-bdb9-e847e8370ea5,WENDY,pop,0.59643521
+8ad07a28-442d-4f2b-a353-f0928ce17a81,SURAN,pop,0.59579981
+ca28da19-52e6-4136-bad0-69528459104f,HUH YUNJIN,pop,0.59563172
+066080a4-84c7-46c6-91d3-dc10d572749b,Hearts2Hearts,pop,0.59454719
+effec721-02c8-4f09-9a88-ce6ef522bcad,Sasha Lopez,dance,0.58795890
+81d3fc69-aade-4de5-8353-71defe4d4fdc,Supreme Boi,other,0.58391335
+d8c85c0e-ad88-47a7-a1df-b70608c2f52f,Riley Green,other,0.58328380
+8339c0c3-7a04-4b19-8ca3-b149e0d09222,Yves,pop,0.58312561
+40017bd7-139b-4998-8688-9b2478ad3325,tripleS,pop,0.57855887
+7449cc7e-5fe0-4fd4-9901-7e715391ee50,PRESIDENT,rock,0.57855887
+bdbc7927-6ff5-4a64-a2dd-9756323008e1,KiiiKiii,pop,0.57374884
+e665f81b-71c9-4be6-9a4e-02a3f6952e58,Milo j,trap,0.57041338
+7d957231-d8d3-41e2-91f6-2f33f4057eba,Blazzaj,other,0.56985099
+33118d4b-cec1-4030-b37c-0e81fdf97dc8,LATIN MAFIA,pop,0.56156552
+9be3204f-bda3-41f7-bf8a-f6cb81e3ed23,Minelli,pop,0.55625304
+cfa0e221-4717-4281-bff3-46c88d45bf93,slayr,other,0.55506535
+4585749c-5489-4699-9daf-1ffa9717179f,Nettspend,trap,0.55374317
+962a2590-91ed-4946-9724-f7dff6c61e03,Pashanim,trap,0.55316116
+9724e033-43b5-45a5-88e9-74bec248dd92,YonKaGor,pop,0.54914388
+dd3b403d-b1a9-4a84-8abe-ed49fa44f193,Peter Herbolzheimer,other,0.54359362
+ff2347dc-ea83-439f-a2c0-c46bb4c98b5f,Simina Grigoriu,dance,0.53350041
+a9c98b32-1b68-4008-b63c-fb31ddba8c63,Todomondo,pop,0.53174599
+b324dcad-82fa-4fe2-9a97-26fff814d36e,B.U.G. Mafia,other,0.52979256
+f78fc243-8397-4003-8525-0c0549df65a4,DJ Sava,dance,0.52214438
+bbca18f3-4f04-413b-88dc-4eb5c84a627f,Cristina Bizu,dance,0.52019713
+dc772a86-10b1-4908-bb7e-24e5c0833d7f,Adrian Sînă,dance,0.51690054
+c30b82cf-36a8-4a30-bc69-b00298ed7c3f,Corina Monica Ciorbă,pop,0.51643131
+02711b98-5af2-4ff7-84b9-0b1fc64ee1fd,Irina Rimes,pop,0.51529335
+8d4340da-71b1-46cd-8a22-58ad64dc006e,Holy Molly,pop,0.50617622
+e9a94ceb-01a1-47f0-8102-e4ed6226d029,Loredana Errore,pop,0.49931972
+df3702ef-6d2a-473d-a722-b4f1f9d0d6e7,Sunday People,other,0.49546287
+0764f317-5b19-4c96-b7ce-2fb408eb3c2a,Joseph Schmidt,other,0.49127220
+5724d1d9-f82d-4152-bac6-6da39ee00a60,Marius Constant,other,0.49074839
+3621bd75-811e-4ade-9ce5-10ca7ab340f5,Andrei Ivanovitch,other,0.48656328
+5636ee59-38dc-44cf-a4e0-e5f072dc5df5,Valentin Radu,other,0.48416783
+6f03fb82-89d5-4f19-9c93-03f9840242b4,The Mono Jacks,rock,0.48416783
+0110e903-b604-4a41-8909-744c597117f0,Celia,dance,0.47109614
+429e2bf4-1146-4142-8403-d3430207bb0c,Bucium,rock,0.46727140
+e3f6fbc6-d929-42ae-a362-a50d459ea7c2,Sandra N.,dance,0.45575739
+23b652d1-85fd-495b-a834-150f76997728,Implant pentru Refuz,rock,0.45323256
+5a8f33ef-1a15-4961-918a-e6a00a44858e,Cleopatra Stratan,other,0.44769057
+50caecb9-9fdd-48ff-9141-a41245c69b3a,Andrei Ursu,pop,0.44722949
+65438abf-476f-4998-a483-c08637c10999,Aabsynthum,rock,0.44535705
+dcd8a80d-1cc9-44f9-bb61-167689831d5b,Cosmin Mustață,other,0.43360575
+9ed010b6-5dd5-4b41-92b7-4c33ce833165,Leontina Văduva,other,0.43277330
+ab8e759a-27d5-4d33-ae7b-e83c70d9f68c,Cryobiosis,other,0.42637714
+ef92390b-9d7f-41e1-afd2-c596df925074,Vokodlok,rock,0.42515488
+89dcb924-a4b7-4945-ac65-08802c50061d,Anya Marian,dance,0.42328434
+d4892592-d9bf-495e-bc41-34cb667e2407,Pacha Man,other,0.41425443
+240bc739-2a0b-4656-87ba-0e3acc6fd9ff,Ilinca,pop,0.40987407
+dc30850d-ad9d-450d-a21c-46dc3cdcf489,Alex Florea,pop,0.40873891
+0bdcf92a-c1f7-4752-b1c3-036cfddb11bb,Mihai Trăistariu,pop,0.40562736
+a88e599a-8d5c-415a-8944-e03db8857059,Francis On My Mind,pop,0.40238476
+2f077c63-d8f9-468a-bcce-40a6f5ebd509,Andre Rizo,dance,0.39545870
+e416b8de-1e80-422f-8923-14bf68a4ec62,Mario Bischin,dance,0.39454745
+69e25b4e-9406-48b9-b0c1-bc7574118cbe,AMI,dance,0.39408774
+dfe8eddb-aa49-4be0-ad85-d3dedda7ff1f,Alex Velea,dance,0.39316001
+9e3d7727-167d-4cfe-8667-81bc22841ef1,Florin Niculescu,other,0.39269192
+33a88fa4-03eb-4144-b1aa-4f5576c34844,Lora,pop,0.39079058
+66604fb0-b410-4dd7-a08a-02d8c5da1f3e,Ester Peony,pop,0.38214119
+e7cb716b-8b1f-4a01-98ef-c96da05fba88,Omul cu şobolani,rock,0.38105666
+67eb02cd-6401-4e8b-b85d-0ab0787239fd,Sammy Lerner,other,0.37995663
+ff7617b2-5052-48d6-9e98-9bfa7efcf4d1,Angela Similea,other,0.37940067
+52d4d6f7-699d-4b97-ab40-f1124e5d7e99,Anda Adam,dance,0.37770828
+5ebcf200-d950-4177-af7d-3fd8a164c442,Giulia Anghelescu,dance,0.37239580
+35152c90-4fc9-4ae3-84ba-3ab7ec8c436d,Goodbye to Gravity,rock,0.36991170
+1b308c34-301c-4601-875b-8698119dca7c,Mieluță Bibescu,other,0.36734478
+7aea3eed-d6c3-45cc-ae09-2fa6187834fa,Highlight Kenosis,rock,0.36193902
+a4502548-4bb9-4483-b206-f334da65197e,Adela Popescu,pop,0.35687614
+c2e02e6e-0791-4e0e-8676-acff9c3af9f0,Scarlet Aura,rock,0.35536628
+8bcb7c90-5d8e-47b5-bea7-899d3830c4d9,Azteca,trap,0.35460010
+80d27511-7b8a-4829-85ef-246790857f2d,Nicoleta Cireașă,other,0.35145679
+a4727545-bb21-4a55-82fe-87203a7a8244,Progresiv TM,rock,0.34983567
+e3b35bb7-0123-4cc3-a0c0-74ce8e4e0fdf,Gheorghe Gheorghiu,rock,0.34983567
+448dfdf2-cc67-4ec3-8f67-4b859b7ffd96,Mihai Constantinescu,other,0.34817968
+94b59726-f6d9-4b98-b293-9115a96306d9,Rareș,pop,0.34733814
+3770f595-398c-4920-9f9d-a9d3bc952361,JerryCo,other,0.34648729
+a22d23fe-152b-4613-97df-bf7a224b743c,G Girls,pop,0.34648729
+2a5b8723-8006-4ff4-8be7-ee6924df9d27,Júlia Várady,other,0.34298667
+698e8de5-6d19-48e3-a5bd-56d5f7b1e9de,Mira,pop,0.34117481
+31c25eec-6de2-4204-aaa5-c3ef3b386f91,Am Fost La Munte Și Mi-a Plăcut,rock,0.34025264
+79ea5d87-bd8c-4662-9df2-7be16829a218,Monica Anghel,pop,0.33447490
+4ea01e94-84a6-4bb8-b467-d09640b13516,Emaa,rock,0.33346834
+c52f7dab-6e10-4b32-9afe-d694e860c95f,Alma Gluck,other,0.33244846
+77518160-63dc-4027-b18a-2e85a47b50ec,Didier Nunes,dance,0.33036724
+ec2648d4-d193-4fd9-af31-d54eb528571a,Erlend Krauser,rock,0.33036724
+b064722e-64b6-4a38-9957-1cf189258795,Narcisa Suciu,pop,0.32930514
+d66affe7-8d5c-46d1-8535-83b87c611df1,Feli,pop,0.32930514
+56f65fa2-b9da-4dee-a529-81e840f2e7cd,Ambiguu,dance,0.32822820
+2286749b-9e93-48cc-b004-4b382393ac83,Adrian Despot,rock,0.32490392
+6332e055-d7c8-4476-920c-16c46195fba1,Marcela Saftiuc,other,0.32490392
+83901c93-8a66-4001-8d57-212f8e97257d,Yarabi,dance,0.31397215
+bb414b69-d522-4382-960f-281f77924fa3,Narcotic Sound & Christian D,dance,0.31265587
+9ce8ddca-8792-41cd-bcc7-b9b58c00fa7b,Cristina Rus,pop,0.30995382
+79cc5f47-dfb0-4ac7-998d-c1f57b3a35f1,Otto Ackermann,other,0.30856639
+93b2ccac-483a-4f46-9a96-2a6f9569656d,Dya,pop,0.30856639
+9940bd19-cef7-4c81-9a64-358211ea7b9e,Marius Moga,pop,0.30856639
+89cff3da-3f51-4de3-9690-058950ae2850,Dan Andrei Aldea,rock,0.30715350
+0bb9cb31-12cb-4e79-82ad-1d345f63d633,Luminița Anghel,pop,0.30275228
+13e2bb72-22d3-41a4-bc09-10c0d87b7b5a,Gil Dobrică,rock,0.30122747
+fe52b50c-a1a6-48fd-91c9-31b79cba05c7,Aria Urbană,other,0.30122747
+3d65e090-f6ce-4a2e-8889-14810d86b7ca,Hotel FM,pop,0.29967185
+d54271ec-d883-4aec-b224-7e34a36c7a06,White Walls,rock,0.29646303
+f915157a-2d19-450f-9d64-718b7141a567,The Urs,other,0.29646303
+192e7ee3-0e5b-45a2-8198-795c38eaab8e,Exit Oz,other,0.29480705
+17ea5a80-2919-4d25-ae73-4e2a8296c23d,Harry Tavitian,other,0.29311466
+ab2c8ea9-50a6-4a1c-a3b1-edbe83f95ca4,Ioana Ignat,pop,0.28961404
+0fbf2d67-660a-4bb7-aa5a-e88e552e9504,CRBL,pop,0.28209583
+eeff7022-48d8-4690-96fe-ef7958daa326,Harap-Alb,rock,0.27153129
+f0169fbe-1518-4fd5-9861-5f0f6d96f2eb,Nek,manele,0.26189367
+cc9eb596-f342-4779-a7cb-80248f5a5126,Comandorul Hoisan,rock,0.25087485
+d4a80792-93fd-43b9-8bc2-38ef5ef0eb06,Adi de la Vâlcea,manele,0.25087485
+4105d60a-e802-4382-9dce-fcfb8ead4b3e,Marina Voica,other,0.24143441
+1d8f1868-310b-4a41-b52f-1d568b4527cc,Doomnezeu,rock,0.23442955
+5698686a-00ce-4622-b8a2-65b2522afa79,Florica Duma,populara,0.23442955
+17c1ba40-1f73-46ac-b73a-9f97e1b03c62,Sanda Ladoși,pop,0.23067268
+61b4d5b2-f179-4034-9b7d-a8f71252116c,Dan Bittman,rock,0.21815866
+668edcd1-a388-49c9-9268-fef0abd41639,Mălina Olinescu,pop,0.21349053
+636023fb-1104-44b3-80ba-8ddeef126bfc,Anca Pop,pop,0.20852104
+9152d2c5-b43f-4573-9140-443ba1413957,Emil Simon,other,0.20320856
+1c378393-f5b8-4794-83b1-cb4c71b6a665,Florin Bogardo,other,0.19750221
+641c3a5a-f6a1-4d03-83b1-af82b4e30741,Pro Musica,rock,0.19750221
+644f5c3b-fa4d-4ee4-802a-b2be413390af,Alexandru Jula,other,0.19750221
+085d7802-49bd-4f87-a6e1-641c0db8ad14,Andrei Ioniță,other,0.19133889
+b80a7b02-81e0-494a-a286-e6e849d59c5a,Ana-Maria Avram,other,0.17730005
+dea69e82-9634-407b-a5b9-89c6764a68de,Cezar,other,0.16918724
+28d79e39-48a5-4ced-85f1-32e8ad230dbb,Laurențiu Duță,pop,0.16011790
+c874ca22-f80d-40e6-97f9-399fb9b0ff3c,Legion,rock,0.16011790
+0bd63a90-8a76-439e-9a38-a30dd86a1922,Mendi Rodan,other,0.14983592
+28f90abd-89ee-4a9d-a1e9-238005b31523,Ionuț Dolănescu,other,0.14983592
+70626dcf-9151-46a2-9793-5d4027cc2a38,MefX,other,0.14983592
+a53e604e-3ee2-46dd-beea-de2036de14a2,Dorin Liviu Zaharia,rock,0.14983592
+e0cd6109-1be8-443f-9453-47640f3bcfbe,Elena Ionescu,pop,0.14983592
+076682b0-e1bf-43eb-9bad-79f831712e5e,Roman Vlad,other,0.13796626
+7f9cbd6f-8864-4de4-bcf8-b25f98831c49,Maria Cebotari,other,0.13796626
+d7ba4f36-583a-491e-8fbe-5adbbf955b2f,Mia Braia,other,0.13796626
+49e97b3a-82d6-400b-a5e4-a186566999a3,Ileana Șipoteanu,other,0.12392742
+7602562c-66a5-478c-841e-7a715ac99f3c,Tiberiu Ceia,populara,0.12392742
+85581c0e-3554-4345-8c35-3fc2cd70da23,Naarghita,other,0.12392742
+9c0d6ed8-1cbd-4330-94f1-a02b60c12840,Metrock,rock,0.12392742
+f87a93ec-b23d-4f9b-9204-ecbad128cfe5,Changing Skins,rock,0.12392742
+fee9a264-318f-42d2-9086-1abdb258e212,Fanfara Zece Prăjini,populara,0.10674527
+3453d6ff-8397-4fab-a7a5-6c31a0a787c4,Angela Moldovan,populara,0.08459362
+38494ac7-5b60-41c5-bd12-828448962a74,CiviC RebelS,rock,0.08459362
+83aa1704-8bf0-4b95-ba75-ead3eaa59420,Dentes,rock,0.08459362
+c62614f6-e538-42f1-a3ac-5f3f32d125e4,Ura De După Ușă,rock,0.08459362
+12e20671-8f46-474d-a4d8-d18fd4777079,Justina Băluțeanu,populara,0.05337263
+149cd1d2-540d-4f62-b93d-5c9db5ff4e8f,Marius Țeicu,other,0.05337263
+29255e57-0545-4fb3-b222-361346620dc0,Mihaela Ursuleasa,other,0.05337263
+393ccab6-91ca-49e9-a6bb-3c8e9e3da8a1,Magneton,rock,0.05337263
+48889813-7ce0-4375-b020-b345c4cce110,Nuțu Olteanu,rock,0.05337263
+4ae107dd-58dd-4b33-8dc7-0417e35b8cab,Leo Iorga,rock,0.05337263
+5adf834b-9777-43b1-8f0e-9ce47f318544,Joey Bond,other,0.05337263
+88958b8e-82f5-4f8f-93c6-8569d2df4521,Garabonciás,rock,0.05337263
+8b27723e-36e4-4151-85b3-3d09ec50e663,Vox T,rock,0.05337263
+a7d084b8-e965-43a9-ac4b-2059da13b465,Ana Pacatiuș,populara,0.05337263
+abf562b1-6ded-4fcc-a01f-59e3cb95cfb9,Luminița Dobrescu,other,0.05337263
+ad72fa24-4557-4833-9295-0c261edba769,Florica Ungur,populara,0.05337263
+cb910659-fe26-4d28-97a6-189ce8f9aa5a,Last Night,pop,0.05337263
+d3b79b91-fa24-446e-a807-2043dac424a5,Polina Manoilă,populara,0.05337263
+d9a4d45c-022d-4503-94cf-d20199e90cdc,Florica Ruja,populara,0.05337263
+e29c2f4d-9381-488f-90c0-1bf29d5951b4,Josef Kappl,rock,0.05337263
+f20ad3b3-3bbb-44ab-b89b-1dc8c2e71bea,Dan Bădulescu,rock,0.05337263

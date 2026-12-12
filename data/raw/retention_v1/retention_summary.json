@@ -1,0 +1,17 @@
+{
+  "source_doi": "10.5281/zenodo.8316236",
+  "source_md5": "5e9b3929b3451cbc9b947bcefb8c9020",
+  "source_publication_year": 2023,
+  "events": 1583815,
+  "songs": 879,
+  "over_80_count": 846718,
+  "at_most_80_count": 737097,
+  "over_80_rate": 0.5346066301935516,
+  "at_most_80_rate": 0.4653933698064484,
+  "song_rate_unweighted_mean": 0.4825619563496492,
+  "song_rate_median": 0.5257510729613734,
+  "minimum_events_per_song": 196,
+  "maximum_events_per_song": 18482,
+  "status": "PASS",
+  "attention_peaks_available": false
+}
