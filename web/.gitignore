@@ -22,3 +22,6 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Piese cu drepturi de autor: doar pe laptopul care prezinta.
+public/audio/*.mp3

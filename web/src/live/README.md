@@ -2,28 +2,19 @@
 
 Telefonul trimite acțiunea la server, serverul o anunță tuturor, iar ecranul mare desenează linia. Totul stă doar în memorie: la repornirea serverului sau la „Golește sala” dispare.
 
-**De încercat:** `http://localhost:5173/live-test.html`. „Deschide un telefon” arată ce vede un jurat.
+## Cum se încearcă
 
-## Pe telefon, după chestionar (Matei)
+1. Pune cele 8 fragmente în `web/public/audio/` (numele sunt în `web/src/jury/config.js`). Nu ajung pe GitHub.
+2. `npm run build` în `web/`, apoi pornește backend-ul. Site-ul, telefoanele și serverul au aceeași adresă, de exemplu `http://localhost:8000`.
+3. Telefonul: `/jurat.html`. Cu `/jurat.html?proba`, fiecare tab e alt om.
 
-```jsx
-import { joinCrowd, loadShow } from './live/live'
+Codul QR folosește variabila `PUBLIC_URL`, adică adresa tunelului. Fără ea, merge doar în aceeași rețea Wi-Fi, cu serverul pornit pe `0.0.0.0`.
 
-const live = await joinCrowd({
-  nickname, agentId,                 // agentId: botul din chestionar, 0-9999, sau null
-  onShow: async () => setShow(await loadShow()),   // prezentatorul a ales piesa
-  onReach: (n) => setMessage(`Ai dus piesa la ${n} oameni virtuali`),
-  onReset: () => location.reload(),
-})
+## Pe telefon (Matei: `web/jurat.html`, `web/src/jury/`)
 
-{show && <HitTok {...show} me={live.nickname} message={message} onAction={live.onAction} />}
-```
+Chestionar, 3 fragmente, HitTok cu piesa de pe scenă, mulțumire. `joinCrowd({ nickname, profile, onShow, onReach, onReset })` intră în sală, iar serverul alege botul care seamănă cel mai mult: același județ, aceeași vârstă, cele mai multe genuri în comun. La refresh sau când pică netul, omul rămâne același punct.
 
-- Dacă porecla nu e bună, `joinCrowd` aruncă o eroare cu text în română, de afișat sub câmp.
-- Dacă botul e deja luat de altcineva, serverul dă unul apropiat. Folosiți `live.agentId`, nu pe cel cerut.
-- La refresh sau când pică netul, omul rămâne același punct.
-
-## Pe ecranul mare (Timotei, Doby)
+## Pe ecranul mare (`Room.jsx`, `CrowdLines.jsx`)
 
 ```js
 import { startShow, watchCrowd, resetCrowd } from './live/live'

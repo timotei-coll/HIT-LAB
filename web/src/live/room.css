@@ -1,0 +1,14 @@
+.room { display: flex; flex-wrap: wrap; align-items: center; gap: 20px 28px; margin: 28px 0; }
+.room-qr { flex: none; width: clamp(150px, 20vw, 220px); border-radius: 12px; overflow: hidden; }
+.room-qr svg { display: block; width: 100%; height: auto; }
+.room p { margin: 0 0 8px; }
+.room-count { font-size: 20px; }
+.room-count strong { display: inline-block; font: 700 clamp(56px, 8vw, 88px)/.95 var(--display); font-variant-numeric: tabular-nums; margin-right: 6px; animation: room-in .45s ease-out; }
+@keyframes room-in { from { transform: translateY(35%); opacity: 0; } }
+.room-trend { display: flex; align-items: center; gap: 8px; color: var(--muted); }
+.room-trend svg { transition: transform .5s; }
+.room-trend[data-way='1'] { color: #4be3a0; }
+.room-trend[data-way='-1'] { color: var(--danger); }
+.room-totals, .room-last { color: var(--muted); font-variant-numeric: tabular-nums; min-height: 1.5em; }
+.room button { margin-top: 8px; font-size: 14px; color: var(--muted); }
+@media (prefers-reduced-motion: reduce) { .room-count strong { animation: none; } .room-trend svg { transition: none; } }

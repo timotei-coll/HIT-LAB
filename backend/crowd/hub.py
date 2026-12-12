@@ -8,6 +8,8 @@ import unicodedata
 
 import numpy as np
 
+from sim.population import GENRES
+
 MAX_PEOPLE = 300
 CLIPS = ("dance", "story", "joke")
 POINTS = {"share": 3, "repost": 3, "save": 1, "like": 1, "comment": 1, "skip": -2, "dislike": -3}  # our choice
@@ -15,6 +17,7 @@ UNDO = {"unlike": "like", "unsave": "save", "unrepost": "repost", "unshare": "sh
 SHARE_TO, REPOST_TO = 3, 12  # a message goes to friends, a repost to people with the same taste, from other counties
 FORWARD, MAX_STEPS = 2, 4  # a bot that loves the song sends it to 2 friends, and so on, at most 4 steps
 SKIPPED, LISTENED, LOVED = 1, 2, 3
+AGES = {"u16": (16, 17), "16-18": (16, 18), "19-24": (19, 24), "25-34": (25, 34), "35-44": (35, 44), "45+": (45, 64)}  # the bots are 16-64
 
 # Word stems, compared without diacritics, digits used as letters, or repeated letters.
 BAD = ("pula", "pulo", "puli", "pizd", "muie", "muist", "fut", "cur", "cacat", "curv", "tarf", "labag", "bulang", "poponar",
@@ -48,6 +51,7 @@ class Person:
         self.done = {}  # (action, clip) -> the friends it was sent to, or the number of times
         self.reached = set()
         self.times = []
+        self.votes = {}  # fragment -> (skip | merge | love, the genre they guessed)
 
     def public(self) -> dict:
         return {"id": self.id, "nickname": self.nickname, "agent_id": self.agent, "online": self.online > 0, "reached": len(self.reached)}
@@ -57,6 +61,7 @@ class Hub:
     def __init__(self, simulations: dict | None = None, seed: int | None = None):
         self.simulations = {} if simulations is None else simulations
         self.random = random.Random(seed)
+        self.population = None  # () -> the bots, used before any simulation
         self.sim_id = None
         self.reset()
 
@@ -65,7 +70,29 @@ class Hub:
         self.sim_id = None
         self._next = 1
 
+    def new_song(self) -> None:
+        """People stay on the map, but likes and counters belong to one song."""
+        for p in self.people.values():
+            p.done, p.reached = {}, set()
+
     # ---------------------------------------------------------------- people
+
+    def similar(self, county: str, age_group: str, genres: list[str]) -> int | None:
+        """The bot most like this person: same county and age, then the most genres in common (Matei's rule)."""
+        if not self.population:
+            return None
+        agents = self.population()
+        low, high = AGES[age_group]
+        here, age = agents["county"] == county, (agents["age"] >= low) & (agents["age"] <= high)
+        free = np.ones(len(age), dtype=bool)
+        free[[p.agent for p in self.people.values()]] = False
+        common = np.asarray(agents["genre_mask"])[:, [GENRES.index(g) for g in genres]].sum(axis=1)
+        for group in (here & age, here, age, free):
+            found = np.flatnonzero(group & free)
+            if len(found):
+                best = found[common[found] == common[found].max()]
+                return int(self.random.choice(best.tolist()))
+        return None
 
     def join(self, nickname: str, agent: int | None) -> tuple[str, Person]:
         name = clean_nickname(nickname)
@@ -182,6 +209,19 @@ class Hub:
                 lines = self.spread(person.agent, REPOST_TO, repost=True)
         person.reached.update(line[1] for line in lines)
         return {"type": "action", "person": person.public(), "action": action, "clip": clip, "lines": lines, **self.totals()}
+
+    def vote(self, person: Person, fragment: str, vote: str, guess: str) -> None:
+        person.votes[fragment] = (vote, guess)
+
+    def fragments(self) -> dict:
+        """What the room thinks about each fragment from the questionnaire."""
+        result = {}
+        for p in self.people.values():
+            for fragment, (vote, guess) in p.votes.items():
+                f = result.setdefault(fragment, {"skip": 0, "merge": 0, "love": 0, "guesses": {}})
+                f[vote] += 1
+                f["guesses"][guess] = f["guesses"].get(guess, 0) + 1
+        return result
 
     def totals(self) -> dict:
         """Counters for the corner of the screen. They do not touch the Hit Score."""

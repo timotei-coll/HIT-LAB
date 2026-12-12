@@ -3,6 +3,8 @@ import { useState, useEffect, useMemo, useRef } from 'react'
 
 import MapCanvas from './MapCanvas.jsx'
 import MapControls from './MapControls.jsx'
+import AgentChat from './AgentChat.jsx'
+import CrowdLines from '../src/live/CrowdLines.jsx'
 
 import {
   getGeography,
@@ -215,6 +217,7 @@ export default function RomaniaMap({
 
       </div>
 
+      <div className="map-stage">
       <MapCanvas
         geography={geography}
         population={population}
@@ -222,6 +225,13 @@ export default function RomaniaMap({
         selectedAgent={selectedAgent}
         onSelectAgent={selectAgent}
       />
+      <CrowdLines
+        geography={geography}
+        population={population}
+        shares={simulation?.shares}
+        day={playing ? day : null}
+      />
+      </div>
 
       {simulation && (
         <MapControls
@@ -237,7 +247,12 @@ export default function RomaniaMap({
       {selectedAgent !== null && (
         <div className="agent-details">
 
-          <h3>Agent #{selectedAgent}</h3>
+          <h3>
+            {agentDetails?.name ?? `Agent #${selectedAgent}`}
+            {agentDetails?.name && (
+              <span className="agent-id"> #{selectedAgent}</span>
+            )}
+          </h3>
 
           <p>
             County: {population.county[selectedAgent]}
@@ -295,6 +310,15 @@ export default function RomaniaMap({
   Tired day: {agentDetails.tired_day ?? 'Not tired'}
 </p>
             </>
+          )}
+
+          {simulation && (
+            <AgentChat
+              key={`${simulation.sim_id}:${selectedAgent}`}
+              agentId={selectedAgent}
+              agentName={agentDetails?.name}
+              simId={simulation.sim_id}
+            />
           )}
 
           <button onClick={() => selectAgent(null)}>

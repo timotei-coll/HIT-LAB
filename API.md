@@ -19,7 +19,7 @@
 | `GET /api/sim/{sim_id}` | dă rezultatele | Doby |
 | `GET /api/population` | dă pozițiile agenților pentru hartă | Doby |
 | `GET /api/agent/{id}?sim_id=...` | dă un agent și reacția lui | Doby |
-| `POST /api/agent/{id}/chat` | vorbește cu agentul | Timotei, mai târziu |
+| `POST /api/agent/{id}/chat` | vorbește cu agentul | Doby |
 | `/api/crowd/*`, `WS /ws/crowd` | leagă telefoanele din sală de ecranul mare | Timotei |
 | `POST /api/sim/{sim_id}/edit` | modifică piesa și o retestează | Timotei, mai târziu |
 
@@ -181,6 +181,7 @@ Fiecare listă are 10.000 de valori, în ordinea `id`-ului.
 ```json
 {
   "id": 52,
+  "name": "Bianca Matei",
   "age": 19,
   "sex": "F",
   "county": "CJ",
@@ -196,10 +197,43 @@ Fiecare listă are 10.000 de valori, în ordinea `id`-ului.
 }
 ```
 
+- `name`: nume românesc generat (fictiv), după sex și vârstă. Același agent din aceeași populație primește mereu același nume. Este doar pentru afișare și nu influențează simularea.
 - `heard_from`: prietenul care i-a trimis piesa, sau `null` dacă a primit-o direct.
 - `day_heard` e `null` dacă `state` e `0`.
 - `skip_second` și `reason` sunt completate doar dacă `state` e `1`, altfel `null`.
 - `tired_day`: ziua din care nu mai ascultă piesa fiindcă s-a plictisit, sau `null`. Poate fi completat doar dacă `state` e `2` sau `3`.
+
+## 6. `POST /api/agent/{id}/chat`
+
+Chat cu un ascultător virtual. Doar citește rezultatul simulării; nu schimbă agenții, stările sau Hit Score-ul. Detalii: `docs/AI_LISTENER_CHAT.md`.
+
+```json
+{
+  "sim_id": "sim_d8fb27a80e53",
+  "question": "De ce ai dat skip?",
+  "history": [
+    { "role": "user", "text": "Ce muzica preferi?" },
+    { "role": "assistant", "text": "Imi plac trap si rock." }
+  ]
+}
+```
+
+- `history` e opțional (maximum 50 de mesaje trimise, backend-ul folosește ultimele 8). Cererile vechi cu doar `sim_id` și `question` funcționează la fel.
+- `question`: 1–1000 de caractere.
+
+```json
+{
+  "agent_id": 38,
+  "sim_id": "sim_d8fb27a80e53",
+  "answer": "Am renuntat la secunda 10...",
+  "mode": "ai",
+  "model": "claude-opus-5-5",
+  "synthetic": true
+}
+```
+
+- `mode`: `ai` (model generativ) sau `fallback` (răspuns pe reguli, când AI-ul nu e configurat sau nu răspunde). `model` e `null` la `fallback`.
+- `synthetic` e mereu `true`.
 
 ## Coduri permise
 
@@ -223,7 +257,9 @@ Leagă telefoanele din sală de ecranul mare. Se folosesc prin `web/src/live/liv
 
 | Adresă | Ce face |
 |---|---|
-| `POST /api/crowd/join` `{nickname, agent_id}` | dă `{token, nickname, agent_id}`; `agent_id` poate fi `null` |
+| `POST /api/crowd/join` `{nickname, profile}` | `profile` e chestionarul: `{age_group, county, genres, consent, parental_consent}`. Serverul alege botul care seamănă și dă `{token, id, nickname, agent_id}`. Merge și cu `agent_id` în loc de `profile` |
+| `POST /api/crowd/vote` `{token, fragment, vote, guess}`, `GET /api/crowd/votes` | răspunsul la un fragment (`skip`, `merge`, `love`) și totalurile |
+| `GET /api/crowd/link` | adresa din codul QR |
 | `POST /api/crowd/show` `{song_id, start, title, artist, sim_id}` | alege piesa; doar de pe laptopul cu serverul |
 | `GET /api/crowd/show`, `GET /api/crowd/clip.mp3` | piesa aleasă și cele 15 secunde de sunet |
 | `POST /api/crowd/reset` | șterge oamenii și acțiunile; doar de pe laptopul cu serverul |

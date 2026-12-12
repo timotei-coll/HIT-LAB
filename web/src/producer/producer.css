@@ -10,6 +10,9 @@
 
 .producer.start { padding-top: clamp(32px, 9vh, 96px); }
 .producer.start h1 { max-width: 15em; }
+.start-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 24px 40px; }
+.start-top > div { flex: 1 1 340px; }
+.start-top .room { margin: 0; }
 .picker, .drop.waiting { margin-top: 36px; }
 .drop { border: 2px dashed var(--line); border-radius: 16px; padding: clamp(32px, 8vw, 72px) 20px; text-align: center; transition: border-color .15s, background .15s; }
 .drop p { margin-bottom: 6px; }

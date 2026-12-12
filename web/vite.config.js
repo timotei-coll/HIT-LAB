@@ -4,6 +4,9 @@ import { defineConfig } from 'vite'
 export default defineConfig({
   plugins: [react()],
 
+  // Doua pagini: ecranul mare si telefonul juratului.
+  build: { rollupOptions: { input: ['index.html', 'jurat.html'] } },
+
   server: {
     proxy: {
       '/api': 'http://localhost:8000',

@@ -48,7 +48,7 @@ const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls)
 const colorOf = (name) => COLORS[[...name].reduce((s, c) => s + c.charCodeAt(0), 0) % COLORS.length]
 const dot = (name) => { const d = el('span', 'ht-dot', name[0].toUpperCase()); d.style.background = colorOf(name); return d }
 
-export function mountHitTok(root, { title, artist = '', analysis, audioUrl, cut = false, posts = {}, me = 'tu', onAction = () => {} }) {
+export function mountHitTok(root, { title, artist = '', analysis, audioUrl, cut = false, posts = {}, me = 'tu', onAction = () => {}, onSwipe = () => {} }) {
   const clips = makeClips(analysis), box = el('div', 'ht-case'), ht = el('div', 'ht paused')
   const state = clips.map((c) => {
     const own = c.tag ? { tag: c.tag, comments: c.comments.map((text, i) => [FRIENDS[(i * 2 + c.seed) % FRIENDS.length], text]) } : {}, p = { ...POSTS[c.kind], ...own, ...posts[c.kind] }
@@ -151,10 +151,12 @@ export function mountHitTok(root, { title, artist = '', analysis, audioUrl, cut 
   function go(step, quiet) {
     if (!quiet && !state[at].seen && now() < clips[at].hit) act('skip', { second: +now().toFixed(1) })
     views[at].t = now()
+    const prev = at
     at = (at + step + clips.length) % clips.length
     pos = ((pos - step + 1.5 * clips.length) % clips.length) - 0.5 * clips.length // pos e fata de clipul curent
     anim = { from: pos, start: performance.now() }
     audio.currentTime = base(); views[at].t = 0
+    onSwipe({ from: clips[prev].kind, to: clips[at].kind, step })
     play(); paint()
   }
 

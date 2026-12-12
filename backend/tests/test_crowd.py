@@ -130,3 +130,32 @@ def test_show_gives_the_phones_only_the_clip(client):
         until(screen, "reset")
     assert client.get("/api/crowd/show").status_code == 404
     assert client.post("/api/crowd/show", json={**body, "song_id": "b" * 12}).status_code == 404
+
+
+def test_questionnaire_chooses_a_similar_bot(client):
+    n = 10000
+    live.hub.population = lambda: {"county": np.array(["IS", "CJ"])[np.arange(n) % 2], "age": 16 + np.arange(n) % 49,
+                                   "genre_mask": np.eye(7, dtype=bool)[np.arange(n) % 7]}
+    profile = {"age_group": "19-24", "county": "CJ", "genres": ["rock"], "consent": True}
+    ask = lambda name, **change: client.post("/api/crowd/join", json={"nickname": name, "profile": profile | change})
+    agents = [ask(f"Om {i}").json()["agent_id"] for i in range(5)]
+    everyone = live.hub.population()
+    assert len(set(agents)) == 5
+    for a in agents:
+        assert everyone["county"][a] == "CJ" and 19 <= everyone["age"][a] <= 24 and everyone["genre_mask"][a][live.GENRES.index("rock")]
+    assert ask("Mic", age_group="u16").status_code == 422
+    assert ask("Mic", age_group="u16", parental_consent=True).status_code == 200
+    assert ask("Fara acord", consent=False).status_code == 422
+
+
+def test_votes_and_a_new_song(client):
+    me = join(client, "Ana", 10)
+    vote = {"token": me["token"], "fragment": "t1", "vote": "love", "guess": "Pop"}
+    assert client.post("/api/crowd/vote", json=vote).status_code == 200
+    assert client.post("/api/crowd/vote", json=vote).status_code == 200  # the same answer twice counts once
+    assert client.post("/api/crowd/vote", json=vote | {"token": "x"}).status_code == 404
+    assert client.get("/api/crowd/votes").json() == {"t1": {"skip": 0, "merge": 0, "love": 1, "guesses": {"Pop": 1}}}
+    person = live.hub.people[me["token"]]
+    assert live.hub.act(person, "like", "dance") and not live.hub.act(person, "like", "dance")
+    live.hub.new_song()
+    assert live.hub.totals()["points"] == 0 and live.hub.act(person, "like", "dance")

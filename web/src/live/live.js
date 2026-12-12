@@ -33,30 +33,43 @@ function connect(query, onMessage, onClose) {
 }
 
 const KEY = 'hitlab-crowd'
-const saved = () => { try { return JSON.parse(sessionStorage.getItem(KEY)) } catch { return null } }
-const keep = (me) => { try { sessionStorage.setItem(KEY, JSON.stringify(me)) } catch { /* fara memorie merge la fel */ } }
+// Telefonul isi tine minte punctul. Cu ?proba in adresa, fiecare tab e alt om, ca sa poti incerca mai multi pe un laptop.
+export const box = /[?&](proba|tel)\b/.test(location.search) ? sessionStorage : localStorage
+const saved = () => { try { return JSON.parse(box.getItem(KEY)) } catch { return null } }
+const keep = (me) => { try { box.setItem(KEY, JSON.stringify(me)) } catch { /* fara memorie merge la fel */ } }
 
-/** Telefonul. Dupa chestionar: joinCrowd({ nickname, agentId }). Arunca eroare daca porecla nu e buna. */
-export async function joinCrowd({ nickname, agentId = null, onShow = () => {}, onReach = () => {}, onReset = () => {} }) {
+/** Telefonul. Dupa chestionar: joinCrowd({ nickname, profile }). Serverul alege botul care ii seamana. Arunca eroare daca porecla nu e buna. */
+export async function joinCrowd({ nickname, agentId = null, profile = null, onShow = () => {}, onReach = () => {}, onReset = () => {} }) {
   let me = saved(), reached = 0
   const enter = async () => {
-    me = { asked: nickname, askedAgent: agentId, ...await post('/api/crowd/join', { nickname, agent_id: agentId }) }
+    me = { asked: nickname, askedAgent: agentId, ...await post('/api/crowd/join', { nickname, agent_id: agentId, profile }) }
     keep(me); reached = 0
   }
   if (!me || me.asked !== nickname || me.askedAgent !== agentId) await enter() // la refresh ramane acelasi punct
   const line = connect(() => `?token=${encodeURIComponent(me.token)}`, (m) => {
+    if (m.type === 'show') reached = 0
     if (m.type === 'show' || (m.type === 'state' && m.show)) onShow()
-    else if (m.type === 'reset') { sessionStorage.removeItem(KEY); onReset() }
+    else if (m.type === 'reset') { box.removeItem(KEY); onReset() }
     else if (m.type === 'you') reached = m.person.reached
     else if (m.type === 'action' && m.person.agent_id === me.agent_id && m.person.reached > reached) onReach(reached = m.person.reached)
   }, (code) => (code === 4404 ? enter() : null)) // serverul a fost repornit: intra din nou
   return {
     get nickname() { return me.nickname },
     get agentId() { return me.agent_id },
+    get id() { return me.id },
+    get token() { return me.token },
+    get reached() { return reached },
+    leave: () => { line.close(); box.removeItem(KEY) },
     onAction: (e) => line.send({ action: e.action, clip: e.clip, to: e.to }), // textul comentariilor nu pleaca de pe telefon
     close: line.close,
   }
 }
+
+/** Raspunsul la un fragment din chestionar. */
+export const sendVote = (body) => post('/api/crowd/vote', body)
+
+/** Adresa din codul QR. */
+export const crowdLink = () => json('/api/crowd/link')
 
 /** Ecranul mare. Primeste tot ce face sala: state, join, action, show, reset. */
 export const watchCrowd = (onEvent) => connect(() => '', onEvent)

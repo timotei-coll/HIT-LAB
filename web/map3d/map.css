@@ -174,3 +174,188 @@
     font-size: 18px;
   }
 }
+
+/* ------------------------------------------------------------------
+   AI Listener Chat (scoped to .agent-chat)
+   ------------------------------------------------------------------ */
+
+.hit-map .agent-chat {
+  margin: 16px 0;
+  padding: 14px;
+  background: #0d1322;
+  border: 1px solid #334155;
+  border-radius: 10px;
+}
+
+.hit-map .agent-chat .chat-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.hit-map .agent-chat h3 {
+  margin: 0;
+  color: #ec4899;
+  font-size: 16px;
+}
+
+.hit-map .agent-chat .chat-badge {
+  padding: 3px 8px;
+  border: 1px solid #ec4899;
+  border-radius: 999px;
+  color: #f9a8d4;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.hit-map .agent-chat .chat-disclaimer {
+  margin: 8px 0 12px;
+  color: #94a3b8;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.hit-map .agent-chat .chat-messages {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  height: 280px;
+  overflow-y: auto;
+  padding: 10px;
+  background: #090d18;
+  border: 1px solid #1e293b;
+  border-radius: 8px;
+}
+
+.hit-map .agent-chat .chat-message {
+  max-width: 85%;
+  padding: 9px 12px;
+  border-radius: 12px;
+  font-size: 14px;
+  line-height: 1.45;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+}
+
+.hit-map .agent-chat .chat-message.assistant {
+  align-self: flex-start;
+  background: #151d2c;
+  border: 1px solid #263244;
+  border-bottom-left-radius: 4px;
+  color: #e2e8f0;
+}
+
+.hit-map .agent-chat .chat-message.user {
+  align-self: flex-end;
+  background: #db2777;
+  border-bottom-right-radius: 4px;
+  color: #ffffff;
+}
+
+.hit-map .agent-chat .chat-message.error {
+  border-color: #7f1d1d;
+  color: #fca5a5;
+}
+
+.hit-map .agent-chat .chat-mode {
+  display: block;
+  margin-top: 6px;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.hit-map .agent-chat .chat-mode.ai {
+  color: #f472b6;
+}
+
+.hit-map .agent-chat .chat-mode.fallback {
+  color: #64748b;
+}
+
+.hit-map .agent-chat .chat-loading {
+  display: flex;
+  gap: 4px;
+}
+
+.hit-map .agent-chat .chat-loading span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #ec4899;
+  animation: agent-chat-dot 1s infinite ease-in-out;
+}
+
+.hit-map .agent-chat .chat-loading span:nth-child(2) {
+  animation-delay: 0.15s;
+}
+
+.hit-map .agent-chat .chat-loading span:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+@keyframes agent-chat-dot {
+  0%, 80%, 100% { opacity: 0.25; transform: scale(0.8); }
+  40% { opacity: 1; transform: scale(1); }
+}
+
+.hit-map .agent-chat .chat-suggestions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 10px 0;
+}
+
+.hit-map .agent-chat .chat-suggestions button {
+  padding: 6px 10px;
+  background: transparent;
+  border: 1px solid #334155;
+  border-radius: 999px;
+  color: #cbd5e1;
+  font-size: 12px;
+}
+
+.hit-map .agent-chat .chat-suggestions button:hover:not(:disabled) {
+  border-color: #ec4899;
+  color: #ffffff;
+}
+
+.hit-map .agent-chat .chat-input {
+  display: flex;
+  gap: 8px;
+}
+
+.hit-map .agent-chat .chat-input input {
+  flex: 1;
+  min-width: 0;
+  padding: 10px 12px;
+  background: #151d2c;
+  border: 1px solid #334155;
+  border-radius: 6px;
+  color: #ffffff;
+  font-size: 14px;
+}
+
+.hit-map .agent-chat .chat-input input:focus {
+  outline: none;
+  border-color: #ec4899;
+}
+
+.hit-map .agent-chat .chat-input button[type='submit'] {
+  background: #db2777;
+  border: none;
+  font-weight: bold;
+}
+
+/* Agent id shown next to the generated name. */
+.hit-map .agent-id {
+  color: #64748b;
+  font-size: 0.75em;
+  font-weight: normal;
+}
+
+/* The lines of the room, drawn over the map. Clicks go through to the map. */
+.hit-map .map-stage { position: relative; }
+.hit-map .map-stage .crowd-lines { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }

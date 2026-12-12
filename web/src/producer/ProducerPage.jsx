@@ -2,6 +2,9 @@ import { useEffect, useRef, useState } from 'react'
 import { analyzeSong, simulate } from './api.js'
 import AudiencePicker from './AudiencePicker.jsx'
 import RomaniaMap from '../../map3d/RomaniaMap.jsx'
+import { makeClips } from '../hittok/clipuri.js'
+import { startShow } from '../live/live.js'
+import Room from '../live/Room.jsx'
 import { EVERYONE } from './options.js'
 import Results from './Results.jsx'
 import SongPicker from './SongPicker.jsx'
@@ -18,6 +21,7 @@ export default function ProducerPage() {
   const [error, setError] = useState(null)
   // Harta stă la #harta, ca butonul Înapoi al browserului să ducă la rezultate.
   const [onMap, setOnMap] = useState(window.location.hash === '#harta')
+  const [showNote, setShowNote] = useState('')
   const request = useRef(null)
   const runId = useRef(0)
 
@@ -29,6 +33,13 @@ export default function ProducerPage() {
     window.addEventListener('hashchange', follow)
     return () => window.removeEventListener('hashchange', follow)
   }, [])
+
+  // Când se deschide harta, clipurile piesei apar pe telefoanele din sală.
+  useEffect(() => {
+    if (!onMap || !result || !song) return
+    startShow({ songId: song.song_id, start: makeClips(song)[0].start, title: song.title, simId: result.sim.sim_id })
+      .then(() => setShowNote(''), () => setShowNote(audioUrl ? 'Clipurile nu au ajuns pe telefoane. Deschide harta din nou.' : 'Piesele exemplu nu au sunet, deci pe telefoane nu apar clipuri. Încarcă un mp3.'))
+  }, [onMap, result, song, audioUrl])
 
   function open(newSong, url = null) {
     runId.current += 1 // un rezultat întârziat nu mai are voie să apară la altă piesă
@@ -73,8 +84,13 @@ export default function ProducerPage() {
   if (!song) {
     return (
       <main className="producer start">
-        <h1>Află cum prinde piesa înainte s-o lansezi</h1>
-        <p className="lead">O ascultă 10.000 de români virtuali, timp de 30 de zile simulate.</p>
+        <div className="start-top">
+          <div>
+            <h1>Află cum prinde piesa înainte s-o lansezi</h1>
+            <p className="lead">O ascultă 10.000 de români virtuali, timp de 30 de zile simulate.</p>
+          </div>
+          <Room />
+        </div>
         <SongPicker busyWith={busyWith} error={error} onFile={upload} onReady={(s) => open(s)}
           onCancel={() => request.current?.abort()} />
       </main>
@@ -88,6 +104,7 @@ export default function ProducerPage() {
           <h1>{song.title}</h1>
           <a className="button" href="#rezultate">Înapoi la rezultate</a>
         </div>
+        <Room actions note={showNote} />
         <RomaniaMap key={result.sim.sim_id} seed={result.sim.seed} initialSimulation={result.sim} />
       </main>
     )

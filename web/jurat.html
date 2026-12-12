@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b0b14">
+  <title>HIT-LAB · Live session</title>
+</head>
+<body>
+<main class="phone">
+
+  <header class="brand">
+    <span class="logo" id="brand-name">HIT-LAB</span>
+    <span class="live"><i></i>LIVE SESSION</span>
+  </header>
+
+  <!-- Pasul 1: înscriere -->
+  <section id="step-form">
+    <h1>Become part of the simulation.</h1>
+    <p class="lead">Descoperă muzică și vezi cum alegerile tale influențează o piață muzicală virtuală.</p>
+
+    <form id="form" novalidate>
+      <div class="field">
+        <label for="nickname">Poreclă</label>
+        <input class="input" id="nickname" name="nickname" maxlength="16" autocomplete="off" placeholder="ex: LunaBeat" required>
+      </div>
+
+      <div class="field">
+        <label for="age-group">Grupa de vârstă</label>
+        <select class="input" id="age-group" name="ageGroup" required>
+          <option value="">Selectează</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="county">Județ</label>
+        <select class="input" id="county" name="county" required>
+          <option value="">Selectează județul</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <span class="label">Ce muzică asculți?</span>
+        <div class="chips" id="genres"></div>
+      </div>
+
+      <div class="field">
+        <label class="check">
+          <input type="checkbox" id="consent">
+          <span>Sunt de acord cu utilizarea răspunsurilor și afișarea poreclei mele în demonstrația live.</span>
+        </label>
+      </div>
+
+      <div class="field" id="parental-wrap" hidden>
+        <label class="check">
+          <input type="checkbox" id="parental">
+          <span>Am sub 16 ani și am acordul unui părinte sau tutore ca să particip.</span>
+        </label>
+      </div>
+
+      <p class="error" id="form-error" role="alert"></p>
+      <button class="btn" type="submit" id="submit">Join simulation</button>
+    </form>
+  </section>
+
+  <!-- Pasul 2: cele 3 melodii -->
+  <section id="step-listen" hidden>
+    <div class="progress-dots" id="dots"></div>
+    <h1 id="listen-title">Piesa 1 din 3</h1>
+
+    <div class="player">
+      <button class="play" id="play" type="button" aria-label="Ascultă melodia"><span id="play-label">▶ Ascultă</span></button>
+      <div class="track-name" id="track-name"></div>
+    </div>
+
+    <div class="field">
+      <span class="label">Ce gen muzical crezi că este?</span>
+      <div class="chips" id="guess" role="radiogroup" aria-label="Ce gen muzical crezi că este?"></div>
+    </div>
+
+    <div class="field">
+      <span class="label">Cum ți se pare melodia?</span>
+      <div class="reactions" id="reactions" role="radiogroup" aria-label="Cum ți se pare melodia?"></div>
+    </div>
+
+    <p class="error" id="listen-error" role="alert"></p>
+    <button class="btn" type="button" id="next" disabled>Următoarea piesă</button>
+    <p class="hint-line" id="next-hint">Ascultă melodia, apoi răspunde la ambele întrebări.</p>
+  </section>
+
+  <!-- Pasul 3: HitTok cu piesa prezentată pe scenă. Reacțiile se văd pe harta de pe ecran. -->
+  <section id="step-done" class="tok-step" hidden>
+    <p class="tok-head"><b id="done-name"></b>, reacționează la clipuri: ce faci aici se vede pe ecran.</p>
+    <div class="tok-wait card" id="tok-wait">
+      <h2>Ești pe hartă ✨</h2>
+      <p class="muted">Așteaptă: clipurile apar aici imediat ce pornim piesa pe scenă.</p>
+    </div>
+    <div class="tok-box" id="tok-box" hidden></div>
+    <p class="hint-line" id="tok-note"></p>
+    <p class="error" id="tok-error" role="alert"></p>
+    <button class="btn ghost" type="button" id="rejoin">Intră cu altă poreclă</button>
+  </section>
+
+  <!-- Pasul 4: după ce a trecut cu swipe de toate cele 3 clipuri -->
+  <section id="step-thanks" class="done thanks" hidden>
+    <div class="dot"></div>
+    <h1>Mulțumim pentru atenție!</h1>
+    <p class="lead" id="thanks-reach"></p>
+    <button class="btn ghost" type="button" id="again">Mai văd o dată clipurile</button>
+    <p class="thanks-team">Noi am fost echipa <b>HIT-LAB</b>.</p>
+  </section>
+
+</main>
+<script type="module" src="/src/jury/jurat.js"></script>
+</body>
+</html>
