@@ -184,6 +184,24 @@ def simulate(request: SimulationRequest):
         request.seed
     )
 
+    scores = [result["summary"]["hit_score"]]
+
+    for extra_seed in [request.seed + 1, request.seed + 2]:
+        extra_result = run_simulation(
+            analysis,
+            request.target.model_dump(),
+            extra_seed
+        )
+
+        scores.append(
+            extra_result["summary"]["hit_score"]
+        )
+
+    result["summary"]["hit_score_range"] = [
+        min(scores),
+        max(scores)
+    ]
+
     sim_id = "sim_" + uuid4().hex[:12]
 
     result["sim_id"] = sim_id
@@ -193,6 +211,9 @@ def simulate(request: SimulationRequest):
     return {
         "sim_id": sim_id
     }
+
+
+
 
 
 @app.get("/api/sim/{sim_id}")

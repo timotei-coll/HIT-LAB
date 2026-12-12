@@ -78,10 +78,9 @@ def build_target_mask(agents, target):
 
 
 def calculate_affinity(analysis, agents, target):
-
     n = agents["n_agents"]
 
-    bpm = analysis.get("bpm") or 120
+    bpm = analysis.get("bpm")
 
     energy = np.asarray(
         analysis.get("energy", []),
@@ -95,30 +94,27 @@ def calculate_affinity(analysis, agents, target):
     )
 
     energy_match = 1 - np.abs(
-        agents["preferred_energy"]
-        - average_energy
+        agents["preferred_energy"] - average_energy
     )
 
-    bpm_match = np.exp(
-        -np.abs(
-            agents["preferred_bpm"] - bpm
-        ) / 60
-    )
+    if bpm is None or bpm <= 0:
+        bpm_match = np.full(n, 0.5)
+    else:
+        bpm_match = np.exp(
+            -np.abs(
+                agents["preferred_bpm"] - bpm
+            ) / 60
+        )
 
     genre = analysis.get("genre")
 
     genre_match = np.full(n, 0.5)
 
     if genre in GENRES:
-
         index = GENRES.index(genre)
-
-        genre_match = agents[
-            "genre_mask"
-        ][:, index].astype(float)
+        genre_match = agents["genre_mask"][:, index].astype(float)
 
     elif target.get("genres"):
-
         indices = [
             GENRES.index(g)
             for g in target["genres"]
