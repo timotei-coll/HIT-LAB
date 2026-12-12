@@ -1,0 +1,10 @@
+{
+  "scenario": "general_music_audience",
+  "music_listener_rate": 0.96,
+  "reference_population": "Romania residents aged 18+",
+  "reference_period": "at least once in the last 12 months",
+  "survey_year": 2025,
+  "publication_year": 2026,
+  "assumption": true,
+  "seed": 42
+}

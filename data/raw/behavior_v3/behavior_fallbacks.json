@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "scenario": "development_baseline",
+  "assumption": true,
+  "csv_rates_are_proxies": true,
+  "fallbacks": {
+    "platform_usage.csv": {
+      "16-24": {"spotify": 0.5},
+      "25-34": {"spotify": 0.5},
+      "35-44": {"spotify": 0.5},
+      "45-54": {"spotify": 0.5},
+      "55-64": {"spotify": 0.5}
+    },
+    "genre_by_age.csv": {}
+  }
+}

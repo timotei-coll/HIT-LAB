@@ -1,0 +1,8 @@
+age_group,share_listening_online,year,source,assumption
+13-15,,2024,https://doi.org/10.2908/ISOC_CI_AC_I,false
+16-24,0.6735,2024,https://doi.org/10.2908/ISOC_CI_AC_I,false
+25-34,0.5990,2024,https://doi.org/10.2908/ISOC_CI_AC_I,false
+35-44,0.5113,2024,https://doi.org/10.2908/ISOC_CI_AC_I,false
+45-54,0.3962,2024,https://doi.org/10.2908/ISOC_CI_AC_I,false
+55-64,0.2598,2024,https://doi.org/10.2908/ISOC_CI_AC_I,false
+65+,,2024,https://doi.org/10.2908/ISOC_CI_AC_I,false
