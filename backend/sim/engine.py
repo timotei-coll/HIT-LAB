@@ -341,9 +341,19 @@ def choose_skip_second(
     ]
 
     # Conditional distribution of skip timing.
+        # Early abandonment baseline.
+    early_risk = (
+        0.15
+        + 6.0 * np.exp(-seconds / 3.0)
+        + 1.5 * np.exp(-seconds / 15.0)
+    )
+
+    # Combine temporal baseline and musical factors.
     weights = (
-        0.05 + factors.sum(axis=0)
-    ) * chorus_multiplier
+        early_risk
+        * (1.0 + factors.sum(axis=0))
+        * chorus_multiplier
+    )
 
     cumulative = np.cumsum(weights)
 
