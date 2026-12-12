@@ -1,0 +1,9 @@
+{
+    "min_friends": 5,
+    "max_friends": 50,
+    "avg_friends": 25,
+    "same_county_weight": 0.60,
+    "similar_age_weight": 0.20,
+    "similar_genre_weight": 0.15,
+    "random_connection_weight": 0.05
+}
