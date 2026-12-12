@@ -1,5 +1,6 @@
 from uuid import uuid4
-
+import json
+from pathlib import Path
 import numpy as np
 
 from fastapi import FastAPI, HTTPException, Query
@@ -83,22 +84,35 @@ def api_error(status, code, message):
 
 def find_analysis(song_id):
 
-    # Local synthetic test analysis.
+    # Synthetic test song.
     if song_id in TEST_ANALYSES:
         return TEST_ANALYSES[song_id]
 
-    # Future audio module integration.
-    try:
-        from audio.store import get_analysis
+    # Analyses saved by Timotei's audio module.
+    from audio.store import get_analysis
 
-    except ModuleNotFoundError as error:
+    analysis = get_analysis(song_id)
 
-        if error.name not in ("audio", "audio.store"):
-            raise
+    if analysis is not None:
+        return analysis
 
-        return None
+    # Ready-made song analyses for development.
+    examples_folder = (
+        Path(__file__).resolve().parent.parent
+        / "data"
+        / "examples"
+    )
 
-    return get_analysis(song_id)
+    for path in examples_folder.glob("analysis-*.json"):
+
+        analysis = json.loads(
+            path.read_text(encoding="utf-8")
+        )
+
+        if analysis.get("song_id") == song_id:
+            return analysis
+
+    return None
 
 
 def validate_target(target):
