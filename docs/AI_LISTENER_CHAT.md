@@ -4,6 +4,8 @@ Când selectezi un agent pe hartă, poți vorbi cu el despre reacția lui la mel
 
 **Agenții sunt sintetici.** Nu reprezintă persoane reale și nici opiniile unor persoane reale. Feedback-ul este generat pe baza unui agent virtual și este marcat în interfață ca „Synthetic”.
 
+Fiecare agent are un **nume românesc generat** (`backend/sim/names.py`), ales după sex și vârstă din prenume și nume frecvente. Numele sunt fictive: orice asemănare cu persoane reale este întâmplătoare. Același agent primește mereu același nume, iar numele nu influențează simularea.
+
 ## Cum funcționează
 
 1. Frontend-ul (`web/map3d/AgentChat.jsx`) trimite la `POST /api/agent/{id}/chat` întrebarea, `sim_id` și ultimele mesaje din conversație.

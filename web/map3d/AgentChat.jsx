@@ -16,7 +16,7 @@ const MODE_LABELS = {
   fallback: 'Rule-based response',
 }
 
-export default function AgentChat({ agentId, simId }) {
+export default function AgentChat({ agentId, agentName, simId }) {
   const [messages, setMessages] = useState([])
   const [question, setQuestion] = useState('')
   const [loading, setLoading] = useState(false)
@@ -84,21 +84,24 @@ export default function AgentChat({ agentId, simId }) {
   return (
     <div className="agent-chat">
       <div className="chat-header">
-        <h3>AI Listener #{agentId}</h3>
+        <h3>
+          {agentName ?? 'AI Listener'}
+          <span className="agent-id"> #{agentId}</span>
+        </h3>
 
         <span className="chat-badge">Synthetic</span>
       </div>
 
       <p className="chat-disclaimer">
         Synthetic listener feedback generated from a virtual
-        agent. Answers describe the final simulation result
+        agent with a fictional name. Answers describe the final simulation result
         (day 30), not the day selected on the slider.
       </p>
 
       <div className="chat-messages" ref={scrollRef}>
         {messages.length === 0 && (
           <div className="chat-message assistant">
-            Salut! Sunt un ascultator virtual.
+            Salut! Sunt {agentName ?? 'un ascultator virtual'}.
             Intreaba-ma despre reactia mea la melodie.
           </div>
         )}

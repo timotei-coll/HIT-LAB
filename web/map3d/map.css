@@ -348,3 +348,10 @@
   border: none;
   font-weight: bold;
 }
+
+/* Agent id shown next to the generated name. */
+.hit-map .agent-id {
+  color: #64748b;
+  font-size: 0.75em;
+  font-weight: normal;
+}

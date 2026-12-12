@@ -232,7 +232,12 @@ export default function RomaniaMap({
       {selectedAgent !== null && (
         <div className="agent-details">
 
-          <h3>Agent #{selectedAgent}</h3>
+          <h3>
+            {agentDetails?.name ?? `Agent #${selectedAgent}`}
+            {agentDetails?.name && (
+              <span className="agent-id"> #{selectedAgent}</span>
+            )}
+          </h3>
 
           <p>
             County: {population.county[selectedAgent]}
@@ -296,6 +301,7 @@ export default function RomaniaMap({
             <AgentChat
               key={`${simulation.sim_id}:${selectedAgent}`}
               agentId={selectedAgent}
+              agentName={agentDetails?.name}
               simId={simulation.sim_id}
             />
           )}

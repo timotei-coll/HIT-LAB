@@ -169,6 +169,7 @@ Fiecare listă are 10.000 de valori, în ordinea `id`-ului.
 ```json
 {
   "id": 52,
+  "name": "Bianca Matei",
   "age": 19,
   "sex": "F",
   "county": "CJ",
@@ -184,6 +185,7 @@ Fiecare listă are 10.000 de valori, în ordinea `id`-ului.
 }
 ```
 
+- `name`: nume românesc generat (fictiv), după sex și vârstă. Același agent din aceeași populație primește mereu același nume. Este doar pentru afișare și nu influențează simularea.
 - `heard_from`: prietenul care i-a trimis piesa, sau `null` dacă a primit-o direct.
 - `day_heard` e `null` dacă `state` e `0`.
 - `skip_second` și `reason` sunt completate doar dacă `state` e `1`, altfel `null`.

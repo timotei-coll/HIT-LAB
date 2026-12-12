@@ -18,6 +18,7 @@ from sim.population import (
 )
 
 from sim.engine import run_simulation
+from sim.names import agent_name
 
 
 def load_local_env():
@@ -305,6 +306,14 @@ def agent_details(agent_id: int, sim_id: str):
 
     return {
         "id": i,
+
+        # Synthetic display name (does not affect the simulation).
+        "name": agent_name(
+            i,
+            str(agents["sex"][i]),
+            int(agents["age"][i]),
+            result.get("seed", 42)
+        ),
 
         "age": int(agents["age"][i]),
 

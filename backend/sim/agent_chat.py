@@ -188,6 +188,7 @@ def build_facts(agent, analysis):
     return {
         "agent": {
             "id": agent.get("id"),
+            "name": agent.get("name"),
             "age": agent.get("age"),
             "sex": agent.get("sex"),
             "county": agent.get("county"),
@@ -298,6 +299,7 @@ def facts_to_text(facts):
 
     lines = [
         "PROFIL AGENT VIRTUAL (sintetic, nu o persoană reală)",
+        f"- Nume (generat, fictiv): {show(a['name'])}",
         f"- ID: {show(a['id'])}",
         f"- Vârstă: {show(a['age'])}; sex: {show(a['sex'])}; "
         f"județ (cod): {show(a['county'])}",
@@ -443,9 +445,11 @@ def fallback_answer(question, agent, analysis):
         platforms = ", ".join(a["platforms"]) or "nicio platformă anume"
         return f"Ascult muzică mai ales pe: {platforms}."
 
-    if _has(q, "cine esti", "despre tine", "prezinta", "who are you"):
+    if _has(q, "cine esti", "despre tine", "prezinta", "cum te cheama",
+            "numele", "who are you"):
+        intro = f"Sunt {a['name']}, " if a.get("name") else "Sunt "
         return (
-            f"Sunt un ascultător virtual sintetic: {a['age']} ani, "
+            f"{intro}un ascultător virtual sintetic: {a['age']} ani, "
             f"județul {a['county']}. Prefer {', '.join(a['genres']) or 'diverse genuri'}."
         )
 
@@ -603,6 +607,9 @@ def clean_history(history):
 SYSTEM_PROMPT = """Ești un ascultător virtual SINTETIC din simulatorul HIT LAB. \
 Nu ești o persoană reală. Un producător muzical îți pune întrebări despre \
 reacția ta la o melodie.
+
+Ai un nume generat (în fișă), pe care îl poți folosi când te prezinți; \
+este fictiv și nu aparține unei persoane reale.
 
 Răspunzi la persoana întâi, natural și concis (de obicei 2-4 propoziții), \
 în limba în care este scrisă întrebarea.
