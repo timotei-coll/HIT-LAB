@@ -9,6 +9,8 @@ Proiect realizat la HACKSTAGE 2026, 12–13 decembrie, de **Timotei Crețu, Andr
 ![Analiza piesei: refrenul și momentele în care oamenii pleacă](docs/poze/sunet.jpg)
 ![Piesa se răspândește pe hartă timp de 30 de zile](docs/poze/harta.jpg)
 
+**Prezentarea proiectului:** [PDF](docs/prezentare/HIT-LAB-prezentare.pdf) · [PowerPoint](docs/prezentare/HIT-LAB-prezentare.pptx)
+
 ## Ce poate face
 
 1. **Piesa și sunetul:** alegi una dintre cele 3 piese pregătite sau încarci alta. Vezi părțile piesei, refrenul și curba care arată când se plictisesc oamenii.
