@@ -3,10 +3,10 @@ import { useEffect, useRef, useState } from 'react'
 import { runWhatIf } from './mapApi.js'
 
 const REASON_LABELS = {
-  intro_too_long: 'Intro too long',
-  low_energy: 'Low energy',
-  not_my_genre: 'Not my genre',
-  too_repetitive: 'Too repetitive',
+  intro_too_long: 'Intro prea lung',
+  low_energy: 'Energie prea mică',
+  not_my_genre: 'Nu e genul lor',
+  too_repetitive: 'Prea repetitivă',
 }
 
 function formatTime(seconds) {
@@ -44,15 +44,15 @@ function verdict(original, whatif) {
   const score = whatif.hit_score - original.hit_score
   const reach = (whatif.reach_chorus ?? 0) - (original.reach_chorus ?? 0)
 
-  if (score >= 1) return ['better', 'Better for this audience']
-  if (score <= -1) return ['worse', 'Worse for this audience']
+  if (score >= 1) return ['better', 'Mai bună pentru acest public']
+  if (score <= -1) return ['worse', 'Mai slabă pentru acest public']
   if (reach >= 2) {
-    return ['better', 'Slightly better: more listeners reach the chorus']
+    return ['better', 'Puțin mai bună: mai mulți ascultători ajung la refren']
   }
   if (reach <= -2) {
-    return ['worse', 'Slightly worse: fewer listeners reach the chorus']
+    return ['worse', 'Puțin mai slabă: mai puțini ascultători ajung la refren']
   }
-  return ['same', 'About the same for this audience']
+  return ['same', 'Cam la fel pentru acest public']
 }
 
 export default function WhatIfPanel({ simId }) {
@@ -80,7 +80,7 @@ export default function WhatIfPanel({ simId }) {
       .catch(() => {
         if (id !== requestId.current) return
 
-        setError('What-if is not available for this song.')
+        setError('Simularea „Ce-ar fi dacă” nu este disponibilă pentru această piesă.')
       })
       .finally(() => {
         if (id === requestId.current) setLoading(false)
@@ -102,7 +102,7 @@ export default function WhatIfPanel({ simId }) {
       })
       .catch(() => {
         if (id === requestId.current) {
-          setError('What-if is not available for this song.')
+          setError('Simularea „Ce-ar fi dacă” nu este disponibilă pentru această piesă.')
         }
       })
       .finally(() => {
@@ -113,8 +113,8 @@ export default function WhatIfPanel({ simId }) {
   if (!data) {
     return (
       <div className="whatif">
-        <h4>What-if: song structure</h4>
-        <p>{error ?? 'Loading...'}</p>
+        <h4>Ce-ar fi dacă: structura piesei</h4>
+        <p>{error ?? 'Se încarcă...'}</p>
       </div>
     )
   }
@@ -136,9 +136,9 @@ export default function WhatIfPanel({ simId }) {
   return (
     <div className="whatif">
       <div className="whatif-header">
-        <h4>What-if: move the intro and the chorus</h4>
+        <h4>Ce-ar fi dacă: mută intro-ul și refrenul</h4>
         <button onClick={reset} disabled={loading}>
-          Reset
+          Resetează
         </button>
       </div>
 
@@ -155,18 +155,18 @@ export default function WhatIfPanel({ simId }) {
         <div
           className="whatif-ghost intro"
           style={{ left: percent(original.intro_end) }}
-          title="Original intro end"
+          title="Sfârșitul original al intro-ului"
         />
         <div
           className="whatif-ghost chorus"
           style={{ left: percent(original.chorus_start) }}
-          title="Original chorus start"
+          title="Începutul original al refrenului"
         />
 
         <input
           type="range"
           className="intro"
-          aria-label="Intro end"
+          aria-label="Sfârșitul intro-ului"
           min={0}
           max={duration}
           step={0.5}
@@ -183,7 +183,7 @@ export default function WhatIfPanel({ simId }) {
         <input
           type="range"
           className="chorus"
-          aria-label="Chorus start"
+          aria-label="Începutul refrenului"
           min={0}
           max={duration - 1}
           step={0.5}
@@ -201,14 +201,14 @@ export default function WhatIfPanel({ simId }) {
 
       <div className="whatif-legend">
         <span className="intro">
-          Intro ends: <strong>{formatTime(introEnd)}</strong>{' '}
-          (was {formatTime(original.intro_end)})
+          Intro-ul se termină la: <strong>{formatTime(introEnd)}</strong>{' '}
+          (inițial {formatTime(original.intro_end)})
         </span>
         <span className="chorus">
-          Chorus starts: <strong>{formatTime(chorusStart)}</strong>{' '}
-          (was {formatTime(original.chorus_start)})
+          Refrenul începe la: <strong>{formatTime(chorusStart)}</strong>{' '}
+          (inițial {formatTime(original.chorus_start)})
         </span>
-        <span>Length: {formatTime(duration)}</span>
+        <span>Durata: {formatTime(duration)}</span>
       </div>
 
       {error && <p className="map-error">{error}</p>}
@@ -217,7 +217,7 @@ export default function WhatIfPanel({ simId }) {
 
       <div className={`whatif-results ${loading ? 'loading' : ''}`}>
         <div className="whatif-main">
-          <span>Listeners who reach the chorus</span>
+          <span>Ascultători care ajung la refren</span>
           <strong>
             {original.reach_chorus}% → {whatif.reach_chorus}%
           </strong>
@@ -229,7 +229,7 @@ export default function WhatIfPanel({ simId }) {
         </div>
 
         <div>
-          <span>Hit Score (avg of 3 runs)</span>
+          <span>Hit Score (media a 3 rulări)</span>
           <strong>
             {original.hit_score} → {whatif.hit_score}
           </strong>
@@ -237,7 +237,7 @@ export default function WhatIfPanel({ simId }) {
         </div>
 
         <div>
-          <span>Skip rate</span>
+          <span>Rata de skip</span>
           <strong>
             {original.skip_rate}% → {whatif.skip_rate}%
           </strong>
@@ -253,7 +253,7 @@ export default function WhatIfPanel({ simId }) {
       {whatif.completion_80 != null && (
         <div className="whatif-benchmark">
           <span>
-            Listen past 80% of the song:{' '}
+            Ascultă peste 80% din piesă:{' '}
             <strong>
               {original.completion_80}% → {whatif.completion_80}%
             </strong>{' '}
@@ -266,9 +266,9 @@ export default function WhatIfPanel({ simId }) {
 
           {data.benchmark && (
             <span className="whatif-benchmark-ref">
-              Real songs on Deezer: median {data.benchmark.median}%
-              {' '}(most between {data.benchmark.p10}% and{' '}
-              {data.benchmark.p90}%, {data.benchmark.songs} songs)
+              Piese reale pe Deezer: mediana {data.benchmark.median}%
+              {' '}(majoritatea între {data.benchmark.p10}% și{' '}
+              {data.benchmark.p90}%, {data.benchmark.songs} de piese)
             </span>
           )}
         </div>
@@ -277,9 +277,9 @@ export default function WhatIfPanel({ simId }) {
       <table className="whatif-reasons">
         <thead>
           <tr>
-            <th>Skip reason</th>
-            <th>Original</th>
-            <th>What-if</th>
+            <th>Motiv de skip</th>
+            <th>Inițial</th>
+            <th>Modificat</th>
           </tr>
         </thead>
         <tbody>
@@ -302,10 +302,10 @@ export default function WhatIfPanel({ simId }) {
 
       <p className="whatif-note">
         {loading
-          ? 'Re-running the same audience...'
-          : 'Same audience and seeds. Only the structure markers move; the audio itself is not edited.'}
+          ? 'Se rulează din nou simularea pe același public...'
+          : 'Același public și aceleași rulări. Se mută doar marcajele de structură; sunetul piesei nu este modificat.'}
         {data.benchmark &&
-          ` Reference: ${data.benchmark.source}, other country and year — orientation only, not a validation.`}
+          ` Reper: ${data.benchmark.source}, altă țară și alt an — doar orientativ, nu o validare.`}
       </p>
     </div>
   )
