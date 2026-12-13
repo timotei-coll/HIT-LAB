@@ -60,7 +60,7 @@ export function mountHitTok(root, { title, artist = '', analysis, audioUrl, cut 
     <div class="ht-time"><i></i></div>
     <div class="ht-nav" aria-hidden="true"><span class="on">${ICON.home}Acasă</span><span>${ICON.friends}Prieteni</span><span class="ht-new">+</span><span>${ICON.inbox}Mesaje</span><span>${ICON.me}Profil</span></div>
     <div class="ht-shade"></div>
-    <section class="ht-sheet talk" role="dialog" aria-label="Comentarii"><h2></h2><button class="ht-x" aria-label="Închide">✕</button><div class="ht-list"></div>
+    <section class="ht-sheet talk" role="dialog" aria-label="Comentarii"><h2></h2><button class="ht-x" aria-label="Închide">✕</button><p class="ht-made">Comentariile de la început sunt generate cu AI</p><div class="ht-list"></div>
       <form class="ht-write"><input maxlength="120" placeholder="Adaugă un comentariu…" aria-label="Comentariul tău"><button>Trimite</button></form></section>
     <section class="ht-sheet share" role="dialog" aria-label="Trimite clipul"><h2>Trimite către</h2><button class="ht-x" aria-label="Închide">✕</button><div class="ht-people"></div>
       <div class="ht-more"><button class="re"><span>${ICON.repost}</span><em style="font-style:normal"></em></button><button class="no"><span>${ICON.dislike}</span>Nu mă interesează</button></div></section>
@@ -79,7 +79,7 @@ export function mountHitTok(root, { title, artist = '', analysis, audioUrl, cut 
       <button class="ht-talk" aria-label="Comentarii">${ICON.comment}<span></span></button>
       <button class="ht-save" aria-pressed="false" aria-label="Salvează">${ICON.save}<span></span></button>
       <button class="ht-send" aria-label="Trimite sau repostează">${ICON.share}<span></span></button><div class="ht-disc"></div></div>
-      <div class="ht-text"><span class="ht-again">Ai repostat</span><b></b><span class="tag"></span><small></small><div class="ht-song">${ICON.note}<div><i></i></div></div></div>
+      <div class="ht-text"><span class="ht-ai">Generat cu AI</span><span class="ht-again">Ai repostat</span><b></b><span class="tag"></span><small></small><div class="ht-song">${ICON.note}<div><i></i></div></div></div>
       <div class="ht-pause">${svg(72, '<path fill="#fff" d="M7 3.5v17l14-8.5Z"/>')}</div>`
     const q = (x) => v.querySelector(x)
     q('.ht-face').textContent = s.user[0].toUpperCase()
