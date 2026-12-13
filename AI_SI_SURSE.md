@@ -15,14 +15,15 @@ Echipa: Timotei Crețu, Andrei Barna, Matei Andronic.
 | Textele clipurilor HitTok (idei de trend, descrieri, comentarii) | Gemini, în timpul rulării | generate automat pentru fiecare piesă. Fără Gemini, aplicația alege dintre scenele pregătite de noi |
 | Răspunsurile din chat-ul cu ascultătorii virtuali | Gemini sau Claude, în timpul rulării | generate pe baza fișei ascultătorului virtual (vârstă, județ, gusturi). Oamenii virtuali nu sunt persoane reale |
 | Scenele și personajele din HitTok | desenate prin cod | nu sunt imagini generate cu AI și nu reprezintă persoane reale. Codul care le desenează e scris cu Claude Code |
-| Videoul de trecere dintre „piesă” și „sunet” (încă nu e pe `main`) | Kling 4.0 | video generat cu AI |
+| Cele 5 treceri video dintre pagini (`web/public/trecere/`) | Kling | videouri generate cu AI, pornind de la cadre din site |
+| Prezentarea, harta 3D și efectele ei (`web/src/scena/`, `web/src/tara/`) | echipa, cu Claude Code | cod scris în mare parte cu Claude Code, după ideile și corecturile echipei |
 | Videoul de intrare în site | Text Match Cut | efect de montaj cu text (tranziție de tip „match cut”) |
 
 Conținutul creat cu AI este marcat în aplicație, conform Art. 9.2:
 - **Pagina de telefon a juriului** (`juriu/public/jurat.html`) afișează, deasupra clipurilor HitTok: „Clipuri simulate, cu personaje fictive. Scenele și textele au fost create cu ajutorul AI.”
 - **Chat-ul cu ascultătorii** (`web/map3d/AgentChat.jsx`) marchează fiecare răspuns cu „AI response” sau „Rule-based response” și cu eticheta „Synthetic”, plus o notă că ascultătorul e virtual și are un nume fictiv.
-
-**De făcut pe `main`:** Timotei adaugă aceeași etichetă în `web/src/hittok/HitTok.jsx`, unde Gemini scrie textele clipurilor. Videoul generat cu Kling 4.0 trebuie marcat și el ca „generat cu AI” când ajunge în site.
+- **HitTok** (`web/src/hittok/`): fiecare clip are semnul „Generat cu AI”, iar comentariile au o notă.
+- **Prezentarea** (`web/src/scena/`): „Video generat cu AI” pe trecerile Kling, „Analiză făcută cu AI” la sunet și „Personaj virtual, răspunsuri AI” la discuție.
 
 **Ramura `doby-sim-map`** (simularea, harta, chat-ul cu ascultătorii și panoul „Ce-ar fi dacă”) folosește aceleași instrumente. Codul a fost scris cu Claude Code (Claude Opus 5.5), apoi verificat și testat de echipă. În timpul rulării:
 - **Chat-ul cu ascultătorii virtuali** folosește Gemini (`gemini-flash-latest`) sau Claude (`claude-opus-5-5`), doar dacă backend-ul are o cheie API. AI-ul primește numai fișa sintetică a ascultătorului virtual și rezultatul simulării, fără date personale reale. Fără cheie, răspunsurile vin din reguli scrise de echipă.
@@ -45,7 +46,7 @@ Conținutul creat cu AI este marcat în aplicație, conform Art. 9.2:
 
 ## 3. Biblioteci și componente open-source
 
-**Backend (Python):** FastAPI, Uvicorn, websockets, httpx, python-multipart, NumPy, librosa, soundfile, soxr, PyTorch, torchaudio, transformers (Hugging Face), demucs, beat-this, all-in-one-infer, faster-whisper, shapely, anthropic (SDK), pytest.
+**Backend (Python):** FastAPI, Uvicorn, websockets, httpx, python-multipart, NumPy, pandas, librosa, soundfile, soxr, PyTorch, torchaudio, transformers (Hugging Face), demucs, beat-this, all-in-one-infer, faster-whisper, shapely, anthropic (SDK), pytest.
 
 **Site (JavaScript):** React, React DOM, Vite, three.js, @react-three/fiber, @react-three/drei, @react-three/postprocessing, GSAP, fonturile Inter și Space Grotesk (Fontsource), ESLint.
 
@@ -74,6 +75,8 @@ Detaliile complete (linkuri, ani, prelucrări, limite) sunt în fișierele `SOUR
 **Ipoteze ale echipei:** unde nu există date publice (de exemplu, cât de des dă cineva share sau câți prieteni are), valorile sunt estimate de echipă și marcate în date ca presupuneri (`assumption`).
 
 ## 5. Muzica folosită în demonstrație
+
+Cele 3 piese pregătite în site: „Full Option” (Minelli), „Ae” (Carla's Dreams) și „La Galop” (The Motans). În repository sunt doar analizele lor, nu și muzica.
 
 Modulul de juriu folosește 8 fragmente de 10 secunde din piese ale artiștilor The Motans, Emaa, Inna, Rareș, Erika Isac și Irina Rimes. Fragmentele **nu sunt incluse în repository**, din cauza drepturilor de autor. Conform Art. 9.1, se folosesc doar piese ale artiștilor din portofoliul Global Records, exclusiv pentru eveniment.
 
