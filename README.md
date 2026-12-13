@@ -22,7 +22,7 @@ Te muți între pagini cu **Space** sau cu butoanele.
 
 ## Încearcă site-ul
 
-<!-- LINK-LIVE -->
+**[Deschide HIT-LAB](https://realtor-several-understanding-some.trycloudflare.com)** (13 decembrie 2026)
 
 Site-ul rulează pe laptopul echipei, deci linkul merge cât timp laptopul e pornit. Fiecare vizitator primește camera lui: codul QR de pe ecran duce telefonul exact în sesiunea pe care o vede. Merge cel mai bine pe laptop, în Chrome sau Edge.
 
