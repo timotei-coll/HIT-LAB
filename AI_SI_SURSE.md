@@ -13,7 +13,7 @@ Echipa: Timotei Crețu, Andrei Barna, Matei Andronic.
 | Alegerea surselor de date și a ipotezelor de simulare | echipa | căutarea și prelucrarea surselor (`data/raw/`), asistate de ChatGPT (OpenAI). Sursele au fost verificate de echipă și documentate în fișierele `SOURCES_*.md` |
 | Codul (backend Python, site React, modulul de juriu Node.js) | echipa, cu Claude Code | cod scris în mare parte cu Claude Code (Anthropic, modelul Claude Opus 5.5), verificat și testat de echipă. Commit-urile făcute așa sunt marcate cu `Co-Authored-By: Claude Opus 5.5` |
 | Textele clipurilor HitTok (idei de trend, descrieri, comentarii) | Gemini, în timpul rulării | generate automat pentru fiecare piesă. Fără Gemini, aplicația alege dintre scenele pregătite de noi |
-| Răspunsurile din chat-ul cu ascultătorii virtuali | Gemini sau Claude, în timpul rulării | generate pe baza fișei ascultătorului virtual (vârstă, județ, gusturi). Oamenii virtuali nu sunt persoane reale |
+| Răspunsurile din chat-ul cu ascultătorii virtuali | Gemini, în timpul rulării | generate pe baza fișei ascultătorului virtual (vârstă, județ, gusturi). Oamenii virtuali nu sunt persoane reale |
 | Scenele și personajele din HitTok | desenate prin cod | nu sunt imagini generate cu AI și nu reprezintă persoane reale. Codul care le desenează e scris cu Claude Code |
 | Cele 5 treceri video dintre pagini (`web/public/trecere/`) | Kling | videouri generate cu AI, pornind de la cadre din site |
 | Prezentarea, harta 3D și efectele ei (`web/src/scena/`, `web/src/tara/`) | echipa, cu Claude Code | cod scris în mare parte cu Claude Code, după ideile și corecturile echipei |
