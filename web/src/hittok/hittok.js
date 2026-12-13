@@ -12,9 +12,9 @@ const POINTS = { share: 3, repost: 3, save: 1, like: 1, comment: 1, skip: -2, di
 const SECONDS = 15, COLORS = ['#e0518a', '#3b7ddd', '#1f9d82', '#d9822b', '#7a5af5', '#c2453d']
 const svg = (size, body, box = 24) => `<svg width="${size}" height="${size}" viewBox="0 0 ${box} ${box}" fill="none" aria-hidden="true">${body}</svg>`
 const line = 'stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"'
-const HEART = 'M12 21C5 16 1.5 12.3 1.5 8A5.6 5.6 0 0 1 7 2.4c2 0 3.8 1 5 2.8 1.2-1.8 3-2.8 5-2.8A5.6 5.6 0 0 1 22.5 8c0 4.3-3.5 8-10.5 13Z'
+export const HEART = 'M12 21C5 16 1.5 12.3 1.5 8A5.6 5.6 0 0 1 7 2.4c2 0 3.8 1 5 2.8 1.2-1.8 3-2.8 5-2.8A5.6 5.6 0 0 1 22.5 8c0 4.3-3.5 8-10.5 13Z'
 const SHARE = 'M13.5 3.5 22.5 11.5 13.5 19.5v-5C8 14.3 4.5 16 1.5 20c.5-7 4.5-11.5 12-12Z'
-const ICON = {
+export const ICON = {
   heart: svg(35, `<path d="${HEART}"/>`),
   comment: svg(35, '<path fill="#fff" fill-rule="evenodd" d="M12 2.5c6 0 10.5 3.7 10.5 8.6 0 4.6-4 8-9.3 8.5L9 22.5v-3.2c-4.5-1-7.5-4.2-7.5-8.2C1.5 6.2 6 2.5 12 2.5ZM7.3 12.7a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3Zm4.7 0a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3Zm4.7 0a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3Z"/>'),
   save: svg(33, '<path fill="#fff" d="M6 2.5h12A1.5 1.5 0 0 1 19.5 4v18L12 17.3 4.5 22V4A1.5 1.5 0 0 1 6 2.5Z"/>'),
@@ -28,7 +28,7 @@ const ICON = {
   inbox: svg(25, `<path ${line} d="M4 3h16a1.5 1.5 0 0 1 1.5 1.5v12A1.5 1.5 0 0 1 20 18h-5l-3 3.5L9 18H4a1.5 1.5 0 0 1-1.5-1.5v-12A1.5 1.5 0 0 1 4 3ZM8 10.5h8"/>`),
   me: svg(25, `<path ${line} d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9ZM3.5 21.5c0-4 3.5-6.5 8.5-6.5s8.5 2.5 8.5 6.5"/>`),
 }
-const STATUS = `<svg width="78" height="14" viewBox="0 0 78 14" aria-hidden="true"><g fill="#fff"><rect y="8" width="3.2" height="5" rx="1"/><rect x="5" y="5.5" width="3.2" height="7.5" rx="1"/><rect x="10" y="3" width="3.2" height="10" rx="1"/><rect x="15" y=".5" width="3.2" height="12.5" rx="1"/>
+export const STATUS = `<svg width="78" height="14" viewBox="0 0 78 14" aria-hidden="true"><g fill="#fff"><rect y="8" width="3.2" height="5" rx="1"/><rect x="5" y="5.5" width="3.2" height="7.5" rx="1"/><rect x="10" y="3" width="3.2" height="10" rx="1"/><rect x="15" y=".5" width="3.2" height="12.5" rx="1"/>
 <path d="M32 2.2c2.7 0 5.1 1 6.9 2.7l1.3-1.4A11.9 11.9 0 0 0 32 .3c-3.2 0-6 1.2-8.2 3.2l1.3 1.4A10 10 0 0 1 32 2.2Zm0 4.3c1.5 0 2.9.6 4 1.5l1.3-1.4A7.9 7.9 0 0 0 32 4.6c-2 0-3.9.7-5.3 2L28 8a5.9 5.9 0 0 1 4-1.5Zm2.5 3.1a3.8 3.8 0 0 0-5 0L32 12.7Z"/>
 <rect x="49.5" y="2.7" width="19" height="8.6" rx="2.3"/><path d="M74 5v4c.9-.3 1.5-1.1 1.5-2S74.9 5.3 74 5Z" opacity=".5"/></g><rect x="47.5" y=".7" width="25" height="12.6" rx="4" fill="none" stroke="#fff" opacity=".45"/></svg>`
 
@@ -43,7 +43,9 @@ const POSTS = {
     comments: [['vladutz', 'sunt eu, nu comentez'], ['mara.z', 'prietenul meu la fiecare piesă nouă'], ['tudor_22', 'am râs singur în cameră']] },
 }
 
-const num = (n) => n >= 10000 ? (n / 1000).toFixed(1).replace('.', ',') + 'K' : String(n)
+/** Postarea unui clip: cine, text, cifre. */
+export const postOf = (c) => ({ ...POSTS[c.kind], ...(c.tag ? { tag: c.tag, comments: c.comments ?? [] } : {}) })
+export const num = (n) => n >= 10000 ? (n / 1000).toFixed(1).replace('.', ',') + 'K' : String(n)
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e }
 const colorOf = (name) => COLORS[[...name].reduce((s, c) => s + c.charCodeAt(0), 0) % COLORS.length]
 const dot = (name) => { const d = el('span', 'ht-dot', name[0].toUpperCase()); d.style.background = colorOf(name); return d }
@@ -60,7 +62,7 @@ export function mountHitTok(root, { title, artist = '', analysis, audioUrl, cut 
     <div class="ht-time"><i></i></div>
     <div class="ht-nav" aria-hidden="true"><span class="on">${ICON.home}Acasă</span><span>${ICON.friends}Prieteni</span><span class="ht-new">+</span><span>${ICON.inbox}Mesaje</span><span>${ICON.me}Profil</span></div>
     <div class="ht-shade"></div>
-    <section class="ht-sheet talk" role="dialog" aria-label="Comentarii"><h2></h2><button class="ht-x" aria-label="Închide">✕</button><div class="ht-list"></div>
+    <section class="ht-sheet talk" role="dialog" aria-label="Comentarii"><h2></h2><button class="ht-x" aria-label="Închide">✕</button><p class="ht-made">Comentariile de la început sunt generate cu AI</p><div class="ht-list"></div>
       <form class="ht-write"><input maxlength="120" placeholder="Adaugă un comentariu…" aria-label="Comentariul tău"><button>Trimite</button></form></section>
     <section class="ht-sheet share" role="dialog" aria-label="Trimite clipul"><h2>Trimite către</h2><button class="ht-x" aria-label="Închide">✕</button><div class="ht-people"></div>
       <div class="ht-more"><button class="re"><span>${ICON.repost}</span><em style="font-style:normal"></em></button><button class="no"><span>${ICON.dislike}</span>Nu mă interesează</button></div></section>
@@ -79,7 +81,7 @@ export function mountHitTok(root, { title, artist = '', analysis, audioUrl, cut 
       <button class="ht-talk" aria-label="Comentarii">${ICON.comment}<span></span></button>
       <button class="ht-save" aria-pressed="false" aria-label="Salvează">${ICON.save}<span></span></button>
       <button class="ht-send" aria-label="Trimite sau repostează">${ICON.share}<span></span></button><div class="ht-disc"></div></div>
-      <div class="ht-text"><span class="ht-again">Ai repostat</span><b></b><span class="tag"></span><small></small><div class="ht-song">${ICON.note}<div><i></i></div></div></div>
+      <div class="ht-text"><span class="ht-ai">Generat cu AI</span><span class="ht-again">Ai repostat</span><b></b><span class="tag"></span><small></small><div class="ht-song">${ICON.note}<div><i></i></div></div></div>
       <div class="ht-pause">${svg(72, '<path fill="#fff" d="M7 3.5v17l14-8.5Z"/>')}</div>`
     const q = (x) => v.querySelector(x)
     q('.ht-face').textContent = s.user[0].toUpperCase()

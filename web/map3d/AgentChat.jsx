@@ -89,7 +89,7 @@ export default function AgentChat({ agentId, agentName, simId }) {
           <span className="agent-id"> #{agentId}</span>
         </h3>
 
-        <span className="chat-badge">Virtual</span>
+        <span className="chat-badge">Virtual, AI</span>
       </div>
 
       <p className="chat-disclaimer">

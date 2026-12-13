@@ -1,7 +1,17 @@
 // Legatura live dintre telefoanele din sala si ecranul mare. Explicatii: README.md.
 
+// Camera. Pe laptopul care prezinta: niciuna. Cine deschide site-ul din afara primeste camera lui, iar telefonul o ia din codul QR.
+function findRoom() {
+  const asked = new URLSearchParams(location.search).get('sala')
+  if (asked) return asked
+  if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname) || location.pathname.includes('jurat')) return ''
+  const make = () => Array.from(crypto.getRandomValues(new Uint8Array(8)), (n) => 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[n % 32]).join('')
+  try { const old = sessionStorage.getItem('hitlab-sala') ?? make(); sessionStorage.setItem('hitlab-sala', old); return old } catch { return make() }
+}
+const ROOM = findRoom(), inRoom = (path) => (ROOM ? `${path}${path.includes('?') ? '&' : '?'}sala=${encodeURIComponent(ROOM)}` : path)
+
 async function json(url, options) {
-  const r = await fetch(url, options), body = await r.json().catch(() => ({}))
+  const r = await fetch(inRoom(url), options), body = await r.json().catch(() => ({}))
   if (!r.ok) throw Object.assign(new Error(body.detail?.message || 'Serverul nu răspunde. Mai încearcă o dată.'), { code: body.detail?.code, status: r.status })
   return body
 }
@@ -11,7 +21,7 @@ const post = (url, body) => json(url, { method: 'POST', headers: { 'Content-Type
 function connect(query, onMessage, onClose) {
   let ws, timer, closed = false, wait = 500
   const open = async () => {
-    const url = `${location.protocol === 'https:' ? 'wss' : 'ws'}://${location.host}/ws/crowd${query()}`
+    const url = `${location.protocol === 'https:' ? 'wss' : 'ws'}://${location.host}${inRoom(`/ws/crowd${query()}`)}`
     ws = new WebSocket(url)
     ws.onopen = () => { wait = 500 }
     ws.onmessage = (e) => onMessage(JSON.parse(e.data))
@@ -32,7 +42,7 @@ function connect(query, onMessage, onClose) {
   }
 }
 
-const KEY = 'hitlab-crowd'
+const KEY = ROOM ? `hitlab-crowd-${ROOM}` : 'hitlab-crowd'
 // Telefonul isi tine minte punctul. Cu ?proba in adresa, fiecare tab e alt om, ca sa poti incerca mai multi pe un laptop.
 export const box = /[?&](proba|tel)\b/.test(location.search) ? sessionStorage : localStorage
 const saved = () => { try { return JSON.parse(box.getItem(KEY)) } catch { return null } }
@@ -80,7 +90,7 @@ export const resetCrowd = () => post('/api/crowd/reset')
 
 /** Piesa aleasa, gata de pus in HitTok: { title, artist, analysis, audioUrl, cut }. */
 export async function loadShow() {
-  const [show, sound] = await Promise.all([json('/api/crowd/show'), fetch('/api/crowd/clip.mp3')])
+  const [show, sound] = await Promise.all([json('/api/crowd/show'), fetch(inRoom('/api/crowd/clip.mp3'))])
   if (!sound.ok) throw new Error('Sunetul clipului nu s-a încărcat.')
   return { ...show, audioUrl: URL.createObjectURL(await sound.blob()), cut: true }
 }

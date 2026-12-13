@@ -1,0 +1,14 @@
+.intro { position: fixed; inset: 0; overflow: hidden; background: #131312; cursor: pointer; user-select: none; }
+.intro video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; opacity: 0; }
+.intro.play video { opacity: 1; }
+.intro .shade { position: absolute; inset: 0; background: linear-gradient(90deg, #131312, transparent 16%, transparent 84%, #131312), linear-gradient(0deg, #131312, transparent 12%, transparent 88%, #131312); } /* textul se pierde la margini, nu e taiat */
+.intro .wait { position: absolute; left: 50%; top: 50%; width: calc(var(--u) * .3); height: calc(var(--u) * 5); transform: translate(-50%, -50%); background: var(--blue); animation: clipeste 1.1s steps(1) infinite; }
+.intro.play .wait { display: none; }
+@keyframes clipeste { 50% { opacity: 0; } }
+.intro .logo { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); padding: .02em .035em .06em .07em; background: var(--blue); color: #101114; font: 400 var(--size, 80px)/1.14 Georgia, 'Times New Roman', serif; letter-spacing: -.01em; white-space: nowrap; visibility: hidden; }
+.intro.end { pointer-events: none; cursor: default; background: transparent; transition: background-color 1.1s; }
+.intro.end :is(video, .shade) { opacity: 0; transition: opacity 1.1s; }
+.intro.end .logo { visibility: visible; }
+.intro.end .wait { display: none; }
+.intro.corner .logo { left: var(--edge); top: var(--edge); transform: none; font-size: calc(var(--u) * 2.1); transition: left 1.3s cubic-bezier(.6, 0, .15, 1), top 1.3s cubic-bezier(.6, 0, .15, 1), transform 1.3s cubic-bezier(.6, 0, .15, 1), font-size 1.3s cubic-bezier(.6, 0, .15, 1); }
+@media (prefers-reduced-motion: reduce) { .intro * { transition-duration: .01s !important; animation: none !important; } }

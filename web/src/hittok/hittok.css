@@ -102,3 +102,7 @@
   .ht-nav { height: 58px } .ht-feed { bottom: 58px } .ht-time { bottom: 58px }
 }
 @media (prefers-reduced-motion: reduce) { .ht-disc, .ht-song i { animation: none } }
+
+/* semnul cerut de regulament: continut facut cu AI */
+.ht-ai { justify-self: start; padding: 3px 8px; border-radius: 6px; background: rgba(0, 0, 0, .55); font-size: 12px; font-weight: 600; text-shadow: none }
+.ht-sheet .ht-made { margin: -8px 0 10px; text-align: center; font-size: 12px; color: #5d5d68 }

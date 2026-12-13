@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ro">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>România 3D, mostră</title>
+<style>
+  * { box-sizing: border-box }
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #04060d; color: #f1ece2; font-family: 'Space Grotesk Variable', sans-serif }
+  #tara, #tara canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block }
+  .name { position: fixed; left: 0; top: 0; font-size: 16px; font-weight: 500; white-space: nowrap; opacity: 0; transition: opacity .5s; text-shadow: 0 1px 10px #04060d, 0 0 3px #04060d; pointer-events: none }
+  .name.on { opacity: 1 }
+  .said { position: fixed; left: 50%; bottom: 11vh; transform: translate(-50%, 12px); width: 92vw; text-align: center; font-size: clamp(26px, 3.4vw, 60px); font-weight: 600; letter-spacing: -.02em; opacity: 0; transition: opacity .8s, transform .8s cubic-bezier(.2,.8,.2,1); text-shadow: 0 2px 30px #04060d, 0 0 8px #04060d; pointer-events: none; text-wrap: balance }
+  .said.on { opacity: 1; transform: translate(-50%, 0) }
+  nav { position: fixed; left: 50%; bottom: 4vh; transform: translateX(-50%); display: flex; gap: 10px }
+  button { min-height: 48px; padding: 0 22px; border: 1px solid #f1ece255; border-radius: 4px; background: #04060dcc; color: inherit; font: 600 16px 'Space Grotesk Variable', sans-serif; cursor: pointer }
+  button:hover { border-color: #f1ece2 } button:focus-visible { outline: 3px solid #ffd25e; outline-offset: 2px }
+  #rau { background: #ff4fa8; color: #0a0f1e; border-color: #ff4fa8 }
+  .note { position: fixed; right: 18px; top: 16px; margin: 0; font-size: 14px; opacity: .6 }
+</style>
+<body>
+<div id="tara"></div><div class="name">Andrei</div><div class="said" role="status"></div>
+<nav><button id="rau">Repostează</button><button id="judet">Zboară la Neamț</button><button id="sus">Toată țara</button><button id="stop">Oprește muzica</button></nav>
+<p class="note">Mostră: nume și repost de probă</p>
+<script type="module">
+import '@fontsource-variable/space-grotesk'
+import { createTara } from '/src/tara/tara.js'
+const $ = (q) => document.querySelector(q), pop = await (await fetch('/api/population?seed=42')).json()
+let me = null
+const tara = window.tara = await createTara($('#tara'), pop, { onFrame() {
+  window.frames1 = (window.frames1 ?? 0) + 1
+  if (me == null) return
+  const p = window.tara.screen(me); $('.name').style.transform = `translate(${p.x}px, ${p.y}px) translate(20px, -50%)`
+} })
+const wait = (s) => new Promise((r) => setTimeout(r, s * 1000)), any = (list) => list[Math.floor(Math.random() * list.length)]
+const by = {}; pop.county.forEach((c, i) => (by[c] ??= []).push(i))
+// Forma e cea reala (12 boti in judete diferite, apoi cate 2 prieteni, cel mult 4 pasi); tintele sunt alese la intamplare.
+function fake(from) {
+  const codes = Object.keys(by).filter((c) => c !== pop.county[from]).sort(() => Math.random() - 0.5).slice(0, 12), lines = []
+  let now = codes.map((c) => { const to = any(by[c]), s = any([1, 2, 3, 3, 3]); lines.push([from, to, s, 1]); return [to, s] })
+  for (let step = 2; step < 5; step++) {
+    now = now.flatMap(([i, s]) => (s === 3 && Math.random() < 0.62 ? [0, 1].map(() => { const to = any(by[Math.random() < 0.6 ? pop.county[i] : any(Object.keys(by))]), q = any([1, 2, 3, 3]); lines.push([i, to, q, step]); return [to, q] }) : []))
+  }
+  return lines
+}
+let sound, bass
+async function music() { // un fragment de pe laptop, ca drumurile sa lumineze pe ritm
+  if (!sound) {
+    sound = new Audio('/audio/03-dance-inna-morenito.mp3'); sound.volume = .7
+    const c = new AudioContext(), a = c.createAnalyser(), d = new Uint8Array(64)
+    a.fftSize = 1024; a.smoothingTimeConstant = .55; c.createMediaElementSource(sound).connect(a).connect(c.destination)
+    bass = () => { a.getByteFrequencyData(d); return sound.paused ? .35 : Math.max(0, (d[1] + d[2] + d[3]) / 765 - .45) * 2.2 }
+    setInterval(() => tara.level(bass()), 16)
+  }
+  sound.currentTime = 0; await sound.play().catch(() => {})
+}
+let run = 0
+window.play = async (from = any(by[any(['CJ', 'IS', 'TM', 'BV', 'CT', 'SB'])])) => {
+  const mine = ++run
+  $('.said').classList.remove('on'); $('.name').classList.remove('on')
+  tara.calm(); tara.leave(); tara.states(null); me = from
+  const [lon, lat] = [pop.lon[from], pop.lat[from]]
+  tara.view({ cam: { x: (lon - 24.97) * .695 * .3, z: .3 + (45.75 - lat) * .3, far: 8.1, pitch: 47 } }, 2.6)
+  tara.person(from); $('.name').classList.add('on'); await wait(1.5); if (mine !== run) return
+  music()
+  const r = tara.crowd({ person: { agent_id: from }, action: 'repost', lines: fake(from) })
+  await wait(r.end + .6); if (mine !== run) return
+  $('.said').textContent = `Piesa a ajuns în ${r.counties} județe`; $('.said').classList.add('on')
+}
+$('#rau').onclick = () => play()
+$('#stop').onclick = () => sound?.pause()
+$('#judet').onclick = () => { run++; tara.calm(); $('.said').classList.remove('on'); $('.name').classList.remove('on'); tara.view({ counties: ['NT'] }, 3) }
+$('#sus').onclick = () => tara.view('tara')
+window.ready = true
+</script>
+</body>
+</html>

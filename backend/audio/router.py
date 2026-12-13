@@ -4,8 +4,13 @@ from pathlib import PurePath
 from fastapi import APIRouter, File, HTTPException, UploadFile
 
 from . import store
-from .analyze import analyze
 from .loading import MAX_BYTES, AudioError
+
+try:
+    from .analyze import analyze
+except ModuleNotFoundError:  # installed with requirements-site.txt, without the AI models: the ready songs still work
+    def analyze(*_):
+        raise AudioError(503, "no_models", "Pentru piese noi instalează backend/requirements.txt. Piesele pregătite merg.")
 
 router = APIRouter(prefix="/api")
 

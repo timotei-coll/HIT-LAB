@@ -206,6 +206,9 @@ function build(text) {
   return mod;
 }
 
+/** Codul ca tabel de true/false, pentru telefonul 3D de pe ecranul mare. */
+export const makeQr = (text) => build(text);
+
 export function makeQrSvg(text, quiet = 4) {
   const m = build(text), n = m.length, total = n + quiet * 2;
   let d = '';

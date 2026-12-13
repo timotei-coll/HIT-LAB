@@ -2,12 +2,14 @@
 import asyncio
 import io
 import os
+import re
 import socket
-from typing import Literal
+from pathlib import Path
+from typing import Annotated, Literal
 
 import numpy as np
 import soundfile as sf
-from fastapi import APIRouter, HTTPException, Request, Response, WebSocket, WebSocketDisconnect
+from fastapi import APIRouter, Depends, HTTPException, Request, Response, WebSocket, WebSocketDisconnect
 from fastapi.concurrency import run_in_threadpool
 from pydantic import BaseModel, Field
 
@@ -20,8 +22,30 @@ from .hub import CrowdError, Hub
 
 CLIP_SECONDS = 15
 router = APIRouter()
-hub = Hub()
-sockets: dict[WebSocket, str | None] = {}  # socket -> the person's token, None for the big screen
+hub = Hub()  # the presentation, on the laptop that runs the server
+rooms: dict[str, Hub] = {}  # ?sala=... -> everyone who opens the site through the public link has their own room
+MAX_ROOMS = 100
+sockets: dict[WebSocket, tuple[Hub, str | None]] = {}  # socket -> its room and the person's token, None for the big screen
+
+
+def room_of(sala: str = "") -> Hub:
+    """Without ?sala it is the presentation. Visitors choose songs in their own room, so they never disturb it."""
+    if not sala:
+        return hub
+    if not re.fullmatch(r"[A-Za-z0-9]{6,16}", sala):
+        raise HTTPException(422, {"code": "bad_room", "message": "Codul camerei nu e bun. Scanează din nou codul QR."})
+    room = rooms.pop(sala, None)
+    if room is None:
+        room = Hub(hub.simulations)
+        room.population = hub.population
+        busy = {id(r) for r, _ in sockets.values()}
+        for old in [k for k, r in rooms.items() if id(r) not in busy][:max(0, len(rooms) - MAX_ROOMS + 1)]:
+            del rooms[old]
+    rooms[sala] = room  # the last used room is at the end
+    return room
+
+
+Room = Annotated[Hub, Depends(room_of)]
 
 
 class Join(BaseModel):
@@ -57,22 +81,24 @@ class Show(BaseModel):
     sim_id: str | None = None
 
 
-def only_here(request: Request) -> None:
-    """The presenter's buttons work only on the laptop that runs the server, not through the public link."""
+def only_here(request: Request, room: Hub) -> None:
+    """The presentation is controlled only from the laptop that runs the server. Visitors control their own rooms."""
+    if room is not hub:
+        return
     host = (request.headers.get("host") or "").rsplit(":", 1)[0]
     address = request.client.host if request.client else ""
     if address not in ("127.0.0.1", "::1", "testclient") or host not in ("localhost", "127.0.0.1") or any(h in request.headers for h in ("cf-connecting-ip", "x-forwarded-for")):
         raise HTTPException(403, {"code": "only_presenter", "message": "Se poate doar de pe laptopul care prezintă."})
 
 
-async def tell(message: dict, only: str | None = None) -> None:
-    """To everyone, or only to the phones of one person. A dead phone never blocks the others."""
+async def tell(room: Hub, message: dict) -> None:
+    """To everyone in the room. A dead phone never blocks the others."""
     async def one(ws):
         try:
             await asyncio.wait_for(ws.send_json(message), 3)
         except Exception:
             sockets.pop(ws, None)
-    await asyncio.gather(*(one(ws) for ws, token in list(sockets.items()) if only is None or token == only))
+    await asyncio.gather(*(one(ws) for ws, (where, _) in list(sockets.items()) if where is room))
 
 
 def cut(song_id: str, start: float) -> bytes:
@@ -91,7 +117,7 @@ def cut(song_id: str, start: float) -> bytes:
 
 
 @router.post("/api/crowd/join")
-async def join(body: Join) -> dict:
+async def join(body: Join, hub: Room) -> dict:
     try:
         agent = body.agent_id
         if body.profile:
@@ -101,12 +127,12 @@ async def join(body: Join) -> dict:
         token, person = hub.join(body.nickname, agent)
     except CrowdError as e:
         raise HTTPException(e.status, {"code": e.code, "message": e.message}) from e
-    await tell({"type": "join", "person": person.public()})
+    await tell(hub, {"type": "join", "person": person.public()})
     return {"token": token, "id": person.id, "nickname": person.nickname, "agent_id": person.agent}
 
 
 @router.post("/api/crowd/vote")
-async def vote(body: Vote) -> dict:
+async def vote(body: Vote, hub: Room) -> dict:
     person = hub.people.get(body.token)
     if not person:
         raise HTTPException(404, {"code": "person_not_found", "message": "Intră din nou cu porecla ta."})
@@ -115,14 +141,28 @@ async def vote(body: Vote) -> dict:
 
 
 @router.get("/api/crowd/votes")
-async def votes() -> dict:
+async def votes(hub: Room) -> dict:
     return hub.fragments()
 
 
+def public_url() -> str:
+    """The public address, or "" while the tunnel is down."""
+    file = os.environ.get("PUBLIC_URL_FILE")
+    if not file:
+        return os.environ.get("PUBLIC_URL", "").rstrip("/")
+    try:
+        return Path(file).read_text(encoding="ascii").strip().rstrip("/")
+    except (OSError, UnicodeDecodeError):
+        return ""
+
+
 @router.get("/api/crowd/link")
-async def link(request: Request) -> dict:
-    """The address behind the QR code. PUBLIC_URL is the tunnel; without it, phones need the same Wi-Fi."""
-    base = os.environ.get("PUBLIC_URL", "").rstrip("/")
+async def link(request: Request, hub: Room, sala: str = "") -> dict:
+    """The address behind the QR code: the tunnel, if it works. Without it, phones need the same Wi-Fi.
+
+    The tunnel can get a new address while we run, so the launcher keeps the current one in PUBLIC_URL_FILE.
+    """
+    base = public = public_url()
     if not base:
         with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as s:
             try:
@@ -131,13 +171,13 @@ async def link(request: Request) -> dict:
             except OSError:
                 ip = "localhost"
         base = f"http://{ip}:{request.url.port or 80}"
-    return {"url": f"{base}/jurat.html", "public": bool(os.environ.get("PUBLIC_URL"))}
+    return {"url": f"{base}/jurat.html" + (f"?sala={sala}" if sala else ""), "public": bool(public)}
 
 
 @router.post("/api/crowd/show")
-async def set_show(body: Show, request: Request) -> dict:
+async def set_show(body: Show, request: Request, hub: Room) -> dict:
     """The presenter chooses the song. The phones receive only its 15 seconds."""
-    only_here(request)
+    only_here(request, hub)
     analysis = store.get_analysis(body.song_id)
     try:
         if not analysis:
@@ -152,48 +192,48 @@ async def set_show(body: Show, request: Request) -> dict:
         hub.new_song()
     hub.show = {"title": body.title or analysis["title"], "artist": body.artist, "analysis": analysis, "audio": audio}
     if not same:  # opening the map again must not restart the clips
-        await tell(hub.state())
-        await tell({"type": "show"})
+        await tell(hub, hub.state())
+        await tell(hub, {"type": "show"})
     return {"ok": True}
 
 
 @router.get("/api/crowd/show")
-async def get_show() -> dict:
+async def get_show(hub: Room) -> dict:
     if not hub.show:
         raise HTTPException(404, {"code": "no_show", "message": "Prezentarea nu a început încă."})
     return {k: v for k, v in hub.show.items() if k != "audio"}
 
 
 @router.get("/api/crowd/clip.mp3")
-async def get_clip() -> Response:
+async def get_clip(hub: Room) -> Response:
     if not hub.show:
         raise HTTPException(404, {"code": "no_show", "message": "Prezentarea nu a început încă."})
     return Response(hub.show["audio"], media_type="audio/mpeg", headers={"Cache-Control": "no-store"})
 
 
 @router.post("/api/crowd/reset")
-async def reset(request: Request) -> dict:
+async def reset(request: Request, hub: Room) -> dict:
     """Deletes every nickname and action, for example after the demo."""
-    only_here(request)
+    only_here(request, hub)
     hub.reset()
-    await tell({"type": "reset"})
+    await tell(hub, {"type": "reset"})
     return {"ok": True}
 
 
 @router.websocket("/ws/crowd")
-async def live(ws: WebSocket, token: str | None = None):
+async def live(ws: WebSocket, hub: Room, token: str | None = None):
     """With a token: a phone, which also sends actions. Without: the big screen, which only listens."""
     await ws.accept()
     person = hub.people.get(token) if token else None
     if token and not person:
         await ws.close(4404)  # the server forgot this person, the phone joins again
         return
-    sockets[ws] = token
+    sockets[ws] = hub, token
     try:
         if person:
             person.online += 1
             await ws.send_json({"type": "you", "person": person.public()})
-            await tell({"type": "join", "person": person.public()})
+            await tell(hub, {"type": "join", "person": person.public()})
         await ws.send_json(hub.state())
         while True:
             try:
@@ -204,7 +244,7 @@ async def live(ws: WebSocket, token: str | None = None):
                 continue
             event = hub.act(person, str(m.get("action", "")), str(m.get("clip", "")), str(m.get("to") or ""))
             if event:
-                await tell(event)
+                await tell(hub, event)
     except (WebSocketDisconnect, RuntimeError):
         pass
     finally:
@@ -212,4 +252,4 @@ async def live(ws: WebSocket, token: str | None = None):
         if person:
             person.online -= 1
             if hub.people.get(token) is person:
-                await tell({"type": "join", "person": person.public()})
+                await tell(hub, {"type": "join", "person": person.public()})

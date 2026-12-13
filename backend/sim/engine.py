@@ -434,7 +434,7 @@ def run_simulation(analysis, target, seed=42):
         agents["listens_online"],
         0.08,
         0.015
-    )
+    ) * target.get("promotion", 1)
 
     initial_mask = (
         target_mask
