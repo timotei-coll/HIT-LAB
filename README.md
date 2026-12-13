@@ -10,7 +10,7 @@ Proiect realizat la HACKSTAGE 2026, 12–13 decembrie, de **Timotei Crețu, Andr
 
 | Ce | Unde |
 |---|---|
-| **Demo live** | **[Deschide HIT-LAB](https://realtor-several-understanding-some.trycloudflare.com)** (merge cât timp laptopul echipei e pornit) |
+| **Demo live** | **[Deschide HIT-LAB](https://followed-multiple-league-edt.trycloudflare.com)** (merge cât timp laptopul echipei e pornit) |
 | **Video demo** (2:20, fără sunet) | [vezi sau descarcă](https://github.com/timotei-coll/HIT-LAB/raw/main/docs/demo/HIT-LAB-demo.mp4) |
 | **Prezentarea** | [PDF](docs/prezentare/HIT-LAB-prezentare.pdf) sau [PowerPoint](docs/prezentare/HIT-LAB-prezentare.pptx) |
 | **Conversațiile echipei cu AI** | [docs/CONVERSATII-HIT-LAB.md](docs/CONVERSATII-HIT-LAB.md) |
@@ -32,7 +32,7 @@ Te muți între pagini cu **Space** sau cu butoanele.
 
 ## Încearcă site-ul
 
-**[Deschide HIT-LAB](https://realtor-several-understanding-some.trycloudflare.com)** (13 decembrie 2026)
+**[Deschide HIT-LAB](https://followed-multiple-league-edt.trycloudflare.com)** (13 decembrie 2026)
 
 Site-ul rulează pe laptopul echipei, deci linkul merge cât timp laptopul e pornit. Fiecare vizitator primește camera lui: codul QR de pe ecran duce telefonul exact în sesiunea pe care o vede. Merge cel mai bine pe laptop, în Chrome sau Edge.
 
