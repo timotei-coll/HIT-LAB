@@ -1,5 +1,7 @@
 from uuid import uuid4
+import csv
 import json
+from collections import Counter
 import os
 from pathlib import Path
 import numpy as np
@@ -239,6 +241,7 @@ def simulate(request: SimulationRequest):
     sim_id = "sim_" + uuid4().hex[:12]
 
     result["sim_id"] = sim_id
+    result["target"] = request.target.model_dump()
 
     SIMULATIONS[sim_id] = result
 
@@ -480,4 +483,182 @@ def chat_with_agent(
         "mode": reply["mode"],
         "model": reply.get("model"),
         "synthetic": True
+    }
+
+
+# ---------------------------------------------------------------
+# What-if: move the intro end / chorus start and re-run the
+# same audience. The engine is not changed; only a copy of the
+# analysis markers is edited.
+# ---------------------------------------------------------------
+
+class WhatIfRequest(BaseModel):
+
+    sim_id: str
+    # Leave both empty to get the original markers.
+    intro_end: float | None = Field(default=None, ge=0)
+    chorus_start: float | None = Field(default=None, ge=0)
+
+
+# Real-world reference from Matei's data (Deezer Ex2Vec, CC BY 4.0):
+# share of listening events that passed 80% of the song length.
+RETENTION_FILE = (
+    Path(__file__).resolve().parent.parent
+    / "data" / "raw" / "retention_v1" / "retention_by_song.csv"
+)
+
+
+def retention_benchmark():
+
+    if not RETENTION_FILE.exists():
+        return None
+
+    rates = sorted(
+        float(row["over_80_rate"])
+        for row in csv.DictReader(
+            RETENTION_FILE.open(encoding="utf-8-sig", newline="")
+        )
+    )
+
+    if not rates:
+        return None
+
+    def at(share):
+        return round(100 * rates[int(share * (len(rates) - 1))], 1)
+
+    return {
+        "median": at(0.5),
+        "p10": at(0.1),
+        "p90": at(0.9),
+        "songs": len(rates),
+        "source": "Deezer Ex2Vec (RecSys 2023), CC BY 4.0",
+    }
+
+
+def whatif_metrics(analysis, target, seed):
+
+    chorus = analysis.get("chorus") or {}
+    chorus_start = chorus.get("start")
+
+    scores = []
+    reach = []
+    skipped = []
+    completion = []
+    duration = float(analysis.get("duration") or 0)
+    reasons = Counter()
+
+    for run_seed in [seed, seed + 1, seed + 2]:
+
+        result = run_simulation(analysis, target, run_seed)
+        summary = result["summary"]
+        internal = result["_internal"]
+
+        scores.append(summary["hit_score"])
+        skipped.append(summary["skipped"] / max(summary["heard"], 1))
+
+        heard = internal["state"] > 0
+        skip_second = np.asarray(internal["skip_second"], dtype=float)
+
+        if chorus_start is not None:
+            early = heard & np.isfinite(skip_second) & (
+                skip_second < chorus_start
+            )
+            reach.append(1 - early.sum() / max(heard.sum(), 1))
+
+        # Passed 80% of the song: never skipped, or skipped late.
+        if duration > 0:
+            passed = heard & (
+                ~np.isfinite(skip_second)
+                | (skip_second >= 0.8 * duration)
+            )
+            completion.append(passed.sum() / max(heard.sum(), 1))
+
+        for reason in internal["reason"][heard]:
+            if reason:
+                reasons[str(reason)] += 1
+
+    return {
+        "hit_score": round(float(np.mean(scores)), 1),
+        "hit_score_range": [min(scores), max(scores)],
+        "reach_chorus": (
+            round(100 * float(np.mean(reach)), 1) if reach else None
+        ),
+        "skip_rate": round(100 * float(np.mean(skipped)), 1),
+        "completion_80": (
+            round(100 * float(np.mean(completion)), 1)
+            if completion else None
+        ),
+        "reasons": dict(reasons.most_common()),
+    }
+
+
+@app.post("/api/simulate/whatif")
+def simulate_whatif(body: WhatIfRequest):
+
+    if body.sim_id not in SIMULATIONS:
+        api_error(404, "simulation_not_found", "Simulation was not found")
+
+    simulation = SIMULATIONS[body.sim_id]
+    analysis = find_analysis(simulation.get("song_id"))
+
+    if analysis is None:
+        api_error(404, "song_not_found", "Song analysis was not found")
+
+    duration = float(analysis.get("duration") or 0)
+    chorus = analysis.get("chorus") or {}
+
+    if chorus.get("start") is None:
+        api_error(422, "no_chorus", "This song has no detected chorus")
+
+    intro_end = body.intro_end
+    chorus_start = body.chorus_start
+
+    if intro_end is None:
+        intro_end = float(analysis.get("intro_end") or 0)
+
+    if chorus_start is None:
+        chorus_start = float(chorus["start"])
+
+    if chorus_start >= duration or intro_end >= duration:
+        api_error(422, "invalid_markers", "Markers must be inside the song")
+
+    target = simulation.get("target") or {}
+    seed = simulation.get("seed", 42)
+
+    internal = simulation["_internal"]
+
+    if "whatif_baseline" not in internal:
+        internal["whatif_baseline"] = whatif_metrics(
+            analysis, target, seed
+        )
+
+    length = float(chorus["end"]) - float(chorus["start"])
+    chorus_start = round(chorus_start, 2)
+    intro_end = round(min(intro_end, chorus_start), 2)
+
+    changed = dict(analysis)
+    changed["intro_end"] = intro_end
+    changed["chorus"] = {
+        "start": chorus_start,
+        "end": round(min(chorus_start + length, duration), 2),
+    }
+
+    return {
+        "sim_id": body.sim_id,
+        "duration": duration,
+        "original": {
+            "intro_end": analysis.get("intro_end"),
+            "chorus_start": chorus["start"],
+            **internal["whatif_baseline"],
+        },
+        "whatif": {
+            "intro_end": intro_end,
+            "chorus_start": chorus_start,
+            **whatif_metrics(changed, target, seed),
+        },
+        "benchmark": retention_benchmark(),
+        "note": (
+            "Only the structure markers are moved; the audio and "
+            "energy curve stay the same. Synthetic audience."
+        ),
     }

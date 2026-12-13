@@ -66,3 +66,18 @@ export function chatWithAgent(
     }),
   })
 }
+export function runWhatIf(simId, introEnd = null, chorusStart = null) {
+  return request('/api/simulate/whatif', {
+    method: 'POST',
+
+    headers: {
+      'Content-Type': 'application/json',
+    },
+
+    body: JSON.stringify({
+      sim_id: simId,
+      intro_end: introEnd,
+      chorus_start: chorusStart,
+    }),
+  })
+}

@@ -4,6 +4,7 @@ import { useState, useEffect, useMemo, useRef } from 'react'
 import MapCanvas from './MapCanvas.jsx'
 import MapControls from './MapControls.jsx'
 import AgentChat from './AgentChat.jsx'
+import WhatIfPanel from './WhatIfPanel.jsx'
 
 import {
   getGeography,
@@ -226,6 +227,13 @@ export default function RomaniaMap({
           setPlaying={setPlaying}
           counts={counts}
           maxDay={maxDay}
+        />
+      )}
+
+      {simulation && (
+        <WhatIfPanel
+          key={simulation.sim_id}
+          simId={simulation.sim_id}
         />
       )}
 
