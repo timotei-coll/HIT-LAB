@@ -44,6 +44,21 @@ Site-ul rulează pe laptopul echipei, deci linkul merge cât timp laptopul e por
 
 Interfața dintre server și site este descrisă în [API.md](API.md).
 
+### Două AI-uri care se completează
+
+1. **Modelul nostru**, antrenat pe 50 de piese românești, notate de noi după gen și stare. Pornește de la CLAP, un model open-source. Testat doar pe artiști pe care nu îi întâlnise, a nimerit genul la 37 din 50 de piese (înainte de antrenare, 31) și starea la 25 din 50 (înainte, 15).
+2. **Gemini** (Google), folosit plătit, prin API, ca a doua părere.
+
+Niciunul nu e perfect singur, dar împreună merg mai bine:
+
+| Test | Doar analiza noastră | Doar Gemini | Împreună |
+|---|---|---|---|
+| Refrenul corect, din 17 piese | 13 | 12 | **15** |
+| Genul corect, din 25 de piese | 19 | – | **20** |
+| Starea corectă, din 25 de piese | 13 | – | **15** |
+
+Testele sunt mici, deci cifrele sunt orientative. Precizia crește dacă antrenăm modelul pe mai multe piese. Fără cheie Gemini, aplicația folosește doar analiza noastră.
+
 ## Instalare
 
 Ai nevoie de **Windows, Python 3.13 și Node.js 22 sau mai nou**. În PowerShell, din folderul proiectului:
@@ -66,7 +81,7 @@ Apoi deschizi http://localhost:8030/scena.html.
 
 **Ca să analizezi piese noi:** instalezi și `backend\requirements.txt` (PyTorch și modelele AI, câțiva GB; recomandat cu placă video NVIDIA).
 
-**Opțional:** pui `GEMINI_API_KEY=...` în `backend\.env` pentru răspunsuri AI în discuția cu ascultătorii. Fără cheie, răspund după reguli scrise de noi.
+**Opțional:** pui `GEMINI_API_KEY=...` în `backend\.env` pentru a doua părere la analiza piesei și pentru răspunsuri AI în discuția cu ascultătorii. Fără cheie, merge doar analiza noastră, iar ascultătorii răspund după reguli scrise de noi.
 
 **Muzica nu este în repository**, din cauza drepturilor de autor. Fără ea, simularea și harta celor 3 piese pregătite merg, dar nu se aude muzica și nu pornesc clipurile de pe telefoane.
 
@@ -84,7 +99,7 @@ Lista completă, cu surse, licențe și rolul fiecărui instrument, este în **[
 - **Biblioteci și componente open-source:** FastAPI, NumPy, pandas, Shapely, PyTorch, librosa, React, Vite, three.js, React Three Fiber, GSAP.
 - **Modele AI open-source pentru sunet:** Beat This!, Demucs, All-In-One, Whisper și CLAP.
 - **Date:** INS (Recensământul 2021), Eurostat, Barometrul de Consum Cultural, geoBoundaries, Deezer Ex2Vec, MusicBrainz și altele.
-- **Instrumente AI:** Claude Code (cod), ChatGPT (căutarea surselor), Gemini (analiză și discuții), Kling (trecerile video).
+- **Instrumente AI:** Claude Code (cod), ChatGPT (căutarea surselor), Gemini, plătit prin API (analiza piesei, ideile de clipuri și discuțiile), Kling (trecerile video).
 
 **Ce este făcut cu AI:**
 - Codul a fost scris în mare parte cu Claude Code, apoi verificat și testat de echipă.

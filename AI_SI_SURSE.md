@@ -41,7 +41,7 @@ Conținutul creat cu AI este marcat în aplicație, conform Art. 9.2:
 | CLAP (`laion/larger_clap_music_and_speech`) | genul și starea piesei | open-source, LAION |
 | `paraphrase-multilingual-MiniLM-L12-v2` | analiza versurilor | open-source, sentence-transformers |
 | `genre_mood.npz` | genul și starea, adaptat pe muzică românească | antrenat de echipă peste CLAP, pe 50 de piese românești. Genul și starea fiecărei piese au fost notate manual de Timotei, ascultând piesele. Lista celor 50 de piese a fost făcută cu ajutorul Claude |
-| Gemini (`gemini-4-hydrogen`) | completează analiza genului, a stării și a refrenului; ideile de clipuri | API Google, opțional |
+| Gemini (`gemini-4-hydrogen`) | a doua părere la gen, stare și refren, combinată cu modelul nostru; ideile de clipuri. Refren corect din 17 piese: analiza noastră 13, Gemini 12, împreună 15 | API Google, plătit, opțional |
 | Gemini (`gemini-flash-latest`) sau Claude (`claude-opus-5-5`) | chat-ul cu ascultătorii virtuali | API Google sau Anthropic, opțional |
 
 ## 3. Biblioteci și componente open-source
