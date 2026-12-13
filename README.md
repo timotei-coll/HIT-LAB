@@ -11,6 +11,8 @@ Proiect realizat la HACKSTAGE 2026, 12–13 decembrie, de **Timotei Crețu, Andr
 
 **Prezentarea proiectului:** [PDF](docs/prezentare/HIT-LAB-prezentare.pdf) · [PowerPoint](docs/prezentare/HIT-LAB-prezentare.pptx)
 
+**Video demo (2:20, fără sunet):** [vezi sau descarcă](https://github.com/timotei-coll/HIT-LAB/raw/main/docs/demo/HIT-LAB-demo.mp4)
+
 ## Ce poate face
 
 1. **Piesa și sunetul:** alegi una dintre cele 3 piese pregătite sau încarci alta. Vezi părțile piesei, refrenul și curba care arată când se plictisesc oamenii.
