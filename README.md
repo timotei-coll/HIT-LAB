@@ -6,12 +6,18 @@
 
 Proiect realizat la HACKSTAGE 2026, 12–13 decembrie, de **Timotei Crețu, Andrei Barna și Matei Andronic**.
 
+## Unde găsești totul
+
+| Ce | Unde |
+|---|---|
+| **Demo live** | **[Deschide HIT-LAB](https://realtor-several-understanding-some.trycloudflare.com)** (merge cât timp laptopul echipei e pornit) |
+| **Video demo** (2:20, fără sunet) | [vezi sau descarcă](https://github.com/timotei-coll/HIT-LAB/raw/main/docs/demo/HIT-LAB-demo.mp4) |
+| **Prezentarea** | [PDF](docs/prezentare/HIT-LAB-prezentare.pdf) sau [PowerPoint](docs/prezentare/HIT-LAB-prezentare.pptx) |
+| **Conversațiile echipei cu AI** | [docs/CONVERSATII-HIT-LAB.md](docs/CONVERSATII-HIT-LAB.md) |
+| **Biblioteci, date și AI folosite** | [AI_SI_SURSE.md](AI_SI_SURSE.md) |
+
 ![Analiza piesei: refrenul și momentele în care oamenii pleacă](docs/poze/sunet.jpg)
 ![Piesa se răspândește pe hartă timp de 30 de zile](docs/poze/harta.jpg)
-
-**Prezentarea proiectului:** [PDF](docs/prezentare/HIT-LAB-prezentare.pdf) · [PowerPoint](docs/prezentare/HIT-LAB-prezentare.pptx)
-
-**Video demo (2:20, fără sunet):** [vezi sau descarcă](https://github.com/timotei-coll/HIT-LAB/raw/main/docs/demo/HIT-LAB-demo.mp4)
 
 ## Ce poate face
 
