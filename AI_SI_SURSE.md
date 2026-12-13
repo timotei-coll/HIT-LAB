@@ -11,7 +11,8 @@ Echipa: Timotei Crețu, Andrei Barna, Matei Andronic.
 | Ideea, conceptul și fluxul aplicației | echipa | fără AI |
 | Textele și designul site-ului | echipa, cu Claude Code | asistate de Claude Code |
 | Alegerea surselor de date și a ipotezelor de simulare | echipa | căutarea și prelucrarea surselor (`data/raw/`), asistate de ChatGPT (OpenAI). Sursele au fost verificate de echipă și documentate în fișierele `SOURCES_*.md` |
-| Codul (backend Python, site React, modulul de juriu Node.js) | echipa, cu Claude Code | cod scris în mare parte cu Claude Code (Anthropic, modelul Claude Opus 5.5), verificat și testat de echipă. Commit-urile făcute așa sunt marcate cu `Co-Authored-By: Claude Opus 5.5` |
+| Cei 10.000 de ascultători virtuali (agenții), prietenii dintre ei, simularea pe 30 de zile, API-ul ei și prima hartă 2D (`backend/sim/`, `web/map3d/`) | Andrei Barna (Doby), cu ChatGPT | cod scris cu ajutorul ChatGPT (OpenAI), testat de Andrei. Jurnalul lui de lucru este în `docs/CONVERSATII-HIT-LAB.md`, secțiunea 3 |
+| Restul codului (analiza piesei, sala live, site-ul React, modulul de juriu Node.js) | echipa, cu Claude Code | cod scris în mare parte cu Claude Code (Anthropic, modelul Claude Opus 5.5), verificat și testat de echipă. Commit-urile făcute așa sunt marcate cu `Co-Authored-By: Claude Opus 5.5` |
 | Textele clipurilor HitTok (idei de trend, descrieri, comentarii) | Gemini, în timpul rulării | generate automat pentru fiecare piesă. Fără Gemini, aplicația alege dintre scenele pregătite de noi |
 | Răspunsurile din chat-ul cu ascultătorii virtuali | Gemini, în timpul rulării | generate pe baza fișei ascultătorului virtual (vârstă, județ, gusturi). Oamenii virtuali nu sunt persoane reale |
 | Scenele și personajele din HitTok | desenate prin cod | nu sunt imagini generate cu AI și nu reprezintă persoane reale. Codul care le desenează e scris cu Claude Code |
@@ -25,7 +26,7 @@ Conținutul creat cu AI este marcat în aplicație, conform Art. 9.2:
 - **HitTok** (`web/src/hittok/`): fiecare clip are semnul „Generat cu AI”, iar comentariile au o notă.
 - **Prezentarea** (`web/src/scena/`): „Video generat cu AI” pe trecerile Kling, „Analiză făcută cu AI” la sunet și „Personaj virtual, răspunsuri AI” la discuție.
 
-**Ramura `doby-sim-map`** (simularea, harta, chat-ul cu ascultătorii și panoul „Ce-ar fi dacă”) folosește aceleași instrumente. Codul a fost scris cu Claude Code (Claude Opus 5.5), apoi verificat și testat de echipă. În timpul rulării:
+**Ramura `doby-sim-map`** (simularea, harta, chat-ul cu ascultătorii și panoul „Ce-ar fi dacă”) a pornit cu ajutorul ChatGPT: agenții, prietenii, simularea, prima hartă 2D și începutul chat-ului. Părțile adăugate ulterior (răspunsurile AI din chat, numele și panoul „Ce-ar fi dacă”) au fost scrise cu Claude Code (Claude Opus 5.5). Tot codul a fost verificat și testat de echipă. În timpul rulării:
 - **Chat-ul cu ascultătorii virtuali** folosește Gemini (`gemini-flash-latest`) sau Claude (`claude-opus-5-5`), doar dacă backend-ul are o cheie API. AI-ul primește numai fișa sintetică a ascultătorului virtual și rezultatul simulării, fără date personale reale. Fără cheie, răspunsurile vin din reguli scrise de echipă.
 - **Numele ascultătorilor virtuali** sunt generate prin cod, cu o regulă fixă, din liste de prenume și nume românești. Nu sunt generate cu AI și nu aparțin unor persoane reale.
 - **Simularea și panoul „Ce-ar fi dacă”** nu folosesc AI. Rezultatele vin din modelul de simulare scris de echipă. Panoul compară rezultatul cu setul de date Deezer Ex2Vec doar orientativ, nu ca validare.

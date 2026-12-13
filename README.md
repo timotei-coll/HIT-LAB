@@ -105,10 +105,10 @@ Lista completă, cu surse, licențe și rolul fiecărui instrument, este în **[
 - **Biblioteci și componente open-source:** FastAPI, NumPy, pandas, Shapely, PyTorch, librosa, React, Vite, three.js, React Three Fiber, GSAP.
 - **Modele AI open-source pentru sunet:** Beat This!, Demucs, All-In-One, Whisper și CLAP.
 - **Date:** INS (Recensământul 2021), Eurostat, Barometrul de Consum Cultural, geoBoundaries, Deezer Ex2Vec, MusicBrainz și altele.
-- **Instrumente AI:** Claude Code (cod), ChatGPT (căutarea surselor), Gemini, plătit prin API (analiza piesei, ideile de clipuri și discuțiile), Kling (trecerile video).
+- **Instrumente AI:** Claude Code (cea mai mare parte a codului), ChatGPT (codul agenților și al simulării, căutarea surselor), Gemini, plătit prin API (analiza piesei, ideile de clipuri și discuțiile), Kling (trecerile video).
 
 **Ce este făcut cu AI:**
-- Codul a fost scris în mare parte cu Claude Code, apoi verificat și testat de echipă.
+- Codul a fost scris în mare parte cu Claude Code, iar agenții și simularea cu ajutorul ChatGPT. Tot codul a fost verificat și testat de echipă.
 - Cele 5 treceri video dintre pagini sunt generate cu Kling.
 - Răspunsurile ascultătorilor virtuali pot fi scrise de Gemini.
 - Ideea, conceptul și alegerea datelor și a ipotezelor sunt ale echipei.
