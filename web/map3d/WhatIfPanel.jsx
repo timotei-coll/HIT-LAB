@@ -9,6 +9,13 @@ const REASON_LABELS = {
   too_repetitive: 'Prea repetitivă',
 }
 
+const ERROR_TEXT =
+  'Simularea „Ce-ar fi dacă” nu este disponibilă pentru această piesă.'
+
+// Half the width of a range thumb, so the drawn markers sit
+// exactly under the invisible slider thumbs.
+const THUMB = 9
+
 function formatTime(seconds) {
   if (seconds == null) return '--'
 
@@ -31,7 +38,7 @@ function Delta({ before, after, unit = '', lowerIsBetter = false }) {
 
   return (
     <span className={`whatif-delta ${better ? 'better' : 'worse'}`}>
-      {diff > 0 ? '+' : ''}
+      {diff > 0 ? '▲ +' : '▼ '}
       {diff}
       {unit}
     </span>
@@ -53,6 +60,71 @@ function verdict(original, whatif) {
     return ['worse', 'Puțin mai slabă: mai puțini ascultători ajung la refren']
   }
   return ['same', 'Cam la fel pentru acest public']
+}
+
+const VERDICT_ICONS = { better: '▲', worse: '▼', same: '●' }
+
+function Metric({ label, before, after, unit, lowerIsBetter, main }) {
+  return (
+    <div className={`whatif-metric ${main ? 'main' : ''}`}>
+      <span className="whatif-metric-label">{label}</span>
+      <strong>
+        {after}
+        {unit}
+      </strong>
+      <span className="whatif-metric-before">
+        inițial {before}
+        {unit}
+      </span>
+      <Delta
+        before={before}
+        after={after}
+        unit={unit === '%' ? ' pp' : ''}
+        lowerIsBetter={lowerIsBetter}
+      />
+    </div>
+  )
+}
+
+// Where the simulated completion sits next to real Deezer songs.
+function BenchmarkScale({ benchmark, before, after }) {
+  const place = (value) => `${Math.min(Math.max(value, 0), 100)}%`
+
+  return (
+    <div className="whatif-scale">
+      <div
+        className="whatif-scale-band"
+        style={{
+          left: place(benchmark.p10),
+          width: `${benchmark.p90 - benchmark.p10}%`,
+        }}
+      />
+      <div
+        className="whatif-scale-median"
+        style={{ left: place(benchmark.median) }}
+        title={`Mediana Deezer: ${benchmark.median}%`}
+      />
+      <div
+        className="whatif-scale-dot before"
+        style={{ left: place(before) }}
+        title={`Inițial: ${before}%`}
+      />
+      <div
+        className="whatif-scale-dot after"
+        style={{ left: place(after) }}
+        title={`Modificat: ${after}%`}
+      />
+      <span className="whatif-scale-tick" style={{ left: '0%' }}>
+        0%
+      </span>
+      <span className="whatif-scale-tick" style={{ left: '50%' }}>
+        50%
+      </span>
+      <span className="whatif-scale-tick" style={{ left: '100%' }}>
+        100%
+      </span>
+    </div>
+  )
 }
 
 export default function WhatIfPanel({ simId }) {
@@ -78,9 +150,7 @@ export default function WhatIfPanel({ simId }) {
         setChorusStart(result.whatif.chorus_start)
       })
       .catch(() => {
-        if (id !== requestId.current) return
-
-        setError('Simularea „Ce-ar fi dacă” nu este disponibilă pentru această piesă.')
+        if (id === requestId.current) setError(ERROR_TEXT)
       })
       .finally(() => {
         if (id === requestId.current) setLoading(false)
@@ -101,9 +171,7 @@ export default function WhatIfPanel({ simId }) {
         setChorusStart(result.whatif.chorus_start)
       })
       .catch(() => {
-        if (id === requestId.current) {
-          setError('Simularea „Ce-ar fi dacă” nu este disponibilă pentru această piesă.')
-        }
+        if (id === requestId.current) setError(ERROR_TEXT)
       })
       .finally(() => {
         if (id === requestId.current) setLoading(false)
@@ -113,14 +181,35 @@ export default function WhatIfPanel({ simId }) {
   if (!data) {
     return (
       <div className="whatif">
-        <h4>Ce-ar fi dacă: structura piesei</h4>
-        <p>{error ?? 'Se încarcă...'}</p>
+        <div className="whatif-eyebrow">Simulator de structură</div>
+        <h4>Ce-ar fi dacă…</h4>
+        <p className="whatif-subtitle">{error ?? 'Se încarcă...'}</p>
       </div>
     )
   }
 
-  const { original, whatif, duration } = data
-  const percent = (value) => `${(100 * value) / duration}%`
+  const { original, whatif, duration, energy = [] } = data
+  const chorusLength = data.chorus_length ?? 0
+  const chorusEnd = Math.min(chorusStart + chorusLength, duration)
+
+  // Position on the timeline, aligned with the slider thumbs.
+  const at = (seconds) =>
+    `calc(${THUMB}px + (100% - ${2 * THUMB}px) * ${seconds / duration})`
+
+  // Labels: the intro label grows to the left and the chorus label
+  // to the right; near the edges or each other they move aside.
+  const introSide = introEnd / duration < 0.1 ? 'right' : 'left'
+  const chorusSide = chorusStart / duration > 0.88 ? 'left' : 'right'
+  const labelsClash =
+    !(introSide === 'left' && chorusSide === 'right') &&
+    (chorusStart - introEnd) / duration < 0.14
+
+  const ticks = []
+  const step = duration > 240 ? 60 : 30
+
+  for (let second = 0; second <= duration; second += step) {
+    ticks.push(second)
+  }
 
   function commit() {
     load(introEnd, chorusStart)
@@ -131,179 +220,267 @@ export default function WhatIfPanel({ simId }) {
   }
 
   const reasons = Object.keys(REASON_LABELS)
+  const reasonMax = Math.max(
+    1,
+    ...reasons.map((reason) => original.reasons[reason] ?? 0),
+    ...reasons.map((reason) => whatif.reasons[reason] ?? 0)
+  )
   const [verdictClass, verdictText] = verdict(original, whatif)
 
   return (
     <div className="whatif">
       <div className="whatif-header">
-        <h4>Ce-ar fi dacă: mută intro-ul și refrenul</h4>
-        <button onClick={reset} disabled={loading}>
-          Resetează
+        <div>
+          <div className="whatif-eyebrow">Simulator de structură</div>
+          <h4>Ce-ar fi dacă mutăm intro-ul și refrenul?</h4>
+          <p className="whatif-subtitle">
+            Trage marcajele pe piesă și vezi cum reacționează același
+            public.
+          </p>
+        </div>
+
+        <button
+          className="whatif-reset"
+          onClick={reset}
+          disabled={loading}
+        >
+          ↺ Resetează
         </button>
       </div>
 
-      <div className="whatif-track">
-        <div
-          className="whatif-zone intro"
-          style={{ width: percent(introEnd) }}
-        />
-        <div
-          className="whatif-zone chorus"
-          style={{ left: percent(chorusStart) }}
-        />
+      <div className="whatif-timeline">
+        <div className="whatif-track">
+          <svg
+            className="whatif-wave"
+            viewBox={`0 0 ${energy.length || 1} 100`}
+            preserveAspectRatio="none"
+            aria-hidden="true"
+          >
+            {energy.map((value, index) => {
+              const second = ((index + 0.5) / energy.length) * duration
+              const height = 8 + value * 84
+              let zone = 'verse'
 
-        <div
-          className="whatif-ghost intro"
-          style={{ left: percent(original.intro_end) }}
-          title="Sfârșitul original al intro-ului"
-        />
-        <div
-          className="whatif-ghost chorus"
-          style={{ left: percent(original.chorus_start) }}
-          title="Începutul original al refrenului"
-        />
+              if (second < introEnd) zone = 'intro'
+              else if (second >= chorusStart && second < chorusEnd) {
+                zone = 'chorus'
+              }
 
-        <input
-          type="range"
-          className="intro"
-          aria-label="Sfârșitul intro-ului"
-          min={0}
-          max={duration}
-          step={0.5}
-          value={introEnd}
-          disabled={loading}
-          onChange={(event) =>
-            setIntroEnd(
-              Math.min(Number(event.target.value), chorusStart)
-            )
-          }
-          onPointerUp={commit}
-          onKeyUp={commit}
-        />
-        <input
-          type="range"
-          className="chorus"
-          aria-label="Începutul refrenului"
-          min={0}
-          max={duration - 1}
-          step={0.5}
-          value={chorusStart}
-          disabled={loading}
-          onChange={(event) => {
-            const value = Number(event.target.value)
-            setChorusStart(value)
-            setIntroEnd((intro) => Math.min(intro, value))
-          }}
-          onPointerUp={commit}
-          onKeyUp={commit}
-        />
+              return (
+                <rect
+                  key={index}
+                  className={zone}
+                  x={index + 0.15}
+                  width={0.7}
+                  y={50 - height / 2}
+                  height={height}
+                  rx={0.3}
+                />
+              )
+            })}
+          </svg>
+
+          <div
+            className="whatif-zone intro"
+            style={{ left: at(0), width: `calc(${at(introEnd)} - ${THUMB}px)` }}
+          />
+          <div
+            className="whatif-zone chorus"
+            style={{
+              left: at(chorusStart),
+              width: `calc((100% - ${2 * THUMB}px) * ${
+                (chorusEnd - chorusStart) / duration
+              })`,
+            }}
+          />
+
+          <div
+            className="whatif-ghost"
+            style={{ left: at(original.intro_end) }}
+            title="Sfârșitul original al intro-ului"
+          />
+          <div
+            className="whatif-ghost"
+            style={{ left: at(original.chorus_start) }}
+            title="Începutul original al refrenului"
+          />
+
+          <div
+            className={`whatif-handle intro ${introSide}`}
+            style={{ left: at(introEnd) }}
+          >
+            <span>INTRO · {formatTime(introEnd)}</span>
+          </div>
+          <div
+            className={`whatif-handle chorus ${chorusSide} ${
+              labelsClash ? 'raised' : ''
+            }`}
+            style={{ left: at(chorusStart) }}
+          >
+            <span>REFREN · {formatTime(chorusStart)}</span>
+          </div>
+
+          <input
+            type="range"
+            className="intro"
+            aria-label="Sfârșitul intro-ului"
+            min={0}
+            max={duration}
+            step={0.5}
+            value={introEnd}
+            disabled={loading}
+            onChange={(event) =>
+              setIntroEnd(Math.min(Number(event.target.value), chorusStart))
+            }
+            onPointerUp={commit}
+            onKeyUp={commit}
+          />
+          <input
+            type="range"
+            className="chorus"
+            aria-label="Începutul refrenului"
+            min={0}
+            max={duration}
+            step={0.5}
+            value={chorusStart}
+            disabled={loading}
+            onChange={(event) => {
+              const value = Math.min(Number(event.target.value), duration - 1)
+              setChorusStart(value)
+              setIntroEnd((intro) => Math.min(intro, value))
+            }}
+            onPointerUp={commit}
+            onKeyUp={commit}
+          />
+        </div>
+
+        <div className="whatif-ticks">
+          {ticks.map((second) => (
+            <span key={second} style={{ left: at(second) }}>
+              {formatTime(second)}
+            </span>
+          ))}
+        </div>
       </div>
 
       <div className="whatif-legend">
         <span className="intro">
-          Intro-ul se termină la: <strong>{formatTime(introEnd)}</strong>{' '}
-          (inițial {formatTime(original.intro_end)})
+          <i /> Intro până la <strong>{formatTime(introEnd)}</strong>
+          <em>inițial {formatTime(original.intro_end)}</em>
         </span>
         <span className="chorus">
-          Refrenul începe la: <strong>{formatTime(chorusStart)}</strong>{' '}
-          (inițial {formatTime(original.chorus_start)})
+          <i /> Refren de la <strong>{formatTime(chorusStart)}</strong>
+          <em>inițial {formatTime(original.chorus_start)}</em>
         </span>
-        <span>Durata: {formatTime(duration)}</span>
+        <span className="ghost">
+          <i /> Poziția inițială
+        </span>
+        <span className="duration">Durata piesei: {formatTime(duration)}</span>
       </div>
 
       {error && <p className="map-error">{error}</p>}
 
-      <p className={`whatif-verdict ${verdictClass}`}>{verdictText}</p>
-
-      <div className={`whatif-results ${loading ? 'loading' : ''}`}>
-        <div className="whatif-main">
-          <span>Ascultători care ajung la refren</span>
-          <strong>
-            {original.reach_chorus}% → {whatif.reach_chorus}%
-          </strong>
-          <Delta
-            before={original.reach_chorus}
-            after={whatif.reach_chorus}
-            unit=" pp"
-          />
-        </div>
-
-        <div>
-          <span>Hit Score (media a 3 rulări)</span>
-          <strong>
-            {original.hit_score} → {whatif.hit_score}
-          </strong>
-          <Delta before={original.hit_score} after={whatif.hit_score} />
-        </div>
-
-        <div>
-          <span>Rata de skip</span>
-          <strong>
-            {original.skip_rate}% → {whatif.skip_rate}%
-          </strong>
-          <Delta
-            before={original.skip_rate}
-            after={whatif.skip_rate}
-            unit=" pp"
-            lowerIsBetter
-          />
-        </div>
+      <div className={`whatif-verdict ${verdictClass}`}>
+        <span className="whatif-verdict-icon">
+          {loading ? <span className="whatif-spinner" /> : VERDICT_ICONS[verdictClass]}
+        </span>
+        <span>
+          {loading ? 'Se rulează din nou simularea pe același public...' : verdictText}
+        </span>
       </div>
 
-      {whatif.completion_80 != null && (
-        <div className="whatif-benchmark">
-          <span>
-            Ascultă peste 80% din piesă:{' '}
-            <strong>
-              {original.completion_80}% → {whatif.completion_80}%
-            </strong>{' '}
-            <Delta
-              before={original.completion_80}
-              after={whatif.completion_80}
-              unit=" pp"
-            />
-          </span>
+      <div className={`whatif-results ${loading ? 'loading' : ''}`}>
+        <Metric
+          main
+          label="Ascultători care ajung la refren"
+          before={original.reach_chorus}
+          after={whatif.reach_chorus}
+          unit="%"
+        />
+        <Metric
+          label="Hit Score (media a 3 rulări)"
+          before={original.hit_score}
+          after={whatif.hit_score}
+          unit=""
+        />
+        <Metric
+          label="Rata de skip"
+          before={original.skip_rate}
+          after={whatif.skip_rate}
+          unit="%"
+          lowerIsBetter
+        />
+      </div>
 
-          {data.benchmark && (
-            <span className="whatif-benchmark-ref">
-              Piese reale pe Deezer: mediana {data.benchmark.median}%
-              {' '}(majoritatea între {data.benchmark.p10}% și{' '}
-              {data.benchmark.p90}%, {data.benchmark.songs} de piese)
-            </span>
-          )}
+      <div className={`whatif-lower ${loading ? 'loading' : ''}`}>
+        <div className="whatif-card">
+          <h5>De ce dau skip</h5>
+          {reasons.map((reason) => {
+            const before = original.reasons[reason] ?? 0
+            const after = whatif.reasons[reason] ?? 0
+
+            return (
+              <div className="whatif-reason" key={reason}>
+                <div className="whatif-reason-head">
+                  <span>{REASON_LABELS[reason]}</span>
+                  <span>
+                    {before} → <strong>{after}</strong>{' '}
+                    <Delta before={before} after={after} lowerIsBetter />
+                  </span>
+                </div>
+                <div className="whatif-reason-bars">
+                  <div
+                    className="before"
+                    style={{ width: `${(100 * before) / reasonMax}%` }}
+                  />
+                  <div
+                    className="after"
+                    style={{ width: `${(100 * after) / reasonMax}%` }}
+                  />
+                </div>
+              </div>
+            )
+          })}
+          <div className="whatif-reason-key">
+            <span className="before">inițial</span>
+            <span className="after">modificat</span>
+          </div>
         </div>
-      )}
 
-      <table className="whatif-reasons">
-        <thead>
-          <tr>
-            <th>Motiv de skip</th>
-            <th>Inițial</th>
-            <th>Modificat</th>
-          </tr>
-        </thead>
-        <tbody>
-          {reasons.map((reason) => (
-            <tr key={reason}>
-              <td>{REASON_LABELS[reason]}</td>
-              <td>{original.reasons[reason] ?? 0}</td>
-              <td>
-                {whatif.reasons[reason] ?? 0}{' '}
-                <Delta
-                  before={original.reasons[reason] ?? 0}
-                  after={whatif.reasons[reason] ?? 0}
-                  lowerIsBetter
+        {whatif.completion_80 != null && (
+          <div className="whatif-card benchmark">
+            <h5>Comparație cu piese reale</h5>
+            <p className="whatif-benchmark-value">
+              Ascultă peste 80% din piesă:{' '}
+              <strong>{whatif.completion_80}%</strong>{' '}
+              <Delta
+                before={original.completion_80}
+                after={whatif.completion_80}
+                unit=" pp"
+              />
+            </p>
+
+            {data.benchmark && (
+              <>
+                <BenchmarkScale
+                  benchmark={data.benchmark}
+                  before={original.completion_80}
+                  after={whatif.completion_80}
                 />
-              </td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
+                <p className="whatif-benchmark-ref">
+                  Banda galbenă: majoritatea pieselor reale de pe Deezer (
+                  {data.benchmark.p10}%–{data.benchmark.p90}%, mediana{' '}
+                  {data.benchmark.median}%, {data.benchmark.songs} de piese).
+                </p>
+              </>
+            )}
+          </div>
+        )}
+      </div>
 
       <p className="whatif-note">
-        {loading
-          ? 'Se rulează din nou simularea pe același public...'
-          : 'Același public și aceleași rulări. Se mută doar marcajele de structură; sunetul piesei nu este modificat.'}
+        Același public și aceleași rulări. Se mută doar marcajele de
+        structură; sunetul piesei nu este modificat.
         {data.benchmark &&
           ` Reper: ${data.benchmark.source}, altă țară și alt an — doar orientativ, nu o validare.`}
       </p>

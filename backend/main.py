@@ -592,6 +592,22 @@ def whatif_metrics(analysis, target, seed):
     }
 
 
+def energy_outline(energy, points=160):
+
+    # Short energy curve (0-1) used to draw the song on the timeline.
+    values = np.asarray(energy or [], dtype=float)
+
+    if values.size == 0:
+        return []
+
+    edges = np.linspace(0, values.size, min(points, values.size) + 1)
+
+    return [
+        round(float(values[int(a):max(int(b), int(a) + 1)].mean()), 3)
+        for a, b in zip(edges[:-1], edges[1:])
+    ]
+
+
 @app.post("/api/simulate/whatif")
 def simulate_whatif(body: WhatIfRequest):
 
@@ -646,6 +662,8 @@ def simulate_whatif(body: WhatIfRequest):
     return {
         "sim_id": body.sim_id,
         "duration": duration,
+        "chorus_length": round(length, 2),
+        "energy": energy_outline(analysis.get("energy")),
         "original": {
             "intro_end": analysis.get("intro_end"),
             "chorus_start": chorus["start"],
